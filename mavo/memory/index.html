@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>זיכרון חוקרים</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe4;--card:#fffaf1;--ink:#231d16;--mute:#6f655a;--line:#e2d7c5;--t1:#b8461b;--t2:#2453b3;--t3:#167a5a;--t1s:#f6e1d6;--t2s:#dde6f8;--t3s:#d7efe5;--back:#231d16;--backInk:#f5efe4;--ok:#167a5a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140f;--card:#221d17;--ink:#f1e9dc;--mute:#a99d8e;--line:#3a3228;--t1:#f08a5d;--t2:#7fa4ef;--t3:#5fc79f;--t1s:#3b2419;--t2s:#1d2840;--t3s:#173328;--back:#f1e9dc;--backInk:#17140f;--ok:#5fc79f}}
+:root[data-theme="dark"]{--bg:#17140f;--card:#221d17;--ink:#f1e9dc;--mute:#a99d8e;--line:#3a3228;--t1:#f08a5d;--t2:#7fa4ef;--t3:#5fc79f;--t1s:#3b2419;--t2s:#1d2840;--t3s:#173328;--back:#f1e9dc;--backInk:#17140f;--ok:#5fc79f}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:Heebo,system-ui,sans-serif;direction:rtl;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:32px;margin:6px 0 4px;line-height:1.1}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;color:inherit;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:flex;gap:8px;margin-bottom:12px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;text-align:center}
+.stats b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+.stats span{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+.c{position:relative;aspect-ratio:1/0.9;perspective:800px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.in{position:absolute;inset:0;transition:transform .4s;transform-style:preserve-3d}
+.c.up .in,.c.done .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center}
+.b{background:var(--back);color:var(--backInk);font-family:"Frank Ruhl Libre",serif;font-size:26px;font-weight:900;background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.08) 2px,transparent 3px);background-size:14px 14px}
+.f{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);font-size:13.5px;line-height:1.3}
+.f .k{font-size:11px;color:var(--mute);margin-bottom:4px;font-weight:700}
+.f .t{font-weight:700}
+.f.p{border-color:var(--tc)}
+.f.p .t{font-family:"Frank Ruhl Libre",serif;font-size:16px;color:var(--tc)}
+.f.s{background:var(--ts)}
+.c.done .f{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
+.c.done{cursor:default}
+.c.bad .f{animation:shake .35s}
+@keyframes shake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.fact{position:sticky;bottom:10px;margin-top:12px;background:var(--card);border:2px solid var(--ok);border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.fact b{color:var(--ok)}
+.win{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:12px}
+.win .big{font-family:"Frank Ruhl Libre",serif;font-size:44px;font-weight:900}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<div class="wrap">
+  <h1>זיכרון: חוקר ומחקר</h1>
+  <p class="sub">הפכו שני קלפים: חוקר והמחקר, המודל או הרעיון שלו. רק לפי המצגות.</p>
+  <div class="bar">
+    <button class="chip on" data-lv="6">6 זוגות</button>
+    <button class="chip" data-lv="9">כל ה-9</button>
+    <button class="chip" id="restart">↺ משחק חדש</button>
+  </div>
+  <div class="stats"><div><b id="mv">0</b><span>מהלכים</span></div><div><b id="pr">0/6</b><span>זוגות</span></div><div><b id="tm">0:00</b><span>זמן</span></div><div><b id="bs">–</b><span>שיא</span></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="fact" id="fact" hidden></div>
+  <div class="win" id="win" hidden></div>
+  <p class="note">קלפים שלא מתאימים נשארים פתוחים כמה שניות, או עד שתקישו על הקלף הבא. כ"ץ מופיע פעמיים, כי יש לו שני מחקרים בחומר. כל קלף של כ"ץ מתאים לכל אחד מהם.</p>
+</div>
+<script>
+const P=[
+{k:"welles",p:"אורסון וולס",s:"'מלחמת העולמות'",y:"1938",t:1,f:"תסכית רדיו, 1938. במסורת הראשונה נתפס כהוכחה לכוח התקשורת. המחקר על אירועי השידור הוא רקע של המסורת השנייה."},
+{k:"laz",p:"לזרספלד ושותפים",s:"מחקר המערכה",y:"1940",t:2,f:"1940. נקודת המפנה: רק 8% שינו עמדה. שני ממצאים: רשתות בינאישיות וחשיפה סלקטיבית."},
+{k:"katz",p:"אליהוא כ\"ץ",s:"מודל הזרימה הדו-שלבית",y:"",t:2,f:"אמצעי התקשורת, מנהיגי דעה, אנחנו. השלב השני כמעט נטו תקשורת בינאישית."},
+{k:"katz",p:"כ\"ץ ושותפיו",s:"מחקר תרבות הפנאי",y:"1970/1990",t:2,f:"1970 ו-1990. חמש קבוצות צרכים, 'חלוקת עבודה' בין אמצעי התקשורת. דוגמה לשימושים וסיפוקים."},
+{k:"rogers",p:"רוג'רס",s:"הפצת החידושים",y:"",t:2,f:"ידיעה, שכנוע, החלטה, ביצוע, אישור. מאמצים ראשוניים: רק ערוצים חיצוניים."},
+{k:"gerbner",p:"גרבנר וגרוס",s:"טיפוח תפיסת העולם",y:"1976",t:3,f:"1976. תכנים אלימים בטלוויזיה. צופים כבדים (8+ שעות) מול קלים (עד 4). מושג מרכזי בהבניית המציאות."},
+{k:"mccombs",p:"מקומבס ושו",s:"קביעת סדר היום",y:"שנות ה-70",t:3,f:"שנות ה-70. על מה גורמת לנו התקשורת לחשוב? ומי מכתיב את סדר היום?"},
+{k:"postman",p:"ניל פוסטמן",s:"'אובדן הילדות'",y:"",t:3,f:"מוזכר בשקף על התקשורת כסוכן חִברות שמתחרה בסוכנים הראשוניים."},
+{k:"lasswell",p:"הרולד לאסוול",s:"מי אומר מה, באיזה ערוץ, למי, באיזו השפעה",y:"",t:1,f:"מודל חד-כיווני שמשקף את רוח המסורת הראשונה."}
+];
+const TC={1:["--t1","--t1s"],2:["--t2","--t2s"],3:["--t3","--t3s"]};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let pend=[],pendT=null;function closePend(){clearTimeout(pendT);pend.forEach(j=>{const e=document.querySelector(`.c[data-i="${j}"]`);if(e)e.classList.remove('up','bad')});pend=[]}
+let lv=6,cards=[],open=[],lock=false,moves=0,done=0,t0=0,tick=null,best=store.get('mem-best',{});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickPairs(n){
+  if(n>=P.length)return P.slice();
+  // keep at most one Katz pair in short game to avoid ambiguity
+  const katz=shuffle(P.filter(x=>x.k==='katz')).slice(0,1),rest=shuffle(P.filter(x=>x.k!=='katz'));
+  return shuffle([...katz,...rest]).slice(0,n);
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function start(){
+  closePend();clearInterval(tick);tick=null;t0=0;moves=0;done=0;open=[];lock=false;
+  const ps=pickPairs(lv);
+  cards=shuffle(ps.flatMap((x,i)=>[{id:i,k:x.k,kind:'p',x},{id:i,k:x.k,kind:'s',x}]));
+  $('grid').innerHTML=cards.map((c,i)=>{const [a,b]=TC[c.x.t];return `<button class="c" data-i="${i}" aria-label="קלף ${i+1}" style="--tc:var(${a});--ts:var(${b})"><div class="in"><div class="b">?</div><div class="f ${c.kind}">${c.kind==='p'?`<span class="k">חוקר</span><span class="t">${c.x.p}</span>`:`<span class="k">מחקר / מודל${c.x.y?' · '+c.x.y:''}</span><span class="t">${c.x.s}</span>`}</div></div></button>`}).join('');
+  $('fact').hidden=true;$('win').hidden=true;upd();
+  $('bs').textContent=best[lv]?best[lv]+' מהלכים':'–';
+}
+function upd(){$('mv').textContent=moves;$('pr').textContent=done+'/'+lv}
+function flip(i){
+  const c=cards[i],el=document.querySelector(`.c[data-i="${i}"]`);
+  if(pend.length){const was=pend.includes(i);closePend();if(was)return}
+  if(lock||c.done||open.includes(i))return;
+  if(!tick){t0=Date.now();tick=setInterval(()=>$('tm').textContent=fmt(Math.round((Date.now()-t0)/1000)),500)}
+  el.classList.add('up');open.push(i);
+  if(open.length<2)return;
+  moves++;const [a,b]=open.map(j=>cards[j]);
+  const ok=a.kind!==b.kind&&a.k===b.k;
+  if(ok){
+    const pair=a.kind==='s'?a:b;
+    // if Katz: mark both cards, keep facts from the study card
+    open.forEach(j=>{cards[j].done=true;document.querySelector(`.c[data-i="${j}"]`).classList.add('done')});
+    done++;open=[];
+    const f=$('fact');f.hidden=false;f.innerHTML=`<b>✓ ${(a.kind==='p'?a:b).x.p} ← ${pair.x.s}</b><br>${pair.x.f}`;
+    if(done===lv)finish();
+  }else{
+    open.forEach(j=>document.querySelector(`.c[data-i="${j}"]`).classList.add('bad'));
+    pend=open.slice();open=[];clearTimeout(pendT);pendT=setTimeout(closePend,2500);
+  }
+  upd();
+}
+function finish(){
+  clearInterval(tick);tick=null;const secs=Math.round((Date.now()-t0)/1000);
+  const rec=!best[lv]||moves<best[lv];if(rec){best[lv]=moves;store.set('mem-best',best)}
+  $('win').hidden=false;$('win').innerHTML=`<div class="big">🎉 ${moves} מהלכים</div><p>${fmt(secs)} דקות${rec?' · שיא חדש!':''}. המינימום האפשרי: ${lv} מהלכים.</p><button class="btn" id="again">שוב</button>`;
+  $('again').onclick=start;$('bs').textContent=best[lv]+' מהלכים';
+  $('win').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.c');if(c)flip(+c.dataset.i)});
+document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lv=+b.dataset.lv;document.querySelectorAll('[data-lv]').forEach(x=>x.classList.toggle('on',x===b));start()});
+$('restart').onclick=start;
+start();
+</script>
+
+<script data-studyroom-back>(function(){var a=document.createElement('a');a.href='../';a.textContent='→ חזרה לדף הקורס';a.style.cssText='display:inline-block;margin:10px 16px 0;font:500 12.5px "IBM Plex Sans Hebrew",Heebo,system-ui,sans-serif;background:#121212;color:#f1eee6;padding:5px 12px;text-decoration:none;border-radius:0;position:relative;z-index:50';document.body.insertBefore(a,document.body.firstChild)})();</script>
+</body></html>
