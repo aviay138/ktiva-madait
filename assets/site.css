@@ -12,18 +12,18 @@
 /* חדר הלימוד — shared styles */
 :root{
   --paper:#f1eee6;--ink:#121212;--mute:#5e5a52;--rule:#121212;--soft:#e4e0d5;
-  --ktiva:#ff4a1c;--mavo:#2b3bff;--digital:#c6f432;--psych:#6d28d9;
+  --ktiva:#ff4a1c;--mavo:#2b3bff;--digital:#c6f432;--psych:#ff5cbe;
   --acc:var(--ink);--accInk:#fff;
   --display:"Karantina","Rubik",system-ui,sans-serif;
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#7c3aed}}
-:root[data-theme="dark"]{--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#7c3aed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#ff6ec7}}
+:root[data-theme="dark"]{--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#ff6ec7}
 .c-ktiva{--acc:var(--ktiva);--accInk:#121212}
 .c-mavo{--acc:var(--mavo);--accInk:#fff}
 .c-digital{--acc:var(--digital);--accInk:#121212}
-.c-psych{--acc:var(--psych);--accInk:#fff}
+.c-psych{--acc:var(--psych);--accInk:#121212}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
@@ -99,7 +99,7 @@ a{color:inherit}
 .doc h4{font-size:17px;margin:20px 0 6px}
 .doc p{margin:0 0 13px}
 .doc strong,.doc b{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--acc) 45%,transparent) 58%);font-weight:700}
-.c-mavo .doc strong,.c-mavo .doc b,.c-psych .doc strong,.c-psych .doc b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 28%,transparent) 62%)}
+.c-mavo .doc strong,.c-mavo .doc b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 28%,transparent) 62%)}
 .doc blockquote{margin:0 0 16px;padding:12px 16px;border-inline-start:6px solid var(--acc);background:var(--soft)}
 .doc blockquote p:last-child{margin:0}
 .doc details{margin:0 0 16px;border:2px dashed var(--ink);padding:10px 16px}
@@ -141,3 +141,8 @@ a{color:inherit}
 
 .lnav{display:flex;justify-content:space-between;gap:12px;margin:48px 0 0;padding-top:18px;border-top:2px solid var(--rule)}
 .lnav a{font-weight:700;text-decoration:none;color:inherit;border-bottom:3px solid var(--acc)}
+/* ticker stars cycle through the four course colours */
+.ticker i:nth-of-type(4n+1){color:var(--ktiva)}
+.ticker i:nth-of-type(4n+2){color:var(--mavo)}
+.ticker i:nth-of-type(4n+3){color:var(--digital);-webkit-text-stroke:1px var(--ink)}
+.ticker i:nth-of-type(4n+4){color:var(--psych)}
