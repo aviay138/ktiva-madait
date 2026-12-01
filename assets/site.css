@@ -10,20 +10,20 @@
 @font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 /* חדר הלימוד — shared styles */
-:root{
+:root{color-scheme:light dark;
   --paper:#f1eee6;--ink:#121212;--mute:#5e5a52;--rule:#121212;--soft:#e4e0d5;
-  --ktiva:#ff4a1c;--mavo:#2b3bff;--digital:#c6f432;--psych:#ff5cbe;
+  --ktiva:#ff4a1c;--mavo:#2b3bff;--digital:#c6f432;--psych:#b5135f;
   --acc:var(--ink);--accInk:#fff;
   --display:"Karantina","Rubik",system-ui,sans-serif;
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#ff6ec7}}
-:root[data-theme="dark"]{--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#ff6ec7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#c2185b}}
+:root[data-theme="dark"]{--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#c2185b}
 .c-ktiva{--acc:var(--ktiva);--accInk:#121212}
 .c-mavo{--acc:var(--mavo);--accInk:#fff}
 .c-digital{--acc:var(--digital);--accInk:#121212}
-.c-psych{--acc:var(--psych);--accInk:#121212}
+.c-psych{--acc:var(--psych);--accInk:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
@@ -99,7 +99,7 @@ a{color:inherit}
 .doc h4{font-size:17px;margin:20px 0 6px}
 .doc p{margin:0 0 13px}
 .doc strong,.doc b{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--acc) 45%,transparent) 58%);font-weight:700}
-.c-mavo .doc strong,.c-mavo .doc b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 28%,transparent) 62%)}
+.c-mavo .doc strong,.c-mavo .doc b,.c-psych .doc strong,.c-psych .doc b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 28%,transparent) 62%)}
 .doc blockquote{margin:0 0 16px;padding:12px 16px;border-inline-start:6px solid var(--acc);background:var(--soft)}
 .doc blockquote p:last-child{margin:0}
 .doc details{margin:0 0 16px;border:2px dashed var(--ink);padding:10px 16px}
