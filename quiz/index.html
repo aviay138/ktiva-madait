@@ -87,7 +87,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 <div class="wrap">
   <header>
     <h1>כתיבה מדעית: מאגר שאלות</h1>
-    <p>154 שאלות אמריקאיות לקראת מבחן האמצע (8.12.26), לפי חמשת הביסים ורק מנושאי דף המיקוד, ברמה קלה וברמה קשה. אחרי כל תשובה, נכונה או שגויה, מופיע הסבר. אפשר לתרגל, או לעשות מבחן ולקבל ציון בסוף.</p>
+    <p>154 שאלות אמריקאיות לקראת מבחן האמצע (8.12.26), לפי חמשת החלקים ורק מנושאי דף המיקוד, ברמה קלה וברמה קשה. אחרי כל תשובה, נכונה או שגויה, מופיע הסבר. אפשר לתרגל, או לעשות מבחן ולקבל ציון בסוף.</p>
   </header>
 
   <section id="setup" class="panel" aria-label="הגדרות">
@@ -99,7 +99,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
       </div>
     </div>
     <div class="field">
-      <span class="label">ביסים</span>
+      <span class="label">חלקים</span>
       <div class="chips" id="lessons"></div>
     </div>
     <div class="field">
@@ -171,7 +171,7 @@ function saveWrong(){store.set('sw-wrong-v1',[...wrongSet])}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 const lw=$('lessons');
-for(const k in LESSONS){lw.insertAdjacentHTML('beforeend',`<label class="chip" title="${LESSONS[k]}"><input type="checkbox" id="les-${k}" value="${k}" checked><span>ביס ${k}: ${LESSONS[k]}</span></label>`)}
+for(const k in LESSONS){lw.insertAdjacentHTML('beforeend',`<label class="chip" title="${LESSONS[k]}"><input type="checkbox" id="les-${k}" value="${k}" checked><span>חלק ${k}: ${LESSONS[k]}</span></label>`)}
 
 function settings(){
   return{mode:document.querySelector('[name=mode]:checked').value,
@@ -210,7 +210,7 @@ function render(){
   const it=run.items[run.i],q=it.q,n=run.items.length,exam=run.mode==='exam';
   const answered=run.items.filter(x=>x.ans!==null).length;
   const correct=run.items.filter(x=>x.ans===0).length;
-  $('qmeta').innerHTML=`<span class="tag">שאלה ${run.i+1} מתוך ${n}</span><span class="tag">ביס ${q.l}</span><span class="tag ${q.d===2?'hard':'easy'}">${q.d===2?'קשה':'קלה'}</span>${exam?'':`<span class="tag">נכונות: ${correct}/${answered}</span>`}`;
+  $('qmeta').innerHTML=`<span class="tag">שאלה ${run.i+1} מתוך ${n}</span><span class="tag">חלק ${q.l}</span><span class="tag ${q.d===2?'hard':'easy'}">${q.d===2?'קשה':'קלה'}</span>${exam?'':`<span class="tag">נכונות: ${correct}/${answered}</span>`}`;
   $('prog').style.width=(answered/n*100)+'%';
   $('qtext').textContent=q.q;
   const ol=$('opts');ol.innerHTML='';
@@ -262,7 +262,7 @@ function finish(){
   $('pct').textContent=Math.round(c/n*100);
   $('scoreline').textContent=`${c} נכונות מתוך ${n}`;
   const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,c:0};by[l].n++;if(x.ans===0)by[l].c++});
-  $('bylesson').innerHTML='<tr><th>ביס</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
+  $('bylesson').innerHTML='<tr><th>חלק</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
   $('retry-wrong').disabled=c===n;
   $('quiz').hidden=true;$('results').hidden=false;renderReview();window.scrollTo(0,0);
 }
@@ -272,7 +272,7 @@ function renderReview(){
     if(only&&x.ans===0)return;
     const d=document.createElement('div');d.className='ritem';
     const ok=x.ans===0;
-    d.innerHTML=`<div class="meta"><span class="tag">שאלה ${k+1}</span><span class="tag">ביס ${x.q.l}</span></div><div class="rq"></div><div class="you ${ok?'ok':'bad'}"></div>${ok?'':'<div class="right"></div>'}<div class="exp"></div>`;
+    d.innerHTML=`<div class="meta"><span class="tag">שאלה ${k+1}</span><span class="tag">חלק ${x.q.l}</span></div><div class="rq"></div><div class="you ${ok?'ok':'bad'}"></div>${ok?'':'<div class="right"></div>'}<div class="exp"></div>`;
     d.querySelector('.rq').textContent=x.q.q;
     d.querySelector('.you').textContent=(ok?'✓ ענית נכון: ':'✗ התשובה שלך: ')+(x.ans===null?'לא ענית':x.q.a[x.ans]);
     if(!ok)d.querySelector('.right').textContent='התשובה הנכונה: '+x.q.a[0];
