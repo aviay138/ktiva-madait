@@ -33,7 +33,7 @@ a{color:inherit}
 
 /* header */
 .ahead{background:var(--crs);color:var(--crsInk);border-bottom:2px solid var(--ink);position:relative}
-.ahead .in{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.ahead .ahd{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .ahead .strip{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid currentColor;padding:12px 0;font-family:var(--mono);font-size:12px;letter-spacing:.05em;min-height:46px}
 .ahead .strip a{text-decoration:none;border-bottom:1px solid currentColor}
 .ahead h1{font-family:var(--display);font-weight:700;font-size:clamp(64px,14vw,120px);line-height:.82;margin:14px 0 8px;letter-spacing:-.01em}
@@ -171,3 +171,73 @@ body.app-learn{--bg:var(--paper);--card:var(--paper);--line:var(--hair);--ok:var
 .app-learn .chap>.chk{border:2px solid var(--ink);border-top:10px solid var(--tc);box-shadow:-6px 6px 0 var(--ink);margin-inline-start:6px;background:var(--paper)}
 .app-learn .segs i{border-radius:0}
 .app-learn .segs i.q{border-radius:0;transform:rotate(45deg)}
+.app-learn .trio b,.app-learn .c1 b,.app-learn .c2 b,.app-learn .c3 b{font-family:var(--display);font-size:22px}
+
+/* ---------- digital practice template (set1, set2, practice) ---------- */
+body.app-dq{--bg:var(--paper);--surface:var(--paper);--muted:var(--mute);--line:var(--ink);--accent:var(--ink);--accent-soft:var(--soft);--amber:var(--crs);--amber-soft:var(--soft);--ok:var(--okc);--ok-soft:var(--okbg);--bad:var(--noc);--bad-soft:var(--nobg);--display:var(--sans);padding:0!important;font-size:17px}
+.app-dq .wrap{padding:26px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+.app-dq h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,12vw,84px)!important;line-height:.85;letter-spacing:0}
+.app-dq .eyebrow{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;color:var(--ink)}
+.app-dq .card{border:2px solid var(--ink);border-radius:0;background:var(--paper);box-shadow:-8px 8px 0 var(--crs),-8px 8px 0 2px var(--ink);margin-inline-start:8px}
+.app-dq .card .card{box-shadow:none;margin:0}
+.app-dq .tabs{border:2px solid var(--ink);border-radius:0;background:var(--paper);padding:0;gap:0}
+.app-dq .tab{border-radius:0;color:var(--ink);border-inline-start:2px solid var(--ink)}
+.app-dq .tab:first-child{border-inline-start:0}
+.app-dq .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.app-dq .chip{border:2px solid var(--ink);border-radius:0;background:var(--paper)}
+.app-dq .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.app-dq .btn{border:2px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);transition:transform .12s,box-shadow .12s}
+.app-dq .btn:hover:not(:disabled){transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--crs),-4px 4px 0 2px var(--ink)}
+.app-dq .btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.app-dq .facts{gap:0;border:2px solid var(--ink)}
+.app-dq .fact{border:0;border-inline-start:2px solid var(--ink);border-radius:0}
+.app-dq .fact:first-child{border-inline-start:0}
+.app-dq .fact b{font-family:var(--display);font-size:40px;line-height:.9;font-weight:700}
+.app-dq .fact span{font-family:var(--mono);font-size:11px}
+.app-dq .topbar{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.app-dq .bar{height:12px;border:2px solid var(--ink);border-radius:0;background:var(--paper)}
+.app-dq .bar i{background:var(--crs)}
+.app-dq .tag{border:1.5px solid var(--ink);border-radius:0;background:var(--crs);color:var(--crsInk);font-family:var(--mono);font-weight:500;font-size:11.5px}
+.app-dq .qtext{font-weight:700;font-size:1.2rem;line-height:1.5}
+.app-dq .opt{border:2px solid var(--ink);border-radius:0;background:var(--paper);transition:transform .12s,box-shadow .12s}
+.app-dq .opt:hover:not(:disabled){transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--ink);border-color:var(--ink)}
+.app-dq .opt .let{border-radius:0;border:2px solid var(--ink);background:var(--soft);color:var(--ink);font-family:var(--display);font-size:22px;width:30px;height:30px;line-height:1}
+.app-dq .opt.sel{border-inline-start:8px solid var(--crs);background:var(--soft)}
+.app-dq .opt.correct{background:var(--okbg);color:var(--okfg);border-color:var(--ink)}
+.app-dq .opt.correct .let{background:var(--okc);color:#fff}
+.app-dq .opt.wrong{background:var(--nobg);color:var(--nofg);border-color:var(--ink)}
+.app-dq .opt.wrong .let{background:var(--noc);color:#fff}
+.app-dq .fb{border:2px solid var(--ink);border-radius:0;border-inline-start-width:8px}
+.app-dq .fb.ok{background:var(--paper);border-color:var(--ink);border-inline-start-color:var(--okc)}
+.app-dq .fb.bad{background:var(--paper);border-color:var(--ink);border-inline-start-color:var(--noc)}
+.app-dq .fb h3{font-family:var(--display);font-size:34px;line-height:.9}
+.app-dq .big{font-family:var(--display);font-size:110px!important;line-height:.8;color:var(--ink)}
+.app-dq th{font-family:var(--mono);font-size:11.5px;border-bottom:2px solid var(--ink);color:var(--ink)}
+.app-dq td{border-bottom:1px solid var(--hair)}
+.app-dq .flash{border:2px dashed var(--ink);border-radius:0;background:var(--paper)}
+.app-dq .flash .term{font-family:var(--display);font-size:44px;line-height:.9}
+.app-dq .flash.open{border:2px solid var(--ink);background:var(--soft);box-shadow:inset 0 8px 0 var(--crs)}
+.app-dq .mistakes{border:2px solid var(--ink);border-radius:0}
+.app-dq .note{font-family:var(--mono);font-size:12px}
+
+/* ---------- memory game ---------- */
+body.app-mem{--bg:var(--paper);--card:var(--paper);--line:var(--ink);--back:var(--ink);--backInk:var(--paper);--ok:var(--okc)}
+.app-mem .wrap{padding-top:24px}
+.app-mem h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,12vw,84px);line-height:.85}
+.app-mem .chip{border:2px solid var(--ink);border-radius:0;background:var(--paper)}
+.app-mem .chip.on{background:var(--ink);color:var(--paper)}
+.app-mem .stats{gap:0;border:2px solid var(--ink)}
+.app-mem .stats div{border:0;border-inline-start:2px solid var(--ink);border-radius:0;background:var(--paper)}
+.app-mem .stats div:first-child{border-inline-start:0}
+.app-mem .stats b{font-family:var(--display);font-size:34px;line-height:.9;font-weight:700}
+.app-mem .stats span{font-family:var(--mono);font-size:11px}
+.app-mem .f,.app-mem .b{border-radius:0}
+.app-mem .b{font-family:var(--display);font-size:40px;font-weight:700;border:2px solid var(--ink);background-color:var(--crs);color:var(--crsInk);background-image:repeating-linear-gradient(45deg,transparent 0 10px,rgba(0,0,0,.08) 10px 12px)}
+.app-mem .f{border:2px solid var(--ink)}
+.app-mem .f.p .t{font-family:var(--display);font-size:24px;line-height:.9}
+.app-mem .c.done .f{border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--okc)}
+.app-mem .fact{border:2px solid var(--ink);border-radius:0;border-inline-start:8px solid var(--okc);box-shadow:-6px 6px 0 var(--ink)}
+.app-mem .win{border:2px solid var(--ink);border-radius:0;box-shadow:-8px 8px 0 var(--crs),-8px 8px 0 2px var(--ink)}
+.app-mem .win .big{font-family:var(--display);font-size:80px;line-height:.85}
+.app-mem .btn{border-radius:0;border:2px solid var(--ink)}
+.app-mem .note{font-family:var(--mono);font-size:12px}

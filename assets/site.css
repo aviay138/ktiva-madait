@@ -35,8 +35,8 @@ a{color:inherit}
 .strip{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--rule);padding:12px 0;font-family:var(--mono);font-size:12px;letter-spacing:.05em}
 .strip a{text-decoration:none;border-bottom:1px solid currentColor}
 /* home hero */
-.hero{position:relative;padding:34px 0 18px}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(108px,24vw,250px);line-height:.78;margin:0;letter-spacing:-.01em}
+.hero{position:relative;padding:34px 20px 18px;overflow-x:clip}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(84px,24vw,250px);line-height:.78;margin:0;letter-spacing:-.01em}
 .hero h1 span{display:block}
 .hero h1 .o{-webkit-text-stroke:2px var(--ink);color:transparent}
 .hero p{max-width:460px;font-size:18px;margin:22px 0 0;color:var(--mute)}
