@@ -15,6 +15,7 @@ body .themebtn{bottom:calc(86px + env(safe-area-inset-bottom))}
 .score div:first-child{border-inline-start:0}
 .score b{display:block;font-family:var(--display);font-size:42px;line-height:.9;font-weight:700}
 .score span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mute)}
+.newt{display:flex;justify-content:flex-end;margin:0 0 14px}.newt button{font-family:var(--mono);font-size:13px;letter-spacing:.04em;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 14px;cursor:pointer;box-shadow:-4px 4px 0 var(--ink)}.newt button.warn{background:#e0442a;color:#fff}
 .dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin:0 0 22px}
 .dots button{height:34px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:12px;cursor:pointer;padding:0}
 .dots button.cur{background:var(--ink);color:var(--paper)}
@@ -61,6 +62,7 @@ body .themebtn{bottom:calc(86px + env(safe-area-inset-bottom))}
 <main class="hq">
   <div class="intro"><p>25 שאלות יישום שכתב חי: מקרים מהחיים, השוואות בין המסורות ומלכודות. כל השאלות נבדקו מול המצגות ודגשי המרצה, ושאלות שתוקנו מסומנות בהסבר.</p><div class="badge">25<small>נבדק מול המצגות</small></div></div>
   <div class="score"><div><b id="sOk">0</b><span>נכונות</span></div><div><b id="sNo">0</b><span>שגויות</span></div><div><b id="sLeft">25</b><span>נשארו</span></div></div>
+  <div class="newt"><button id="newt">↺ מבחן חדש</button></div>
   <div class="dots" id="dots"></div>
   <div id="stage"></div>
 </main>
@@ -103,7 +105,11 @@ document.addEventListener('click',e=>{
   if(b.dataset.o!==undefined&&!b.disabled){st.ans[st.i]=+b.dataset.o;save();draw();requestAnimationFrame(()=>document.getElementById('fb').scrollIntoView({behavior:'smooth',block:'nearest'}));return}
 });
 prev.onclick=()=>{if(done){draw();return}if(st.i>0){st.i--;hint=false;save();draw();window.scrollTo({top:0})}};
-next.onclick=()=>{if(done){st={ans:Q.map(()=>null),ord:Q.map(q=>shuf([0,1,2,3])),i:0};save();draw();window.scrollTo({top:0});return}
+function fresh(){st={ans:Q.map(()=>null),ord:Q.map(q=>shuf([0,1,2,3])),i:0};hint=false;save();draw();window.scrollTo({top:0})}
+let armT=null;const nb=document.getElementById('newt');
+nb.onclick=()=>{const t=tally();if(t.ok+t.no===0||nb.classList.contains('warn')){clearTimeout(armT);nb.classList.remove('warn');nb.textContent='↺ מבחן חדש';fresh();return}
+  nb.classList.add('warn');nb.textContent='למחוק את התשובות? לחץ שוב';armT=setTimeout(()=>{nb.classList.remove('warn');nb.textContent='↺ מבחן חדש'},3000)};
+next.onclick=()=>{if(done){fresh();return}
   if(st.i<Q.length-1){st.i++;hint=false;save();draw();window.scrollTo({top:0})}else results()};
 draw();
 </script>
