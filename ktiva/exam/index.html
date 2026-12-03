@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המבחן לדוגמה · כתיבה מדעית</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow reading column; a setup panel, then one question card at a time, then a results ledger. */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#1c2420; --muted:#5a655f; --line:#d6dbd5;
+  --accent:#2f5d4a; --accent-soft:#e1ede6; --good:#1f7a4d; --good-soft:#e3f3ea; --bad:#b23a32; --bad-soft:#f8e5e2;
+  --display:"Frank Ruhl Libre","David",Georgia,serif; --body:"Heebo","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131815; --surface:#1b221e; --ink:#e8ece8; --muted:#a0aca5; --line:#323d37;
+  --accent:#8cc9ad; --accent-soft:#1f3a2e; --good:#6fd19c; --good-soft:#173527; --bad:#f08a80; --bad-soft:#3d2120; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131815; --surface:#1b221e; --ink:#e8ece8; --muted:#a0aca5; --line:#323d37;
+  --accent:#8cc9ad; --accent-soft:#1f3a2e; --good:#6fd19c; --good-soft:#173527; --bad:#f08a80; --bad-soft:#3d2120; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.label{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg);font-size:.95rem;user-select:none}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode span{display:flex;flex-direction:column;gap:2px;border-radius:8px;padding:12px 14px}
+.mode b{font-family:var(--display);font-size:1.15rem}
+.mode small{font-size:.85rem;opacity:.85}
+.summary{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+button{font-family:inherit;font-size:1rem;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.hard{border-color:var(--bad);color:var(--bad)}
+.tag.easy{border-color:var(--good);color:var(--good)}
+.q{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.4;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.opt{width:100%;text-align:right;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;line-height:1.5;background:var(--bg)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;background:var(--surface)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;opacity:1}
+.explain{border-inline-start:4px solid var(--good);background:var(--good-soft);padding:12px 14px;border-radius:6px;display:flex;flex-direction:column;gap:6px}
+.explain.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain b{display:block}
+.explain .why{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .big{font-family:var(--display);font-weight:900;font-size:3.2rem;line-height:1;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:var(--muted);font-weight:700}
+.review{display:flex;flex-direction:column;gap:14px}
+.ritem{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.ritem .rq{font-weight:700}
+.ritem .you.bad{color:var(--bad)} .ritem .you.ok{color:var(--good)}
+.ritem .exp{color:var(--muted);font-size:.93rem}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dot{width:28px;height:28px;padding:0;border-radius:6px;font-size:.75rem;font-variant-numeric:tabular-nums}
+.dot.done{background:var(--accent-soft);border-color:var(--accent)}
+.dot.cur{outline:2px solid var(--accent)}
+.note{font-size:.88rem;color:var(--muted)}
+.navbar{position:sticky;bottom:0;z-index:5;background:var(--surface);margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.navbar button{min-height:46px;padding-inline:22px}
+@media (max-width:600px){.kbd{display:none}.wrap{padding-block:16px 24px;gap:14px}.panel{padding:16px}.navbar{margin-inline:-16px;padding-inline:16px}.opt{padding:14px 12px;min-height:48px}.q{font-size:1.15rem}}
+@media (max-width:480px){.modes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=10"></script>
+
+</head><body class="app app-quiz c-ktiva">
+<header class="ahead"><div class="ahd"><div class="strip"><a href="../">→ כתיבה מדעית</a><span></span></div><h1>המבחן לדוגמה של אילת</h1><p>22 השאלות של המבחן לדוגמה שאילת העלתה לאתר הקורס, באותו סדר ובאותו מבנה כמו במבחן האמיתי: 90 דקות, עונים על 20 (אם עונים על כולן נבדקות 20 הראשונות), כל תשובה 5%. ההסברים לקוחים מדף התשובות שלה.</p></div></header>
+<div class="wrap">
+  
+
+  <section id="setup" class="panel" aria-label="הגדרות">
+    <div class="field">
+      <span class="label">מצב</span>
+      <div class="modes">
+        <label class="chip mode"><input type="radio" name="mode" value="exam" checked><span><b>מבחן אמיתי</b><small>90 דקות, בלי רמזים. בסוף ציון, טבלה לפי מפגשים והסברים</small></span></label>
+        <label class="chip mode"><input type="radio" name="mode" value="practice"><span><b>תרגול</b><small>אחרי כל שאלה רואים את התשובה הנכונה וההסבר</small></span></label>
+      </div>
+    </div>
+    <div class="field"><div class="chips"><label class="chip"><input type="checkbox" id="timer-on" checked><span>שעון של 90 דקות (במצב מבחן)</span></label><label class="chip"><input type="checkbox" id="shuffle-opts"><span>לערבב את סדר התשובות</span></label></div></div>
+    <div class="row">
+      <span class="summary" id="avail">22 שאלות · עונים על 20</span>
+      <span class="spacer"></span>
+      <button class="primary" id="start">התחל</button>
+    </div>
+    <p class="note">כל שאלה מסומנת במפגש שבו הנושא נלמד. אם טעיתם, חזרו לחלק המתאים ב"צעד אחר צעד".</p>
+  </section>
+
+  <section id="quiz" class="panel" hidden aria-live="polite">
+    <div class="row">
+      <span class="meta" id="qmeta"></span>
+      <span class="spacer"></span>
+      <button id="quit">חזרה להגדרות</button>
+    </div>
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+    <p class="q" id="qtext"></p>
+    <ol class="opts" id="opts"></ol>
+    <div id="feedback" hidden></div>
+    <div class="row navbar">
+      <button id="prev">הקודמת</button>
+      <span class="spacer"></span>
+      <button class="primary" id="next">הבאה</button>
+    </div>
+    <div class="dots" id="dots" hidden></div>
+    <p class="note kbd">טיפ: אפשר לבחור תשובה במקשים 1–4 ולהתקדם ב-Enter.</p>
+  </section>
+
+  <section id="results" class="panel" hidden>
+    <div class="score"><span class="big" id="pct"></span><span id="scoreline"></span></div>
+    <div style="overflow-x:auto"><table id="bylesson"></table></div>
+    <div class="row">
+      <button class="primary" id="retry-wrong">לתרגל את הטעויות</button>
+      <button id="again">שוב מההתחלה</button>
+      <span class="spacer"></span>
+      <label class="chip"><input type="checkbox" id="show-wrong" checked><span>הצג רק טעויות</span></label>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</div>
+
+<script>
+const LESSONS={"1": "מפגש 1 · ידע מדעי וחקר התקשורת", "2": "מפגש 2 · שאלות, טענות וז'אנרים", "3": "מפגש 3 · מחזור החיים של הידע", "4": "מפגש 4 · אנטומיה של מאמר", "5": "מפגש 5 · איתור והערכת מקורות", "6": "מפגש 6 · ציטוט, APA ויושרה", "7": "מפגש 7 · בינה מלאכותית"};
+const $=id=>document.getElementById(id);
+let BANK=[],run=null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let wrongSet=new Set(store.get('sw-exam-wrong-v1',[]));
+function saveWrong(){store.set('sw-exam-wrong-v1',[...wrongSet])}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let timerId=null,deadline=0;
+function settings(){return{mode:document.querySelector('[name=mode]:checked').value}}
+function updateAvail(){}
+function restoreSettings(){}
+function start(list,mode){
+  const mix=$('shuffle-opts').checked;const items=list.map(q=>({q,order:mix?shuffle([0,1,2,3]):q.o.slice(),ans:null}));
+  run={mode,items,i:0};
+  $('setup').hidden=true;$('results').hidden=true;$('quiz').hidden=false;
+  $('dots').hidden=mode!=='exam';
+  document.querySelector('header').hidden=true;render();window.scrollTo(0,0);
+}
+$('start').onclick=()=>{const s=settings();start(BANK.slice(),s.mode);if(s.mode==='exam'&&$('timer-on').checked){deadline=Date.now()+90*60000;clearInterval(timerId);timerId=setInterval(()=>{const t=$('ttag');if(!run){clearInterval(timerId);return}const left=deadline-Date.now();if(left<=0){clearInterval(timerId);finish();return}if(t)t.textContent='⏱ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')},1000)}else{deadline=0}};
+
+function render(){
+  const it=run.items[run.i],q=it.q,n=run.items.length,exam=run.mode==='exam';
+  const answered=run.items.filter(x=>x.ans!==null).length;
+  const correct=run.items.filter(x=>x.ans===0).length;
+  $('qmeta').innerHTML=`<span class="tag">שאלה ${run.i+1} מתוך ${n}</span><span class="tag">${LESSONS[q.l].split(' · ')[0]}</span>${deadline&&exam?'<span class="tag" id="ttag"></span>':''}${exam?'':`<span class="tag">נכונות: ${correct}/${answered}</span>`}`;
+  $('prog').style.width=(answered/n*100)+'%';
+  $('qtext').textContent=q.q;
+  const ol=$('opts');ol.innerHTML='';
+  const locked=!exam&&it.ans!==null;
+  it.order.forEach((oi,pos)=>{
+    const li=document.createElement('li');const b=document.createElement('button');
+    b.className='opt';b.id=`opt-${pos}`;
+    b.innerHTML=`<span class="k">${pos+1}</span><span></span>`;b.lastChild.textContent=q.a[oi];
+    if(exam&&it.ans===oi)b.classList.add('sel');
+    if(locked){b.disabled=true;if(oi===0)b.classList.add('ok');else if(oi===it.ans)b.classList.add('no')}
+    b.onclick=()=>choose(oi);li.appendChild(b);ol.appendChild(li);
+  });
+  const fb=$('feedback');
+  if(locked){const ok=it.ans===0;fb.hidden=false;fb.className='explain'+(ok?'':' wrong');fb.innerHTML='';
+    const h=document.createElement('b');h.textContent=ok?'נכון!':'לא נכון. התשובה הנכונה: '+q.a[0];fb.appendChild(h);
+    const w=document.createElement('span');w.className='why';w.textContent='הסבר';fb.appendChild(w);
+    const p=document.createElement('div');p.textContent=q.e;fb.appendChild(p);
+  }else fb.hidden=true;
+  $('prev').disabled=run.i===0;
+  const last=run.i===n-1;
+  $('next').textContent=last?(exam?'סיום והגשה':'סיום'):'הבאה';
+  $('next').disabled=!exam&&it.ans===null;
+  if(exam){const d=$('dots');d.innerHTML='';run.items.forEach((x,k)=>{const b=document.createElement('button');b.className='dot'+(x.ans!==null?' done':'')+(k===run.i?' cur':'');b.textContent=k+1;b.setAttribute('aria-label',`מעבר לשאלה ${k+1}`);b.onclick=()=>{run.i=k;render()};d.appendChild(b)})}
+}
+function choose(oi){
+  const it=run.items[run.i];
+  if(run.mode==='practice'){if(it.ans!==null)return;it.ans=oi;
+    if(oi===0)wrongSet.delete(it.q.id);else wrongSet.add(it.q.id);saveWrong();}
+  else it.ans=oi;
+  render();
+  if(run.mode==='practice'){const fb=$('feedback');requestAnimationFrame(()=>{const r=fb.getBoundingClientRect(),nb=document.querySelector('.navbar').offsetHeight;if(r.bottom>innerHeight-nb)window.scrollBy({top:r.bottom-(innerHeight-nb)+12,behavior:'smooth'})})}
+}
+$('next').onclick=()=>{
+  if(run.i<run.items.length-1){run.i++;render();const t=$('quiz').getBoundingClientRect().top;if(t<0)window.scrollTo(0,window.scrollY+t-8)}
+  else if(run.mode==='exam'){
+    const left=run.items.filter(x=>x.ans===null).length;
+    if(left&&$('next').dataset.confirm!=='1'){$('next').dataset.confirm='1';$('next').textContent=`יש ${left} שאלות בלי תשובה. לחץ שוב להגשה`;return}
+    finish();
+  }else finish();
+};
+$('prev').onclick=()=>{if(run.i>0){run.i--;render()}};
+$('quit').onclick=()=>{clearInterval(timerId);deadline=0;document.querySelector('header').hidden=false;run=null;$('quiz').hidden=true;$('results').hidden=true;$('setup').hidden=false;updateAvail()};
+$('opts').addEventListener('click',()=>{delete $('next').dataset.confirm});
+
+function finish(){
+  delete $('next').dataset.confirm;
+  if(run.mode==='exam'){run.items.forEach(x=>{if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
+  clearInterval(timerId);const n=run.items.length,c=run.items.filter(x=>x.ans===0).length;
+  const first=run.items.slice(0,20).filter(x=>x.ans===0).length;
+  $('pct').textContent=Math.min(100,c*5);
+  $('scoreline').textContent=`${c} נכונות מתוך ${n} · ציון לפי השיטה של המבחן (5% לתשובה, עד 100): ${Math.min(100,c*5)}`;
+  const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,c:0};by[l].n++;if(x.ans===0)by[l].c++});
+  $('bylesson').innerHTML='<tr><th>מפגש</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l].split(' · ')[1]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
+  $('retry-wrong').disabled=c===n;
+  $('quiz').hidden=true;$('results').hidden=false;renderReview();window.scrollTo(0,0);
+}
+function renderReview(){
+  const only=$('show-wrong').checked,box=$('review');box.innerHTML='';
+  run.items.forEach((x,k)=>{
+    if(only&&x.ans===0)return;
+    const d=document.createElement('div');d.className='ritem';
+    const ok=x.ans===0;
+    d.innerHTML=`<div class="meta"><span class="tag">שאלה ${k+1}</span><span class="tag">${LESSONS[x.q.l].split(' · ')[0]}</span></div><div class="rq"></div><div class="you ${ok?'ok':'bad'}"></div>${ok?'':'<div class="right"></div>'}<div class="exp"></div>`;
+    d.querySelector('.rq').textContent=x.q.q;
+    d.querySelector('.you').textContent=(ok?'✓ ענית נכון: ':'✗ התשובה שלך: ')+(x.ans===null?'לא ענית':x.q.a[x.ans]);
+    if(!ok)d.querySelector('.right').textContent='התשובה הנכונה: '+x.q.a[0];
+    d.querySelector('.exp').textContent=x.q.e;
+    box.appendChild(d);
+  });
+  if(!box.children.length)box.innerHTML='<p class="note">אין טעויות. כל הכבוד!</p>';
+}
+$('show-wrong').onchange=renderReview;
+$('again').onclick=()=>$('quit').onclick();
+$('retry-wrong').onclick=()=>{deadline=0;start(run.items.filter(x=>x.ans!==0).map(x=>x.q),'practice')};
+
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.target.tagName==='INPUT')return;
+  const n=+e.key;if(n>=1&&n<=4){const b=$(`opt-${n-1}`);if(b&&!b.disabled)b.click()}
+  else if(e.key==='Enter'&&!$('next').disabled){e.preventDefault();$('next').click()}
+});
+
+restoreSettings();
+BANK=[{"id": "ex1", "l": 1, "d": 1, "q": "בבית של נועה תמיד אמרו שעיתון מודפס אמין יותר מאתרי חדשות, וגם היא חושבת כך. היא מעולם לא בדקה את זה. על מה מבוססת הידיעה של נועה?", "a": ["מסורת", "ניסיון אישי", "סמכות", "מחקר מדעי"], "e": "נועה מקבלת את הטענה כי \"תמיד אמרו כך\" בבית, ולא בדקה אותה. זו מסורת. סמכות הייתה מומחה מסוים שאמר זאת.", "o": [1, 2, 3, 0]}, {"id": "ex2", "l": 1, "d": 1, "q": "מחקר בודק מי מחזיק בבעלות על כלי התקשורת המרכזיים בישראל, ואיך הבעלות משפיעה על הנושאים שעולים לכותרות. לפי נוסחת לאסוול, לאיזה תחום מחקר הוא שייך?", "a": ["חקר המוען", "ניתוח תוכן", "חקר קהלים", "חקר השפעות"], "e": "המחקר בודק מי שולט במסר ומי מחליט מה עולה לכותרות: \"מי\" בנוסחת לאסוול.", "o": [0, 1, 2, 3]}, {"id": "ex3", "l": 1, "d": 1, "q": "מאמן כושר מספר בהתלהבות על הלקוחות שהצליחו לרדת במשקל בשיטה שלו, ולא שם לב ללקוחות שלא הצליחו. באיזו מלכודת של חשיבה יומיומית הוא נופל?", "a": ["תצפית סלקטיבית", "הכללת-יתר", "הסתמכות על מסורת", "הסקה לא הגיונית"], "e": "הוא שם לב רק למקרים שתומכים במה שכבר חשב. זו תצפית סלקטיבית. הכללת-יתר הייתה מסקנה על כולם מכמה מקרים.", "o": [1, 2, 0, 3]}, {"id": "ex4", "l": 2, "d": 1, "q": "השאלה \"האם ראוי שבתי ספר יאסרו טלפונים ניידים?\" היא שאלה ערכית. איזו שאלה אמפירית אפשר לגזור ממנה?", "a": ["\"האם תלמידים בבתי ספר שאסרו טלפונים מדווחים על פחות הסחות דעת בשיעורים?\"", "\"האם מותר לתלמידים להחזיק טלפון בהפסקות?\"", "\"מהו טלפון חכם?\"", "\"האם בתי ספר צריכים להתחשב בדעת ההורים?\""], "e": "רק בשאלה הזו אפשר לאסוף נתונים: להשוות הסחות דעת בין בתי ספר. השאלות על מה מותר ומה צריך – ערכיות, ו\"מהו טלפון חכם\" – הגדרתית.", "o": [1, 0, 2, 3]}, {"id": "ex5", "l": 2, "d": 1, "q": "חוקרת כתבה במאמר: \"בעבודה זו, אוריינות חדשות היא היכולת להבחין בין ידיעה עובדתית לבין דעה, ולזהות את מקור הידיעה.\" מה היא עשתה?", "a": ["המשגה של המושג", "הפעלה של המושג", "ניסוח השערה", "שלילת הסבר חלופי"], "e": "היא הגדירה למה היא מתכוונת במושג. זו המשגה. הפעלה הייתה החלטה איך למדוד אותו, למשל בשאלון.", "o": [0, 1, 2, 3]}, {"id": "ex6", "l": 2, "d": 1, "q": "נמצא שבערים שבהן יש יותר אנטנות סלולר, יש גם יותר מקרי שפעת. מה ההסבר הסביר ביותר לקשר?", "a": ["משתנה שלישי, גודל האוכלוסייה, קשור לשניהם", "האנטנות גורמות לשפעת", "השפעת גורמת להקמת אנטנות", "שני המשתנים נמדדו בצורה שגויה"], "e": "בערים גדולות יש גם יותר אנטנות וגם יותר אנשים שחולים בשפעת. המשתנה השלישי מסביר את הקשר.", "o": [1, 2, 3, 0]}, {"id": "ex7", "l": 2, "d": 1, "q": "מה מאפיין כתיבה עיתונאית, בהשוואה לכתיבה מדעית?", "a": ["היא פונה לציבור הרחב שקורא מהר, ומחויבת לדיוק עובדתי ולעדכניות", "היא נכתבת לעמיתים ביקורתיים, ומבוססת על נתונים שנאספו בשיטה גלויה", "היא אינה מחויבת לדיוק עובדתי", "היא נועדה בעיקר לשכנע לקוחות"], "e": "זו השורה של הכתיבה העיתונאית בטבלת הז'אנרים. עמיתים ביקורתיים ושיטה גלויה מתארים כתיבה מדעית, ושכנוע לקוחות – כתיבה שיווקית.", "o": [1, 2, 0, 3]}, {"id": "ex8", "l": 2, "d": 1, "q": "שאלת מחקר: \"האם צפייה בסרטוני הסברה על עישון פסיבי משנה את עמדות ההורים כלפי עישון בבית?\" מהו המשתנה הבלתי תלוי?", "a": ["הצפייה בסרטוני ההסברה", "עמדות ההורים כלפי עישון בבית", "ההורים", "העישון הפסיבי"], "e": "המשתנה הבלתי תלוי הוא זה שלגביו שואלים אם הוא משפיע: הצפייה. העמדות הן המשתנה התלוי.", "o": [1, 0, 2, 3]}, {"id": "ex9", "l": 3, "d": 1, "q": "בכנס מדעי הציגה חוקרת ממצאים ראשוניים ממחקר שעדיין לא הסתיים. סטודנט רוצה לצטט אותם בעבודה. מה כדאי לו לעשות קודם?", "a": ["לבדוק אם המחקר פורסם מאז כמאמר בכתב עת", "לצטט, כי פרסום בכנס עבר שיפוט עמיתים מלא", "לא לצטט בשום מקרה, כי כנס אינו מקור מדעי", "לצטט את מצגת הכנס מהרשתות החברתיות של החוקרת"], "e": "בכנס מוצג לעיתים מחקר לא גמור, שעבר בדיקה פחות קפדנית. אם המחקר פורסם מאז כמאמר, עדיף לצטט את המאמר.", "o": [1, 2, 3, 0]}, {"id": "ex10", "l": 3, "d": 1, "q": "השופטים המליצו לכתב העת \"לתקן\" מאמר שהוגש. מה קורה בדרך כלל אחר כך?", "a": ["החוקרים מתקנים, מסבירים מה שינו, והמאמר עובר סבב שיפוט נוסף", "המאמר מתפרסם מיד, והתיקונים נעשים אחרי הפרסום", "המאמר נדחה, וצריך להגיש אותו לכתב עת אחר", "העורך מתקן את המאמר בעצמו"], "e": "כמעט אף מאמר לא מתקבל בלי תיקונים. אחרי התיקון יש בדרך כלל סבב נוסף.", "o": [0, 1, 2, 3]}, {"id": "ex11", "l": 3, "d": 1, "q": "מחקר נערך על עכברים, ומצא שקפאין שיפר את הזיכרון שלהם במשימה מסוימת. הכותרת באתר חדשות: \"מחקר: כוס קפה בבוקר תשפר לכם את הזיכרון.\" איזו הגזמה יש בכותרת?", "a": ["הסקה על בני אדם ממחקר בבעלי חיים", "הכללה מסטודנטים לכל הציבור", "ניסוח של מתאם כאילו הוא סיבה", "אין הגזמה, כי המחקר היה ניסוי"], "e": "זו אחת משלוש ההגזמות הנפוצות שנלמדו: מעכברים לבני אדם. גם העצה (\"כוס קפה בבוקר\") הוספה בכותרת.", "o": [1, 2, 0, 3]}, {"id": "ex12", "l": 3, "d": 1, "q": "מה מבדיל סקירה שיטתית מסקירה מסורתית?", "a": ["בסקירה שיטתית נקבעים מראש כללים: באילו מאגרים לחפש, ואילו מחקרים לכלול", "בסקירה שיטתית החוקרים אוספים נתונים חדשים", "סקירה שיטתית מתפרסמת רק בכנסים", "סקירה שיטתית כוללת מחקר אחד בלבד"], "e": "סקירה שיטתית קובעת מראש איך מחפשים ומה נכלל. אף סקירה לא אוספת נתונים חדשים.", "o": [1, 0, 2, 3]}, {"id": "ex13", "l": 4, "d": 1, "q": "באיזה חלק של מאמר אמפירי החוקרים מפרשים את הממצאים שלהם ומשווים אותם למחקרים קודמים?", "a": ["בפרק הדיון", "בתקציר", "בפרק השיטה", "בפרק הממצאים"], "e": "בדיון החוקרים שואלים \"מה זה אומר\": מפרשים, משווים למחקרים קודמים ומציינים מגבלות.", "o": [1, 2, 3, 0]}, {"id": "ex14", "l": 4, "d": 1, "q": "לפי גישת \"שלושת המעברים\" לקריאת מאמר, מה עושים במעבר הראשון?", "a": ["קוראים כותרת, תקציר, כותרות הפרקים ומסקנות, ומחליטים אם להמשיך", "קוראים את כל המאמר לעומק, כמו שופטים", "בודקים את כל הניתוחים הסטטיסטיים", "קוראים רק את רשימת המקורות"], "e": "המעבר הראשון קצר, כחמש דקות, ומטרתו להחליט אם להמשיך. קריאה לעומק היא המעבר השלישי.", "o": [1, 2, 0, 3]}, {"id": "ex15", "l": 4, "d": 1, "q": "במאמר אמפירי בחקר התקשורת יש, בנוסף למבוא, שיטה, ממצאים ודיון, גם פרק נפרד לסקירת ספרות ופרק נפרד למגבלות. מה נכון?", "a": ["זה מקובל: IMRaD הוא שלד, והמאמר עדיין בנוי סביבו", "זה אומר שהמאמר אינו אמפירי", "זה אומר שהמאמר עוד לא עבר שיפוט עמיתים", "מאמר כזה הוא מאמר סקירה"], "e": "IMRaD הוא שלד, לא כלל. במדעי החברה מקובל להוסיף פרקים, כמו במאמר שקראנו במפגש 4.", "o": [0, 1, 2, 3]}, {"id": "ex16", "l": 5, "d": 1, "q": "סטודנטית עוברת על רשימת המקורות של מאמר מ-2020, כדי למצוא עוד מחקרים בנושא. מה המגבלה של השיטה הזו?", "a": ["היא מוצאת רק מחקרים שפורסמו לפני 2020", "היא מוצאת רק מקורות פופולריים", "היא מוצאת רק מחקרים שציטטו את המאמר", "אין לה מגבלה"], "e": "כדור-שלג אחורה מוביל רק למחקרים שקדמו למאמר. למחקרים מאוחרים יותר מגיעים דרך \"צוטט על ידי\".", "o": [1, 0, 2, 3]}, {"id": "ex17", "l": 5, "d": 1, "q": "מה הצעד הראשון בבניית חיפוש מקורות לשאלת מחקר?", "a": ["לפרק את השאלה למושגים, ולמצוא לכל מושג מילים נרדפות באנגלית", "להקליד את השאלה המלאה בתיבת החיפוש", "לבקש מכלי בינה מלאכותית רשימת מאמרים", "לחפש רק בעברית"], "e": "מנוע חיפוש לא מבין שאלות, הוא מחפש מילים. לכן מפרקים למושגים ולמילים נרדפות.", "o": [1, 2, 3, 0]}, {"id": "ex18", "l": 5, "d": 1, "q": "מה השימוש הנכון בוויקיפדיה בעבודה אקדמית?", "a": ["נקודת פתיחה להבנת הנושא ולמציאת מקורות בהערות השוליים, אבל לא מצטטים אותה כראיה", "מצטטים אותה כמו כל מקור מדעי", "אסור לפתוח אותה בכלל", "מצטטים אותה רק אם הערך ארוך"], "e": "ויקיפדיה היא ספרות פופולרית: טובה להתמצאות ולמציאת מקורות, אבל לא ראיה.", "o": [0, 1, 2, 3]}, {"id": "ex19", "l": 6, "d": 1, "q": "איזו מהבאות אינה אחת הסיבות לצטט מקורות, כפי שנלמד בקורס?", "a": ["להאריך את העבודה עד להיקף הנדרש", "לתת קרדיט למי שמצא את הממצא", "לאפשר לקורא לחזור למקור ולבדוק", "לחזק את הטיעון בראיות"], "e": "שלוש הסיבות שנלמדו: קרדיט, בדיקה וחיזוק הטיעון. הארכת העבודה אינה אחת מהן.", "o": [1, 2, 0, 3]}, {"id": "ex20", "l": 6, "d": 1, "q": "ברישום של פרק בספר ערוך לפי APA 7, מה בא אחרי המילה In?", "a": ["שם העורך, אחריו (Ed.), ואחריו שם הספר בנטוי", "שם כתב העת בנטוי", "כותרת הפרק בנטוי", "שם ההוצאה לאור"], "e": "למשל: In M. Mizrahi (Ed.), Communication in Israel (pp. 101–120). כותרת הפרק באה לפני In, בלי נטוי.", "o": [1, 0, 2, 3]}, {"id": "ex21", "l": 7, "d": 1, "q": "מה פירוש \"ביטחון מדומה\" של מודל שפה?", "a": ["הוא כותב באותו טון בטוח כשהוא צודק וכשהוא טועה", "הוא מסרב לענות כשהוא לא בטוח", "הוא תמיד מציין כמה הוא בטוח בתשובה", "הוא בטוח רק בנושאים שבהם יש מחקרים רבים"], "e": "לכלי אין \"אני לא בטוח\" מובנה. הטון הבטוח אינו ראיה לכך שהתשובה נכונה.", "o": [0, 1, 2, 3]}, {"id": "ex22", "l": 7, "d": 1, "q": "סטודנט השתמש בכלי בינה מלאכותית כדי לתרגם מאמר באנגלית ולהבין אותו, וכתב את העבודה בעצמו. מה נכון לפי מדיניות הקורס?", "a": ["מותר, וצריך לציין את השימוש בהצהרה", "אסור, כי כל שימוש בכלי בעבודה אסור", "מותר, ואין צורך לציין זאת", "מותר רק אם המרצה אישר מראש"], "e": "תרגום כדי להבין הוא שימוש מותר, כי הכתיבה של הסטודנט. אבל כל שימוש מצוין בהצהרה.", "o": [1, 2, 0, 3]}];
+</script>
