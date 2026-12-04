@@ -54,7 +54,7 @@
   }catch(e){}
   /* shared leaderboard on question banks and exams */
   var BOARD_PAGES=['ktiva/quiz/','ktiva/exam/','mavo/quiz/','mavo/hard/','mavo/hai/','digital/practice/','digital/set1/','digital/set2/'];
-  if(BOARD_PAGES.indexOf(rel)>-1){var bs=document.createElement('script');bs.src=ROOT+'assets/board.js?v=2';bs.defer=true;document.head.appendChild(bs)}
+  if(BOARD_PAGES.indexOf(rel)>-1){var bs=document.createElement('script');bs.src=ROOT+'assets/board.js?v=3';bs.defer=true;document.head.appendChild(bs)}
   var installEvt=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;var ib=document.querySelector('.installbox');if(ib)ib.hidden=false});
   window.addEventListener('appinstalled',function(){var ib=document.querySelector('.installbox');if(ib)ib.remove()});

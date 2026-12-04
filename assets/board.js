@@ -13,6 +13,10 @@
 
   function getName(){try{return localStorage.getItem(NAMEKEY)||''}catch(e){return ''}}
   function setName(n){try{localStorage.setItem(NAMEKEY,n)}catch(e){}}
+  function owner(){var o='';try{o=localStorage.getItem('studyroom-owner')||''}catch(e){}
+    if(!o){o=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,function(){return (Math.random()*16|0).toString(16)});try{localStorage.setItem('studyroom-owner',o)}catch(e){}}
+    return o}
+  function sentHere(v){var k='studyroom-sent-'+QUIZ;try{if(v===undefined)return localStorage.getItem(k)==='1';if(v)localStorage.setItem(k,'1');else localStorage.removeItem(k)}catch(e){}return false}
   function clean(n){return String(n||'').replace(/\s+/g,' ').trim().slice(0,24)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function api(path,opt){
@@ -37,6 +41,8 @@
   '.srboard .empty{color:var(--mute)}'+
   '.srsent{margin:14px 0 0;font-size:15px;color:var(--mute)}.srsent b{color:var(--ink)}'+
   '.srsent input{border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;padding:6px 8px;margin-inline-end:6px}'+
+  '.srsent button.ghost,.srboard button.ghost{background:none;color:var(--ink);font-weight:500}.srsent button{margin-inline-end:6px}'+
+  '.srboard .mine{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}'+
   '.srsent button{border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}';
 
   var board=null,nameBox=null;
@@ -44,10 +50,10 @@
   function drawName(){
     if(!nameBox)return;var n=getName();
     if(n){
-      nameBox.innerHTML='<span>משתתף/ת בלוח התוצאות בתור <b>'+esc(n)+'</b></span><button type="button" class="ghost">שינוי שם</button>';
+      nameBox.innerHTML='<span>השם שלך ללוח התוצאות: <b>'+esc(n)+'</b></span><button type="button" class="ghost">שינוי שם</button>';
       nameBox.querySelector('button').onclick=function(){setName('');drawName();var i=nameBox.querySelector('input');if(i)i.focus()};
     }else{
-      nameBox.innerHTML='<span class="k">לוח התוצאות</span><input type="text" maxlength="24" placeholder="השם שיופיע בלוח (אפשר כינוי)" aria-label="השם שלך בלוח התוצאות"><button type="button">שמירה</button>';
+      nameBox.innerHTML='<span class="k">לוח התוצאות · לא חובה</span><input type="text" maxlength="24" placeholder="השם שיופיע בלוח (אפשר כינוי)" aria-label="השם שלך בלוח התוצאות"><button type="button">שמירה</button>';
       var inp=nameBox.querySelector('input');
       function save(){var v=clean(inp.value);if(!v){inp.focus();return}setName(v);drawName();loadBoard()}
       nameBox.querySelector('button').onclick=save;
@@ -63,9 +69,24 @@
       .then(function(rows){
         var me=getName();
         if(!rows.length){body.innerHTML='<tr><td colspan="4" class="empty">עוד אין תוצאות. מי ראשון?</td></tr>';return}
-        body.innerHTML=rows.map(function(r,i){return '<tr'+(r.name===me?' class="me"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.name)+'</td><td class="p">'+r.best+'%</td><td>'+r.answered+'</td></tr>'}).join('');
+        body.innerHTML=rows.map(function(r,i){return '<tr'+(r.name===me&&sentHere()?' class="me"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.name)+'</td><td class="p">'+r.best+'%</td><td>'+r.answered+'</td></tr>'}).join('');
       })
+      .then(drawMine)
       .catch(function(){body.innerHTML='<tr><td colspan="4" class="empty">לא הצלחתי לטעון את הלוח כרגע.</td></tr>'});
+  }
+
+  function drawMine(){
+    if(!board)return;var box=board.querySelector('.mine');
+    if(!sentHere()){box.hidden=true;box.innerHTML='';return}
+    box.hidden=false;box.innerHTML='<span>שלחת ציונים ללוח הזה מהמכשיר הזה.</span><button type="button" class="ghost">להסיר את הציונים שלי מהלוח</button>';
+    var b=box.querySelector('button'),armed=false;
+    b.onclick=function(){
+      if(!armed){armed=true;b.textContent='בטוח? כן, להסיר';return}
+      b.disabled=true;b.textContent='מסיר…';
+      api('rpc/delete_my_scores',{method:'POST',body:JSON.stringify({p_owner:owner(),p_quiz:QUIZ})})
+        .then(function(r){if(!r.ok)throw 0;sentHere(false);box.innerHTML='<span>הציונים שלך הוסרו מהלוח.</span>';loadBoard()})
+        .catch(function(){b.disabled=false;armed=false;b.textContent='לא הצלחתי להסיר. לנסות שוב'});
+    };
   }
 
   var lastSent='';
@@ -73,9 +94,10 @@
     var name=getName();var key=name+'|'+c+'|'+n;
     if(Date.now()-(+lastSent.split('#')[1]||0)<4000&&lastSent.split('#')[0]===key)return;
     lastSent=key+'#'+Date.now();
-    api('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({quiz:QUIZ,name:name,correct:c,total:n})})
+    api('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({quiz:QUIZ,name:name,correct:c,total:n,owner:owner()})})
       .then(function(r){
-        if(where)where.innerHTML=r.ok?'נשמר בלוח התוצאות בתור <b>'+esc(name)+'</b>: '+Math.round(c/n*100)+'%, '+n+' שאלות.':'לא הצלחתי לשמור בלוח כרגע.';
+        if(r.ok)sentHere(true);
+        if(where)where.innerHTML=r.ok?'נוסף ללוח התוצאות בתור <b>'+esc(name)+'</b>: '+Math.round(c/n*100)+'%, '+n+' שאלות. אפשר להסיר מתחת ללוח.':'לא הצלחתי לשמור בלוח כרגע.';
         loadBoard();
       })
       .catch(function(){if(where)where.textContent='לא הצלחתי לשמור בלוח כרגע.'});
@@ -88,12 +110,14 @@
     var note=document.createElement('p');note.className='srsent';
     var old=document.querySelector('.srsent');if(old)old.remove();
     if(spot&&spot.parentNode)spot.parentNode.insertBefore(note,spot.nextSibling);
-    if(getName()){note.textContent='שומר בלוח התוצאות…';send(c,n,note);return}
-    note.innerHTML='רוצה להופיע בלוח התוצאות? <input type="text" maxlength="24" placeholder="שם או כינוי" aria-label="שם ללוח התוצאות"><button type="button">שמירה</button>';
+    var pct=Math.round(c/n*100),nm=getName();
+    note.innerHTML=nm?'להוסיף את הציון ('+pct+'%) ללוח התוצאות בתור <b>'+esc(nm)+'</b>? <button type="button" class="yes">הוספה ללוח</button><button type="button" class="ghost no">לא, תודה</button>'
+      :'להוסיף את הציון ('+pct+'%) ללוח התוצאות? <input type="text" maxlength="24" placeholder="שם או כינוי" aria-label="שם ללוח התוצאות"><button type="button" class="yes">הוספה ללוח</button><button type="button" class="ghost no">לא, תודה</button>';
     var inp=note.querySelector('input');
-    function go(){var v=clean(inp.value);if(!v){inp.focus();return}setName(v);drawName();note.textContent='שומר…';send(c,n,note)}
-    note.querySelector('button').onclick=go;
-    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
+    function go(){if(inp){var v=clean(inp.value);if(!v){inp.focus();return}setName(v);drawName()}note.textContent='שומר…';send(c,n,note)}
+    note.querySelector('.yes').onclick=go;
+    note.querySelector('.no').onclick=function(){note.textContent='הציון לא נשלח ללוח.'};
+    if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
   };
 
   if(!on)return;
@@ -105,7 +129,7 @@
     if(first)host.insertBefore(nameBox,first);else host.insertBefore(nameBox,host.firstChild);
     drawName();
     board=document.createElement('section');board.className='srboard';board.setAttribute('aria-label','לוח התוצאות');
-    board.innerHTML='<h2>לוח התוצאות</h2><p class="sub">הציון הכי טוב של כל משתתף/ת, וכמה שאלות ענו בסך הכול.</p><table><thead><tr><th>#</th><th>שם</th><th>ציון הכי טוב</th><th>שאלות שענו</th></tr></thead><tbody><tr><td colspan="4" class="empty">טוען…</td></tr></tbody></table>';
+    board.innerHTML='<h2>לוח התוצאות</h2><p class="sub">הציון הכי טוב של כל משתתף/ת, וכמה שאלות ענו בסך הכול. ההשתתפות לא חובה: בסוף כל סבב שואלים אם להוסיף את הציון.</p><table><thead><tr><th>#</th><th>שם</th><th>ציון הכי טוב</th><th>שאלות שענו</th></tr></thead><tbody><tr><td colspan="4" class="empty">טוען…</td></tr></tbody></table><div class="mine" hidden></div>';
     host.appendChild(board);
     loadBoard();
   }
