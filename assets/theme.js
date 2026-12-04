@@ -60,8 +60,22 @@
   window.addEventListener('appinstalled',function(){var ib=document.querySelector('.installbox');if(ib)ib.remove()});
   function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
   if('serviceWorker' in navigator&&location.protocol==='https:'){
-    window.addEventListener('load',function(){navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT}).catch(function(){})});
+    window.addEventListener('load',function(){navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT,updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})});
+    /* a new service worker took over: show the fresh version */
+    var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadSW&&!swReloaded){swReloaded=true;location.reload()}});
   }
+  /* home-screen app: the phone resumes the old page, so reload it when coming back after a while */
+  (function(){var hiddenAt=0;
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='hidden'){hiddenAt=Date.now();return}
+      var away=hiddenAt?Date.now()-hiddenAt:0;hiddenAt=0;
+      if(away<30000)return;
+      if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){});
+      var busy=document.querySelector('#quiz:not([hidden]),#stage .qcard,input:focus,textarea:focus');
+      if(standalone()&&!busy)location.reload();
+    });
+  })();
 
   /* ---------- remember the last page per course ---------- */
   if(course&&sub){
