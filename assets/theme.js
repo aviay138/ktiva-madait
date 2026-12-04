@@ -162,13 +162,12 @@
       if(hero&&!standalone()){
         var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
         var ib=document.createElement('div');ib.className='installbox';
-        ib.innerHTML='<button type="button">להוסיף את חדר הלימוד למסך הבית</button><div class="tip" hidden></div>';
+        ib.innerHTML='<button type="button">הוספה למסך הבית</button><div class="tip" hidden></div>';
         var tip=ib.querySelector('.tip');
         ib.querySelector('button').onclick=function(){
           if(installEvt){installEvt.prompt();installEvt.userChoice.then(function(){installEvt=null});return}
           tip.hidden=false;
-          tip.innerHTML=ios?'באייפון זה עובד רק ב<b>ספארי</b>:<ol><li>לוחצים על <b>⋯</b> (שלוש הנקודות) ליד שורת הכתובת למטה, או על כפתור <b>השיתוף</b> (ריבוע עם חץ למעלה).</li><li>לוחצים <b>שיתוף</b>, וגוללים למטה ברשימה.</li><li>בוחרים <b>"הוספה למסך הבית"</b>.</li><li>משאירים דלוק את <b>"פתיחה כאפליקציית רשת"</b> ולוחצים <b>הוספה</b>.</li></ol>'
-            :'בכרום: לוחצים על <b>⋮</b> בפינה, ובוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת אפליקציה"</b>.';
+          tip.innerHTML=ios?'בספארי: <b>⋯</b> ← <b>שיתוף</b> ← <b>הוספה למסך הבית</b>':'בכרום: <b>⋮</b> ← <b>הוספה למסך הבית</b>';
         };
         hero.appendChild(ib);
       }
