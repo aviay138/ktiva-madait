@@ -2,8 +2,8 @@
    כל עמוד שאלות קורא ל-SRScore(correct, total) כשהתרגול מסתיים.
    השמות והציונים נשמרים ב-Supabase (טבלה scores, תצוגה leaderboard). */
 (function(){
-  var SB_URL='';   /* https://xxxx.supabase.co */
-  var SB_KEY='';   /* publishable / anon key, public by design */
+  var SB_URL='https://ukbfkgmkqojkiuxfuyec.supabase.co';   /* https://xxxx.supabase.co */
+  var SB_KEY='sb_publishable_0MeOTYK7etuMPb20LPVknQ_2hDjj_6b';   /* publishable / anon key, public by design */
   var NAMEKEY='studyroom-name';
   var ROOT=(document.currentScript&&document.currentScript.src||'').replace(/assets\/board\.js.*$/,'');
   var rel=location.href.split('#')[0].split('?')[0];
