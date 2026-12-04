@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
-(async()=>{const b=await chromium.launch();const R='/home/claude/ktiva-madait/';const out=process.argv[2]||R+'ktiva/files/ktiva-summary.pdf';
-const p=await b.newPage();await p.goto('file://'+R+'ktiva/summary/index.html');
+(async()=>{const b=await chromium.launch();const R='/home/claude/ktiva-madait/';const PAGE=process.argv[3]||'ktiva/summary/';const out=process.argv[2]||R+'ktiva/files/ktiva-summary.pdf';
+const p=await b.newPage();await p.goto('file://'+R+PAGE+'index.html');
 await p.evaluate(()=>{
   const main=document.querySelector('main.doc');
   // headings one level down, like the Mavo summary
@@ -21,9 +21,9 @@ await p.evaluate(()=>{
   const sec=document.createElement('section');sec.className='answers';
   sec.innerHTML='<h2 id="answers">תשובות</h2><p>התשובות לשאלות "בדקו את עצמכם" ולשאלות התרגול, לפי המספר שמופיע ליד כל שאלה.</p>'+
     ans.map(a=>'<div class="ans"><div class="an">'+a.n+(a.part?' · '+a.part:'')+'</div>'+a.html+'</div>').join('');
-  main.appendChild(sec);
+  if(ans.length)main.appendChild(sec);
   // toc: add the answers entry
-  const toc=main.querySelector('.toc ol');if(toc){const li=document.createElement('li');li.innerHTML='<a href="#answers">תשובות</a>';toc.appendChild(li)}
+  const toc=main.querySelector('.toc ol');if(toc&&ans.length){const li=document.createElement('li');li.innerHTML='<a href="#answers">תשובות</a>';toc.appendChild(li)}
   const st=document.createElement('style');st.textContent=`
    html,body{background:#fff!important;color:#111!important}
    body{font-family:"IBM Plex Sans Hebrew",Arial,sans-serif!important;font-size:11pt!important;line-height:1.65!important}
