@@ -81,7 +81,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 @media (max-width:480px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=13"></script>
+<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=14"></script>
 
 </head><body class="app app-quiz c-ktiva">
 <header class="ahead"><div class="ahd"><div class="strip"><a href="../">→ כתיבה מדעית</a><span></span></div><h1>מאגר שאלות</h1><p>173 שאלות אמריקאיות לקראת מבחן האמצע (8.12.26), רק מנושאי דף המיקוד וסרטוני המפגשים המקוונים, ברמה קלה וברמה קשה. אחרי כל תשובה, נכונה או שגויה, מופיע הסבר. אפשר לתרגל, או לעשות מבחן ולקבל ציון בסוף.</p></div></header>
@@ -258,7 +258,7 @@ function finish(){
   if(run.mode==='exam'){run.items.forEach(x=>{if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
   const n=run.items.length,c=run.items.filter(x=>x.ans===0).length;
   $('pct').textContent=Math.round(c/n*100);
-  $('scoreline').textContent=`${c} נכונות מתוך ${n}`;
+  $('scoreline').textContent=`${c} נכונות מתוך ${n}`;window.SRScore&&SRScore(c,n);
   const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,c:0};by[l].n++;if(x.ans===0)by[l].c++});
   $('bylesson').innerHTML='<tr><th>חלק</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
   $('retry-wrong').disabled=c===n;

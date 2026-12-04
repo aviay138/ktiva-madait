@@ -81,7 +81,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 @media (max-width:480px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=13"></script>
+<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=14"></script>
 
 </head><body class="app app-quiz c-ktiva">
 <header class="ahead"><div class="ahd"><div class="strip"><a href="../">→ כתיבה מדעית</a><span></span></div><h1>המבחן לדוגמה של אילת</h1><p>22 השאלות של המבחן לדוגמה שאילת העלתה לאתר הקורס, באותו סדר ובאותו מבנה כמו במבחן האמיתי: 90 דקות, עונים על 20 (אם עונים על כולן נבדקות 20 הראשונות), כל תשובה 5%. ההסברים לקוחים מדף התשובות שלה. <b>שימו לב:</b> המבחן לדוגמה מסומן "סמסטר ב'", ו-8 מהשאלות בו (6, 7, 14–18, 21) עוסקות בנושאים שלא מופיעים בדף המיקוד שלכם. הן מסומנות "(לא במיקוד)".</p></div></header>
@@ -214,7 +214,7 @@ function finish(){
   clearInterval(timerId);const n=run.items.length,c=run.items.filter(x=>x.ans===0).length;
   const first=run.items.slice(0,20).filter(x=>x.ans===0).length;
   $('pct').textContent=Math.min(100,c*5);
-  $('scoreline').textContent=`${c} נכונות מתוך ${n} · ציון לפי השיטה של המבחן (5% לתשובה, עד 100): ${Math.min(100,c*5)}`;
+  $('scoreline').textContent=`${c} נכונות מתוך ${n} · ציון לפי השיטה של המבחן (5% לתשובה, עד 100): ${Math.min(100,c*5)}`;window.SRScore&&SRScore(c,n);
   const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,c:0};by[l].n++;if(x.ans===0)by[l].c++});
   $('bylesson').innerHTML='<tr><th>מפגש</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l].split(' · ')[1]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
   $('retry-wrong').disabled=c===n;

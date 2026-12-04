@@ -81,7 +81,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:480px){.card{padding:16px}.big{font-size:2.4rem}.tab{font-size:.85rem}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=13"></script>
+<link rel="stylesheet" href="../../assets/app.css?v=2"><script src="../../assets/theme.js?v=14"></script>
 
 <div class="wrap" dir="rtl" lang="he">
   <header style="display:flex;flex-direction:column;gap:6px">
@@ -297,7 +297,7 @@ function finish(){
   const base=ex?deck.length:answers.filter(x=>x!==null).length, sc=score(), pct=base?Math.round(sc/base*100):0;
   $("endEyebrow").textContent=ex?"תוצאת המבחן המדומה":"סיכום התרגול";
   $("pct").textContent=pct+"%";
-  $("raw").textContent=sc+" נכונות מתוך "+base+(ex?" שאלות":" שאלות שענית עליהן");
+  $("raw").textContent=sc+" נכונות מתוך "+base+(ex?" שאלות":" שאלות שענית עליהן");window.SRScore&&SRScore(sc,base);
   $("verdict").textContent=pct>=85?"מוכן למבחן":pct>=70?"מצב טוב, עוד קצת חזרה":pct>=50?"כדאי לחזור על החומר":"שווה לעבור שוב על הסיכום";
   const tb=$("bytopic"); tb.innerHTML="<tr><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>";
   TOPICS.forEach((name,t)=>{const r=deck.map((q,i)=>({q,a:answers[i]})).filter(x=>x.q.t===t&&(ex||x.a!==null)); if(!r.length)return;

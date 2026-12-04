@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השאלות של חי · מבוא לתקשורת · חדר הלימוד</title>
 <meta name="description" content="25 שאלות יישום למבחן האמצע במבוא לתקשורת, שכתב חי, נבדקו מול המצגות.">
-<link rel="stylesheet" href="../../assets/site.css?v=10"><script src="../../assets/theme.js?v=13"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=10"><script src="../../assets/theme.js?v=14"></script>
 <style>
 .hq{max-width:760px;margin:0 auto;padding:0 20px 120px}
 body .themebtn{bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -92,7 +92,7 @@ function draw(){
 }
 function results(){
   done=true;const t=tally();const wrong=Q.map((q,i)=>i).filter(i=>st.ans[i]!==null&&st.ans[i]!==Q[i].correctIndex);const skip=Q.map((q,i)=>i).filter(i=>st.ans[i]===null);
-  const p=Math.round(100*t.ok/Q.length);
+  const p=Math.round(100*t.ok/Q.length);window.SRScore&&SRScore(t.ok,t.ok+t.no);
   stage.innerHTML=`<div class="res"><div class="big">${t.ok}/${Q.length}</div><p>${p>=85?'מוכן למבחן.':p>=65?'כמעט שם. כדאי לעבור על הטעויות.':'שווה לחזור לסיכום ולנסות שוב.'}</p></div>
   ${wrong.length?`<div class="mist"><h3>לחזור אליהן</h3>${wrong.map(i=>`<button class="mi" data-go="${i}"><b>${i+1}. ${esc(Q[i].topic)}</b><span>${esc(Q[i].question.slice(0,110))}…</span></button>`).join('')}</div>`:''}
   ${skip.length?`<p style="color:var(--mute)">דילגת על ${skip.length} שאלות.</p>`:''}`;
