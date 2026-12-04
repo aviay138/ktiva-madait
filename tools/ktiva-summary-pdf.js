@@ -24,12 +24,32 @@ await p.evaluate(()=>{
   main.appendChild(sec);
   // toc: add the answers entry
   const toc=main.querySelector('.toc ol');if(toc){const li=document.createElement('li');li.innerHTML='<a href="#answers">תשובות</a>';toc.appendChild(li)}
-  const st=document.createElement('style');st.textContent=
-   '.doc strong,.doc b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 22%,transparent) 62%)!important}'+
-   '.morenav,.themebtn,.srname,.srboard,.installbox{display:none!important}'+
-   '.doc .ansref{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;border:1px dashed var(--ink);padding:5px 10px;display:inline-block;margin:0 0 16px}'+
-   '.doc .answers{break-before:page}.doc .ans{break-inside:avoid;border-bottom:1px solid var(--rule);padding:8px 0 4px}'+
-   '.doc .ans .an{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mute);margin-bottom:4px}.doc .ans p{margin:0 0 6px}';
+  const st=document.createElement('style');st.textContent=`
+   html,body{background:#fff!important;color:#111!important}
+   body{font-family:"IBM Plex Sans Hebrew",Arial,sans-serif!important;font-size:11pt!important;line-height:1.65!important}
+   .wrap>.strip,.dochead .mono,.dochead .pdf,.morenav,.themebtn,.srname,.srboard,.installbox,.ticker{display:none!important}
+   .dochead{background:none!important;border:0!important;padding:0!important;margin:0 0 6mm!important}
+   .dochead .t{font-family:inherit!important;font-size:22pt!important;font-weight:700!important;line-height:1.2!important;margin:0!important;color:#111!important}
+   .dochead .wrap:after{content:"כתיבה מדעית · לקראת מבחן האמצע";display:block;font-size:10.5pt;color:#555;margin-top:2mm}
+   .doc{font-size:11pt!important;color:#111!important}
+   .doc strong,.doc b{background:none!important;font-weight:700!important;color:inherit!important}
+   .doc a{color:inherit!important;text-decoration:none!important}
+   .doc h2{font-family:inherit!important;font-size:16pt!important;font-weight:700!important;border:0!important;border-bottom:1px solid #999!important;padding:0 0 2mm!important;margin:9mm 0 3mm!important;color:#111!important;break-after:avoid}
+   .doc h3{font-size:13pt!important;font-weight:700!important;margin:6mm 0 2mm!important;border:0!important;padding:0!important}
+   .doc h4{font-size:11.5pt!important;font-weight:700!important;margin:4mm 0 1.5mm!important}
+   .doc p{margin:0 0 3mm!important}
+   .doc .toc{border:1px solid #999!important;background:none!important;box-shadow:none!important;padding:4mm 6mm!important}
+   .doc .toc .mono,.doc .toc span{font-family:inherit!important;font-size:12pt!important;font-weight:700!important;letter-spacing:0!important;color:#111!important}
+   .doc .tw{border:0!important;margin:0 0 4mm!important}
+   .doc table{font-size:10pt!important;border-collapse:collapse!important}
+   .doc th{background:#eee!important;color:#111!important;border:1px solid #999!important;font-weight:700!important}
+   .doc td{border:1px solid #999!important}
+   .doc blockquote{background:none!important;border:0!important;border-inline-start:3px solid #999!important;padding:1mm 4mm!important}
+   .doc details,.doc pre{background:none!important;border:1px solid #999!important}
+   .doc .ansref{font-family:inherit;font-size:9.5pt;color:#555;border:0;padding:0;display:block;margin:-1mm 0 4mm;font-style:italic}
+   .doc .answers{break-before:page}.doc .ans{break-inside:avoid;border-bottom:1px solid #ddd;padding:2mm 0 1mm}
+   .doc .ans .an{font-size:9.5pt;font-weight:700;color:#555;margin-bottom:1mm}.doc .ans p{margin:0 0 1.5mm!important}
+  `;
   document.head.appendChild(st);
 });
 await p.emulateMedia({media:'print',colorScheme:'light'});await p.evaluate(()=>document.fonts.ready);
