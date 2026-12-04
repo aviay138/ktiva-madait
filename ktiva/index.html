@@ -22,5 +22,5 @@ function show(k,scroll){bs.forEach(function(b){var on=b.dataset.cat===k;b.setAtt
  if(k){try{history.replaceState(null,'','#'+k)}catch(e){}if(scroll){var p=document.getElementById('p-'+k);if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
  else{try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 bs.forEach(function(b){b.onclick=function(){show(b.getAttribute('aria-expanded')==='true'?null:b.dataset.cat,true)}});
-var h=location.hash.slice(1);if(h==='podcasts'||document.getElementById('p-'+h))show(h,false);})();
+var h=location.hash.slice(1);if(h&&document.getElementById('p-'+h))show(h,false);else if(bs.length===1)show(bs[0].dataset.cat,false);})();
 </script></body></html>
