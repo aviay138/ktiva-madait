@@ -65,6 +65,18 @@
     var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadSW&&!swReloaded){swReloaded=true;location.reload()}});
   }
+  /* home-screen app: PDF links open the share sheet (save to Files, WhatsApp...) instead of trapping the app */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".pdf"]');if(!a||!standalone()||!navigator.share)return;
+    e.preventDefault();
+    var name=a.getAttribute('download')||decodeURIComponent(a.href.split('/').pop());if(!/\.pdf$/i.test(name))name+='.pdf';
+    var label=a.querySelector('span');var old=label?label.textContent:'';if(label)label.textContent='מכין…';
+    fetch(a.href,{cache:'no-cache'}).then(function(r){return r.blob()}).then(function(b){
+      var f=new File([b],name,{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:name.replace(/\.pdf$/i,'')});
+      window.open(a.href,'_blank');
+    }).catch(function(){}).then(function(){if(label)label.textContent=old});
+  });
   /* home-screen app: the phone resumes the old page, so reload it when coming back after a while */
   (function(){var hiddenAt=0;
     document.addEventListener('visibilitychange',function(){
