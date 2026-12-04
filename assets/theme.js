@@ -55,6 +55,11 @@
   /* shared leaderboard on question banks and exams */
   var BOARD_PAGES=['ktiva/quiz/','ktiva/exam/','mavo/quiz/','mavo/hard/','mavo/hai/','digital/practice/','digital/set1/','digital/set2/'];
   if(BOARD_PAGES.indexOf(rel)>-1){var bs=document.createElement('script');bs.src=ROOT+'assets/board.js?v=3';bs.defer=true;document.head.appendChild(bs)}
+  /* GoatCounter: anonymous visit counts (no cookies). Dashboard: https://heder-limud.goatcounter.com */
+  if(/github\.io$/.test(location.hostname)){
+    var gc=document.createElement('script');gc.async=true;gc.src='//gc.zgo.at/count.js';gc.setAttribute('data-goatcounter','https://heder-limud.goatcounter.com/count');document.head.appendChild(gc);
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"]');if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'pdf: '+a.getAttribute('href').split('/').pop(),title:'הורדת PDF',event:true})},true);
+  }
   var installEvt=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;var ib=document.querySelector('.installbox');if(ib)ib.hidden=false});
   window.addEventListener('appinstalled',function(){var ib=document.querySelector('.installbox');if(ib)ib.remove()});
