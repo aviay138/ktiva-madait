@@ -52,6 +52,10 @@
     head('meta',{name:'apple-mobile-web-app-status-bar-style',content:'default'});
     if(!document.querySelector('meta[name=theme-color]'))head('meta',{name:'theme-color',content:'#f1eee6'});
   }catch(e){}
+  var installEvt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;var ib=document.querySelector('.installbox');if(ib)ib.hidden=false});
+  window.addEventListener('appinstalled',function(){var ib=document.querySelector('.installbox');if(ib)ib.remove()});
+  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
   if('serviceWorker' in navigator&&location.protocol==='https:'){
     window.addEventListener('load',function(){navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT}).catch(function(){})});
   }
@@ -90,6 +94,10 @@
   '.nowbar span.s{font-size:14px;color:var(--mute)}'+
   '.nowbar a.ex{background:var(--x);color:var(--xi)}.nowbar a.ex span.s{color:inherit;opacity:.85}'+
   '.nowbar a .go{position:absolute;left:14px;bottom:10px;font-size:22px}'+
+  '.installbox{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}'+
+  '.installbox button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:10px 16px;cursor:pointer;transition:transform .12s,box-shadow .12s}'+
+  '.installbox button:hover{transform:translate(3px,-3px);box-shadow:-5px 5px 0 var(--ink)}'+
+  '.installbox p{margin:0;font-size:15px;color:var(--mute);flex-basis:100%}.installbox p b{color:var(--ink)}'+
   '.homesearch{display:flex;border:2px solid var(--ink);margin:24px 0 0;background:var(--paper)}'+
   '.homesearch input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;padding:13px 14px;outline:none}'+
   '.homesearch button{border:0;border-inline-start:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}'+
@@ -150,6 +158,19 @@
       var L=get('studyroom-last',null);
       if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
       if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
+      if(hero&&!standalone()){
+        var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+        var ib=document.createElement('div');ib.className='installbox';
+        ib.innerHTML='<button type="button">📲 להוסיף את חדר הלימוד למסך הבית</button><p hidden></p>';
+        var tip=ib.querySelector('p');
+        ib.querySelector('button').onclick=function(){
+          if(installEvt){installEvt.prompt();installEvt.userChoice.then(function(){installEvt=null});return}
+          tip.hidden=false;
+          tip.innerHTML=ios?'באייפון: פותחים את האתר ב<b>ספארי</b>, לוחצים על כפתור <b>השיתוף</b> (ריבוע עם חץ למעלה), ובוחרים <b>"הוספה למסך הבית"</b>.'
+            :'בכרום: לוחצים על <b>⋮</b> בפינה, ובוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת אפליקציה"</b>.';
+        };
+        hero.appendChild(ib);
+      }
       var mainH=document.querySelector('main');
       if(cards2.length&&mainH){var nb2=document.createElement('div');nb2.className='nowbar';nb2.innerHTML=cards2.join('');mainH.insertBefore(nb2,mainH.firstChild)}
     }
