@@ -95,9 +95,10 @@
   '.nowbar a.ex{background:var(--x);color:var(--xi)}.nowbar a.ex span.s{color:inherit;opacity:.85}'+
   '.nowbar a .go{position:absolute;left:14px;bottom:10px;font-size:22px}'+
   '.installbox{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}'+
-  '.installbox button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:10px 16px;cursor:pointer;transition:transform .12s,box-shadow .12s}'+
+  '.installbox button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:16px;line-height:1.3;padding:10px 16px;cursor:pointer;max-width:100%;white-space:normal;text-align:start;transition:transform .12s,box-shadow .12s}'+
+  '.installbox ol{margin:0;padding-inline-start:22px;font-size:15px;color:var(--mute);flex-basis:100%;line-height:1.6}.installbox ol b{color:var(--ink)}'+
   '.installbox button:hover{transform:translate(3px,-3px);box-shadow:-5px 5px 0 var(--ink)}'+
-  '.installbox p{margin:0;font-size:15px;color:var(--mute);flex-basis:100%}.installbox p b{color:var(--ink)}'+
+  '.installbox .tip{margin:0;font-size:15px;color:var(--mute);flex-basis:100%;line-height:1.6}.installbox .tip b{color:var(--ink)}'+
   '.homesearch{display:flex;border:2px solid var(--ink);margin:24px 0 0;background:var(--paper)}'+
   '.homesearch input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;padding:13px 14px;outline:none}'+
   '.homesearch button{border:0;border-inline-start:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}'+
@@ -161,12 +162,12 @@
       if(hero&&!standalone()){
         var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
         var ib=document.createElement('div');ib.className='installbox';
-        ib.innerHTML='<button type="button">📲 להוסיף את חדר הלימוד למסך הבית</button><p hidden></p>';
-        var tip=ib.querySelector('p');
+        ib.innerHTML='<button type="button">להוסיף את חדר הלימוד למסך הבית</button><div class="tip" hidden></div>';
+        var tip=ib.querySelector('.tip');
         ib.querySelector('button').onclick=function(){
           if(installEvt){installEvt.prompt();installEvt.userChoice.then(function(){installEvt=null});return}
           tip.hidden=false;
-          tip.innerHTML=ios?'באייפון: פותחים את האתר ב<b>ספארי</b>, לוחצים על כפתור <b>השיתוף</b> (ריבוע עם חץ למעלה), ובוחרים <b>"הוספה למסך הבית"</b>.'
+          tip.innerHTML=ios?'באייפון זה עובד רק ב<b>ספארי</b>:<ol><li>לוחצים על <b>⋯</b> (שלוש הנקודות) ליד שורת הכתובת למטה, או על כפתור <b>השיתוף</b> (ריבוע עם חץ למעלה).</li><li>לוחצים <b>שיתוף</b>, וגוללים למטה ברשימה.</li><li>בוחרים <b>"הוספה למסך הבית"</b>.</li><li>משאירים דלוק את <b>"פתיחה כאפליקציית רשת"</b> ולוחצים <b>הוספה</b>.</li></ol>'
             :'בכרום: לוחצים על <b>⋮</b> בפינה, ובוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת אפליקציה"</b>.';
         };
         hero.appendChild(ib);
