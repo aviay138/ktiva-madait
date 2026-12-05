@@ -84,7 +84,7 @@
   var HQ={url:'https://ukbfkgmkqojkiuxfuyec.supabase.co/functions/v1/tts',key:'sb_publishable_0MeOTYK7etuMPb20LPVknQ_2hDjj_6b'};
   var AU=null,urlCache={};
   function engine(){return g('sr-engine','hq')}
-  var HQV={f:[['Aoede','אאודה'],['Kore','קורה'],['Leda','לדה'],['Achernar','אכרנר'],['Zephyr','זפיר'],['Despina','דספינה']],m:[['Charon','כארון'],['Orus','אורוס'],['Puck','פאק'],['Fenrir','פנריר'],['Achird','אכירד'],['Iapetus','יאפטוס']]};
+  var HQV={f:[['Achernar','אכרנר'],['Despina','דספינה'],['Aoede','אאודה'],['Kore','קורה'],['Leda','לדה'],['Zephyr','זפיר']],m:[['Puck','פאק'],['Charon','כארון'],['Orus','אורוס'],['Fenrir','פנריר'],['Achird','אכירד'],['Iapetus','יאפטוס']]};
   function hqVoice(){var gd=g('sr-gender','f');return g('sr-hqv-'+gd,HQV[gd][0][0])}
   function hqPieces(t){t=t.replace(/\s+/g,' ').trim();if(t.length<=1400)return [t];var out=[],buf='';t.split(/(?<=[.!?:;])\s+/).forEach(function(p){if((buf+' '+p).length>1400&&buf){out.push(buf);buf=p}else buf=buf?buf+' '+p:p});if(buf)out.push(buf);return out}
   function hqUrl(text){var k=g('sr-gender','f')+'|'+hqVoice()+'|'+text;if(urlCache[k])return urlCache[k];
@@ -131,7 +131,7 @@
     panel.querySelectorAll('[data-r]').forEach(function(b){b.classList.toggle('sel',+b.dataset.r===rate)});
     var hq=engine()==='hq';panel.querySelectorAll('[data-e]').forEach(function(b){b.classList.toggle('sel',b.dataset.e===(hq?'hq':'dev'))});
     var sel=panel.querySelector('.sr-vs');if(hq)sel.hidden=true;
-    var hv=panel.querySelector('.sr-hv');hv.hidden=!hq;if(hq){var gq=g('sr-gender','f'),cur2=hqVoice();hv.innerHTML=HQV[gq].map(function(x,i){return '<option value="'+x[0]+'"'+(x[0]===cur2?' selected':'')+'>'+(gq==='f'?'קול אישה':'קול גבר')+' '+(i+1)+' · '+x[1]+'</option>'}).join('')}
+    var hv=panel.querySelector('.sr-hv');hv.hidden=!hq;if(hq){var gq=g('sr-gender','f'),cur2=hqVoice();hv.innerHTML=HQV[gq].map(function(x,i){return '<option value="'+x[0]+'"'+(x[0]===cur2?' selected':'')+'>'+x[1]+(i<(gq==='f'?2:1)?' ★ מומלץ':'')+'</option>'}).join('')}
     var cv=heVoice(),gd=hq?g('sr-gender','f'):(cv?gender(cv):'');panel.querySelectorAll('[data-g]').forEach(function(b){b.classList.toggle('sel',gd?gd===b.dataset.g:g('sr-gender','f')===b.dataset.g)})}
   function fillVoices(){var sel=panel.querySelector('.sr-vs'),all=heVoices(),cv=heVoice();sel.hidden=all.length<2;
     sel.innerHTML=all.map(function(v,i){return '<option value="'+v.name.replace(/"/g,'&quot;')+'"'+(cv&&v.name===cv.name?' selected':'')+'>'+(i===0?'★ ':'')+vlabel(v)+'</option>'}).join('');
