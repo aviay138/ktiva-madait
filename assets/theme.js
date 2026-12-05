@@ -158,12 +158,14 @@
     /* search link */
     var sl=null;
     if(!isSearch){sl=document.createElement('a');sl.className='srchlink';sl.href=ROOT+'search/'+(course?'?c='+course:'');sl.textContent='⌕ חיפוש'}
+    var al=null;if(isHome){al=document.createElement('a');al.className='srchlink';al.href=ROOT+'about/';al.textContent='אודות'}
     if(body.classList.contains('app')&&strip){
       var holder=strip.lastElementChild&&strip.lastElementChild.tagName==='SPAN'?strip.lastElementChild:strip.appendChild(document.createElement('span'));
-      holder.className='tb';holder.textContent='';if(sl)holder.appendChild(sl);holder.appendChild(b);
+      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(sl)holder.appendChild(sl);holder.appendChild(b);
     }else{
       body.appendChild(b);
       if(sl&&strip){var last=strip.lastElementChild||strip;last.insertBefore(sl,last.firstChild)}
+      if(al&&strip){var last2=strip.lastElementChild||strip;last2.insertBefore(al,last2.firstChild)}
     }
 
     /* disclaimer line on every page */
