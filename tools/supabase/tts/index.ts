@@ -22,8 +22,10 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const pageCache = new Map<string, { t: number; text: string }>();
 let voiceCache: Record<string, string> | null = null;
 
-const letters = (s: string) =>
-  s.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\\u[0-9a-f]{4}/gi, " ").replace(/[^\p{L}\p{N}]+/gu, "");
+// strict tag regex, so "<" inside page scripts (i<n) doesn't swallow text
+const TAG = /<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?\/?>/g;
+const only = (s: string) => s.replace(/&[a-z#0-9]+;/gi, " ").replace(/[^\p{L}\p{N}]+/gu, "");
+const letters = (s: string) => only(s.replace(TAG, " "));
 const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -32,7 +34,8 @@ async function pageText(path: string) {
   if (c && Date.now() - c.t < 10 * 60_000) return c.text;
   const r = await fetch(SITE + path, { headers: { "cache-control": "no-cache" } });
   if (!r.ok) throw new Error("page " + r.status);
-  const text = letters(await r.text());
+  const html = await r.text();
+  const text = letters(html) + "\u0000" + only(html);
   pageCache.set(path, { t: Date.now(), text });
   return text;
 }
