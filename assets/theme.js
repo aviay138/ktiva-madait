@@ -121,6 +121,7 @@
   '.morenav .ml a{border:2px solid var(--ink);padding:7px 13px;text-decoration:none;font-weight:700;font-size:15px;background:var(--paper);transition:transform .12s,box-shadow .12s}'+
   '.morenav .ml a:hover{transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--ink)}'+
   '.morenav .src{margin-top:14px;font-size:13.5px;color:var(--mute)}'+
+  '.sitefoot{max-width:1080px;margin:0 auto;padding:14px 20px 120px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--mute)}.sitefoot.pad{padding-bottom:170px}.sitefoot a{color:var(--ink);font-weight:700}'+
   '.nowbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:26px 0 8px}'+
   '.nowbar a{display:flex;flex-direction:column;gap:2px;border:2px solid var(--ink);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--paper);transition:transform .12s,box-shadow .12s;position:relative}'+
   '.nowbar a:hover{transform:translate(3px,-3px);box-shadow:-6px 6px 0 var(--ink)}'+
@@ -165,6 +166,11 @@
       if(sl&&strip){var last=strip.lastElementChild||strip;last.insertBefore(sl,last.firstChild)}
     }
 
+    /* disclaimer line on every page */
+    if(!/^about\//.test(rel)){var sf=document.createElement('p');sf.className='sitefoot';
+      if(document.getElementById('bar')||document.querySelector('body > .nav'))sf.className+=' pad';
+      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> של סטודנט, שנבנה בעזרת בינה מלאכותית. ייתכנו בו טעויות, ומה שקובע הוא החומר הרשמי של הקורס. <a href="'+ROOT+'about/">אודות, פרטיות וכוס תה ←</a>';
+      setTimeout(function(){body.appendChild(sf)},0)}
     /* more in this course */
     if(course&&sub){
       var C=COURSES[course],n=document.createElement('nav');n.className='morenav';n.setAttribute('aria-label','עוד בקורס');
