@@ -21,6 +21,7 @@ const CORS = {
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const pageCache = new Map<string, { t: number; text: string }>();
 let voiceCache: Record<string, string> | null = null;
+let heList: string[] = [];
 
 // strict tag regex, so "<" inside page scripts (i<n) doesn't swallow text
 const TAG = /<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?\/?>/g;
@@ -51,6 +52,7 @@ async function voices() {
   const r = await fetch("https://texttospeech.googleapis.com/v1/voices?languageCode=he-IL", { headers: { "X-Goog-Api-Key": KEY } });
   const j = await r.json();
   const list: { name: string; ssmlGender: string }[] = j.voices || [];
+  heList = list.map((x) => x.name);
   const pick = (g: "f" | "m") => {
     for (const p of PREF[g]) { const v = list.find((x) => x.name.endsWith("Chirp3-HD-" + p.trim())); if (v) return v.name; }
     const want = g === "f" ? "FEMALE" : "MALE";
@@ -74,7 +76,7 @@ async function useChars(n: number) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
-  let body: { text?: string; page?: string; g?: string };
+  let body: { text?: string; page?: string; g?: string; v?: string };
   try { body = await req.json(); } catch { return json({ error: "json" }, 400); }
   const text = String(body.text || "").replace(/\s+/g, " ").trim();
   const page = String(body.page || "");
@@ -83,7 +85,10 @@ Deno.serve(async (req) => {
   if (!/^\/ktiva-madait\/[\w\-\/]*$/.test(page)) return json({ error: "page" }, 400);
   if (!KEY) return json({ error: "no-key" }, 503);
 
-  const voice = (await voices())[g];
+  let voice = (await voices())[g];
+  // optional specific Chirp 3 HD voice chosen on the site (e.g. "Kore", "Puck")
+  const v = String(body.v || "");
+  if (/^[A-Za-z]{2,20}$/.test(v)) { const hit = heList.find((n) => n.endsWith("Chirp3-HD-" + v)); if (hit) voice = hit; }
   if (!voice) return json({ error: "no-voice" }, 503);
   const key = `g/${voice}/${await sha(text)}.mp3`;
   const pub = sb.storage.from("tts").getPublicUrl(key).data.publicUrl;

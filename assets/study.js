@@ -84,9 +84,11 @@
   var HQ={url:'https://ukbfkgmkqojkiuxfuyec.supabase.co/functions/v1/tts',key:'sb_publishable_0MeOTYK7etuMPb20LPVknQ_2hDjj_6b'};
   var AU=null,urlCache={};
   function engine(){return g('sr-engine','hq')}
+  var HQV={f:[['Aoede','אאודה'],['Kore','קורה'],['Leda','לדה'],['Achernar','אכרנר'],['Zephyr','זפיר'],['Despina','דספינה']],m:[['Charon','כארון'],['Orus','אורוס'],['Puck','פאק'],['Fenrir','פנריר'],['Achird','אכירד'],['Iapetus','יאפטוס']]};
+  function hqVoice(){var gd=g('sr-gender','f');return g('sr-hqv-'+gd,HQV[gd][0][0])}
   function hqPieces(t){t=t.replace(/\s+/g,' ').trim();if(t.length<=1400)return [t];var out=[],buf='';t.split(/(?<=[.!?:;])\s+/).forEach(function(p){if((buf+' '+p).length>1400&&buf){out.push(buf);buf=p}else buf=buf?buf+' '+p:p});if(buf)out.push(buf);return out}
-  function hqUrl(text){var k=g('sr-gender','f')+'|'+text;if(urlCache[k])return urlCache[k];
-    urlCache[k]=fetch(HQ.url,{method:'POST',headers:{'Content-Type':'application/json',apikey:HQ.key,Authorization:'Bearer '+HQ.key},body:JSON.stringify({text:text,page:location.pathname,g:g('sr-gender','f')})})
+  function hqUrl(text){var k=g('sr-gender','f')+'|'+hqVoice()+'|'+text;if(urlCache[k])return urlCache[k];
+    urlCache[k]=fetch(HQ.url,{method:'POST',headers:{'Content-Type':'application/json',apikey:HQ.key,Authorization:'Bearer '+HQ.key},body:JSON.stringify({text:text,page:location.pathname,g:g('sr-gender','f'),v:hqVoice()})})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw j;return j.url})}).catch(function(e){delete urlCache[k];throw e});
     return urlCache[k]}
   function unlockAudio(){if(!AU){AU=new Audio();AU.preload='auto'}try{AU.src='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';var pr=AU.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
@@ -129,6 +131,7 @@
     panel.querySelectorAll('[data-r]').forEach(function(b){b.classList.toggle('sel',+b.dataset.r===rate)});
     var hq=engine()==='hq';panel.querySelectorAll('[data-e]').forEach(function(b){b.classList.toggle('sel',b.dataset.e===(hq?'hq':'dev'))});
     var sel=panel.querySelector('.sr-vs');if(hq)sel.hidden=true;
+    var hv=panel.querySelector('.sr-hv');hv.hidden=!hq;if(hq){var gq=g('sr-gender','f'),cur2=hqVoice();hv.innerHTML=HQV[gq].map(function(x,i){return '<option value="'+x[0]+'"'+(x[0]===cur2?' selected':'')+'>'+(gq==='f'?'קול אישה':'קול גבר')+' '+(i+1)+' · '+x[1]+'</option>'}).join('')}
     var cv=heVoice(),gd=hq?g('sr-gender','f'):(cv?gender(cv):'');panel.querySelectorAll('[data-g]').forEach(function(b){b.classList.toggle('sel',gd?gd===b.dataset.g:g('sr-gender','f')===b.dataset.g)})}
   function fillVoices(){var sel=panel.querySelector('.sr-vs'),all=heVoices(),cv=heVoice();sel.hidden=all.length<2;
     sel.innerHTML=all.map(function(v,i){return '<option value="'+v.name.replace(/"/g,'&quot;')+'"'+(cv&&v.name===cv.name?' selected':'')+'>'+(i===0?'★ ':'')+vlabel(v)+'</option>'}).join('');
@@ -152,6 +155,7 @@
       '<h3>הקראה בקול</h3><div class="row"><button type="button" class="rd"></button></div>'+
       '<div class="row"><button type="button" data-e="hq">קול אנושי</button><button type="button" data-e="dev">קול של המכשיר</button></div>'+
       '<div class="row"><button type="button" data-g="f">קול אישה</button><button type="button" data-g="m">קול גבר</button></div>'+
+      '<select class="sr-hv" aria-label="בחירת קול אנושי" style="width:100%;border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-size:14px;padding:6px;margin:0 0 10px"></select>'+
       '<select class="sr-vs" aria-label="בחירת קול" style="width:100%;border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-size:14px;padding:6px;margin:0 0 10px"></select>'+
       '<div class="row"><button type="button" data-r="0.8">איטי</button><button type="button" data-r="1">רגיל</button><button type="button" data-r="1.25">מהיר</button></div>'+
       '<p class="note sr-vn">בזמן ההקראה אפשר ללחוץ על כל פסקה כדי לקפוץ אליה.</p></div><button class="sr-fab" type="button" aria-expanded="false"></button>';
@@ -161,6 +165,7 @@
     panel.querySelector('.x').onclick=function(){panel.hidden=true;fab.setAttribute('aria-expanded','false')};
     panel.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){play(b.dataset.m)}});
     panel.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){rate=+b.dataset.r;s('sr-rate',rate);ui();if(reading)speakFrom(qi)}});
+    panel.querySelector('.sr-hv').onchange=function(e){s('sr-hqv-'+g('sr-gender','f'),e.target.value);var was=reading;if(was){unlockAudio();speakFrom(qi)}ui()};
     panel.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){s('sr-engine',b.dataset.e);var was=reading;if(was)stopRead();fillVoices();if(was)speakFrom(qi)}});
     panel.querySelector('.rd').onclick=function(){if(reading)stopRead();else{if(engine()==='hq'){unlockAudio();speakFrom(firstVisible());panel.hidden=true;return}if(!SS){panel.querySelector('.sr-vn').textContent='הדפדפן הזה לא תומך בהקראה.';return}speakFrom(firstVisible());panel.hidden=true}};
     panel.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){s('sr-gender',b.dataset.g);s('sr-voice','');fillVoices();if(reading){unlockAudio();speakFrom(qi)}}});
