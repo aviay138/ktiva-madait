@@ -1,0 +1,146 @@
+/* חדר הלימוד: כלי ריכוז – צליל רקע (רעש חום/לבן, גשם, מוזיקה רגועה) והקראה בקול.
+   הכול כבוי כברירת מחדל. הצלילים נוצרים בדפדפן (Web Audio), בלי קבצים. */
+(function(){
+  if(window.__srStudy)return;window.__srStudy=1;
+  function g(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+  function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  var CSS=
+  '.sr-dock{position:fixed;right:18px;z-index:70;font-family:var(--sans,system-ui);direction:rtl}'+
+  '.sr-fab{border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;cursor:pointer;box-shadow:-4px 4px 0 var(--ink,#121212);display:flex;align-items:center;gap:6px}'+
+  '.sr-fab.on{background:var(--ink,#121212);color:var(--paper,#fff)}'+
+  '.sr-fab .dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:srp 1.6s ease-in-out infinite}'+
+  '@keyframes srp{50%{opacity:.25}}'+
+  '.sr-panel{position:absolute;bottom:calc(100% + 10px);right:0;width:min(330px,calc(100vw - 32px));background:var(--paper,#fff);color:var(--ink,#121212);border:2px solid var(--ink,#121212);box-shadow:-6px 6px 0 var(--ink,#121212);padding:14px 14px 12px}'+
+  '.sr-panel[hidden]{display:none}'+
+  '.sr-panel h3{font-family:var(--mono,monospace);font-size:11.5px;letter-spacing:.06em;font-weight:500;margin:0 0 8px;color:var(--mute,#666)}'+
+  '.sr-panel .row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}'+
+  '.sr-panel button{border:2px solid var(--ink,#121212);background:none;color:var(--ink,#121212);font:inherit;font-size:14px;font-weight:600;padding:6px 10px;cursor:pointer}'+
+  '.sr-panel button.sel{background:var(--ink,#121212);color:var(--paper,#fff)}'+
+  '.sr-panel input[type=range]{width:100%;accent-color:var(--ink,#121212);margin:0 0 4px}'+
+  '.sr-panel .note{font-size:13px;color:var(--mute,#666);margin:2px 0 10px;line-height:1.5}'+
+  '.sr-panel hr{border:0;border-top:2px solid var(--ink,#121212);margin:6px 0 12px}'+
+  '.sr-panel .x{position:absolute;top:6px;left:8px;border:0;font-size:18px;padding:2px 6px}'+
+  '.sr-reading{outline:3px solid var(--x,#ff4a1c)!important;outline-offset:4px;background:color-mix(in srgb,var(--x,#ff4a1c) 12%,transparent)!important;scroll-margin:30vh}'+
+  'body.sr-readmode .sr-rb{cursor:pointer}';
+
+  /* ---------- sound ---------- */
+  var ctx=null,master=null,cur=null,nodes=[],timers=[];
+  var MODES=[['off','כבוי'],['brown','רעש חום'],['white','רעש לבן'],['rain','גשם'],['music','מוזיקה רגועה']];
+  function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
+  function vol(){return (+g('sr-vol','0.5'))}
+  function setVol(){if(master)master.gain.setTargetAtTime(cur?vol()*0.6:0,ctx.currentTime,0.3)}
+  function noiseBuf(kind){var n=ctx.sampleRate*4,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0),last=0;
+    for(var i=0;i<n;i++){var w=Math.random()*2-1;if(kind==='brown'){last=(last+0.02*w)/1.02;d[i]=last*3.2}else d[i]=w*0.35}return b}
+  function loop(buf){var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.start();nodes.push(src);return src}
+  function stopAll(){nodes.forEach(function(n){try{n.stop?n.stop():0}catch(e){}try{n.disconnect()}catch(e){}});nodes=[];timers.forEach(clearTimeout);timers=[]}
+  function play(mode){
+    if(!ac())return;stopAll();cur=mode==='off'?null:mode;s('sr-sound',mode);s('sr-playing',cur?'1':'0');
+    if(!cur){setVol();ui();return}
+    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(0,ctx.currentTime);
+    if(mode==='brown'||mode==='white'){var sN=loop(noiseBuf(mode));var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=mode==='brown'?900:9000;sN.connect(f);f.connect(master);nodes.push(f)}
+    if(mode==='rain'){
+      var a=loop(noiseBuf('white')),bp=ctx.createBiquadFilter();bp.type='highpass';bp.frequency.value=1200;var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;var gn=ctx.createGain();gn.gain.value=0.55;a.connect(bp);bp.connect(lp);lp.connect(gn);gn.connect(master);
+      var b=loop(noiseBuf('brown')),gb=ctx.createGain();gb.gain.value=0.5;b.connect(gb);gb.connect(master);
+      var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.08;lg.gain.value=0.15;lfo.connect(lg);lg.connect(gn.gain);lfo.start();
+      nodes.push(bp,lp,gn,gb,lfo,lg);
+      (function drop(){if(cur!=='rain')return;var t=ctx.currentTime,o=ctx.createBufferSource();o.buffer=noiseBuf('white');var f2=ctx.createBiquadFilter();f2.type='bandpass';f2.frequency.value=2500+Math.random()*3500;f2.Q.value=8;var e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.25+Math.random()*0.3,t+0.004);e.gain.exponentialRampToValueAtTime(0.001,t+0.06);o.connect(f2);f2.connect(e);e.connect(master);o.start(t);o.stop(t+0.08);timers.push(setTimeout(drop,30+Math.random()*160))})();
+    }
+    if(mode==='music')music();
+    setVol();ui();
+  }
+  function music(){
+    var out=ctx.createGain();out.gain.value=0.9;var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+    var dl=ctx.createDelay(1.5);dl.delayTime.value=0.55;var fb=ctx.createGain();fb.gain.value=0.35;
+    out.connect(lp);lp.connect(master);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(master);nodes.push(out,lp,dl,fb);
+    var CH=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,62]],PENT=[72,74,76,79,81,84],k=0;
+    function hz(m){return 440*Math.pow(2,(m-69)/12)}
+    function pad(){if(cur!=='music')return;var t=ctx.currentTime,ch=CH[k++%CH.length];
+      ch.forEach(function(m,i){var o=ctx.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=hz(m);o.detune.value=(Math.random()-.5)*8;var e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.07,t+2.5);e.gain.setValueAtTime(0.07,t+6);e.gain.linearRampToValueAtTime(0,t+9.5);o.connect(e);e.connect(out);o.start(t);o.stop(t+10)});
+      timers.push(setTimeout(pad,8000))}
+    function bell(){if(cur!=='music')return;var t=ctx.currentTime,o=ctx.createOscillator();o.type='sine';o.frequency.value=hz(PENT[Math.floor(Math.random()*PENT.length)]);var e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.05,t+0.02);e.gain.exponentialRampToValueAtTime(0.0008,t+3);o.connect(e);e.connect(out);o.start(t);o.stop(t+3.2);timers.push(setTimeout(bell,1800+Math.random()*4200))}
+    pad();timers.push(setTimeout(bell,2500));
+  }
+
+  /* ---------- read aloud ---------- */
+  var SS=window.speechSynthesis,reading=false,queue=[],qi=0,curEl=null,rate=+g('sr-rate','1');
+  /* Hebrew voices, best first. Natural/neural voices (Edge: Hila, Avri; Apple Enhanced/Premium; Google) sound most human */
+  var FEM=/carmit|hila|כרמית|הילה|female|אישה/i,MALE=/avri|asaf|אברי|אסף|male|גבר/i;
+  function gender(v){return MALE.test(v.name)&&!/female/i.test(v.name)?'m':FEM.test(v.name)?'f':''}
+  function score(v){var n=v.name,sc=0;if(/natural|neural|online/i.test(n))sc+=50;if(/premium/i.test(n))sc+=40;if(/enhanced|משופר/i.test(n))sc+=30;if(/google/i.test(n))sc+=20;if(!v.localService)sc+=5;return sc}
+  function heVoices(){if(!SS)return [];return (SS.getVoices()||[]).filter(function(v){return /^(he|iw)/i.test(v.lang)}).sort(function(a,b){return score(b)-score(a)})}
+  function heVoice(){var all=heVoices();if(!all.length)return null;var want=g('sr-voice',''),gd=g('sr-gender','f');
+    for(var i=0;i<all.length;i++)if(all[i].name===want)return all[i];
+    for(i=0;i<all.length;i++)if(gender(all[i])===gd)return all[i];return all[0]}
+  function vlabel(v){var gd=gender(v);return v.name.replace(/Microsoft |Google |\s*-\s*Hebrew.*$|\s*\(Hebrew.*\)$/g,'').trim()+(gd==='m'?' · גבר':gd==='f'?' · אישה':'')}
+  function blocks(){var root=document.querySelector('main')||document.querySelector('.doc')||document.body;
+    return Array.prototype.filter.call(root.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,td,.flow,.q,.opt'),function(el){
+      if(el.closest('.sr-dock,nav,.morenav,.srboard,.srname,script,style,[hidden]'))return false;
+      if(el.querySelector('p,li,h1,h2,h3,h4,blockquote,td'))return false;
+      var t=(el.innerText||'').trim();if(t.length<2)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0})}
+  function chunks(t){t=t.replace(/\s+/g,' ').trim();var out=[],parts=t.split(/(?<=[.!?:;])\s+/);var buf='';parts.forEach(function(p){if((buf+' '+p).length>180&&buf){out.push(buf);buf=p}else buf=buf?buf+' '+p:p});if(buf)out.push(buf);return out}
+  function mark(el){if(curEl)curEl.classList.remove('sr-reading');curEl=el;if(el){el.classList.add('sr-reading');var r=el.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-120)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+  function speakFrom(i){
+    if(!SS)return;SS.cancel();queue=blocks();if(!queue.length)return;qi=Math.max(0,Math.min(i,queue.length-1));reading=true;document.body.classList.add('sr-readmode');next();ui()}
+  function next(){
+    if(!reading)return;if(qi>=queue.length){stopRead();return}
+    var el=queue[qi];if(!document.contains(el)){queue=blocks();if(qi>=queue.length){stopRead();return}el=queue[qi]}
+    mark(el);var cs=chunks(el.innerText||''),ci=0,v=heVoice();
+    (function say(){if(!reading)return;if(ci>=cs.length){qi++;next();return}
+      var u=new SpeechSynthesisUtterance(cs[ci++]);u.lang='he-IL';if(v)u.voice=v;u.rate=rate;
+      u.onend=function(){say()};u.onerror=function(e){if(e.error==='interrupted'||e.error==='canceled')return;if(/synthesis|language|voice|not-allowed/.test(e.error||'')){stopRead();var n=panel.querySelector('.sr-vn');n.textContent='ההקראה לא הצליחה במכשיר הזה. נסו לבחור קול אחר, או לפתוח את האתר בדפדפן אחר.';panel.hidden=false;return}say()};SS.speak(u)})();
+  }
+  function firstVisible(){var q=blocks();for(var i=0;i<q.length;i++){var r=q[i].getBoundingClientRect();if(r.bottom>70)return i}return 0}
+  function stopRead(){reading=false;if(SS)SS.cancel();mark(null);document.body.classList.remove('sr-readmode');ui()}
+  document.addEventListener('click',function(e){
+    if(!reading||e.target.closest('a,button,input,select,textarea,label,.sr-dock'))return;
+    var q=blocks(),el=e.target.closest('h1,h2,h3,h4,p,li,blockquote,td,.flow,.q,.opt');if(!el)return;var i=q.indexOf(el);if(i>-1)speakFrom(i)},true);
+  addEventListener('pagehide',function(){if(SS)SS.cancel()});
+
+  /* ---------- UI ---------- */
+  var dock,fab,panel;
+  function ui(){if(!fab)return;var on=!!cur||reading;fab.classList.toggle('on',on);
+    fab.innerHTML=(on?'<span class="dot"></span>':'')+'🎧 צליל והקראה';
+    panel.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('sel',(cur||'off')===b.dataset.m)});
+    var rb=panel.querySelector('.rd');rb.textContent=reading?'■ עצירת ההקראה':'▶ הקראה מהמקום שבו אני נמצא/ת';
+    panel.querySelectorAll('[data-r]').forEach(function(b){b.classList.toggle('sel',+b.dataset.r===rate)});
+    var cv=heVoice(),gd=cv?gender(cv):'';panel.querySelectorAll('[data-g]').forEach(function(b){b.classList.toggle('sel',gd?gd===b.dataset.g:g('sr-gender','f')===b.dataset.g)})}
+  function fillVoices(){var sel=panel.querySelector('.sr-vs'),all=heVoices(),cv=heVoice();sel.hidden=all.length<2;
+    sel.innerHTML=all.map(function(v,i){return '<option value="'+v.name.replace(/"/g,'&quot;')+'"'+(cv&&v.name===cv.name?' selected':'')+'>'+(i===0?'★ ':'')+vlabel(v)+'</option>'}).join('');
+    var note=panel.querySelector('.sr-vn'),gd=g('sr-gender','f'),has=all.some(function(v){return gender(v)===gd});
+    if(!all.length&&(SS.getVoices()||[]).length)note.innerHTML='לא נמצא במכשיר קול בעברית. באייפון: הגדרות ← נגישות ← תוכן מוקרא ← קולות ← עברית. הקולות הכי אנושיים (הילה ואברי) נמצאים בדפדפן Edge.';
+    else if(all.length&&!has)note.innerHTML='אין במכשיר הזה '+(gd==='m'?'קול גבר':'קול אישה')+' בעברית. הקולות הכי אנושיים, הילה (אישה) ואברי (גבר), זמינים בחינם בדפדפן Microsoft Edge.';
+    else note.textContent='★ = הקול האיכותי ביותר במכשיר. בזמן ההקראה אפשר ללחוץ על כל פסקה כדי לקפוץ אליה.';
+    ui()}
+  function place(){var bot=18,th=document.querySelector('body > .themebtn');
+    var bar=document.getElementById('bar')||document.querySelector('body > .nav');
+    if(bar&&getComputedStyle(bar).position==='fixed'){var r=bar.getBoundingClientRect();if(r.height&&r.top>innerHeight/2)bot=Math.round(innerHeight-r.top)+12}
+    if(th&&getComputedStyle(th).position==='fixed'&&getComputedStyle(th).display!=='none'){var tr=th.getBoundingClientRect();bot=Math.max(bot,Math.round(innerHeight-tr.top)+10)}
+    dock.style.bottom='calc('+bot+'px + env(safe-area-inset-bottom))'}
+  function init(){
+    var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+    dock=document.createElement('div');dock.className='sr-dock';
+    dock.innerHTML='<div class="sr-panel" hidden role="dialog" aria-label="צליל והקראה"><button class="x" type="button" aria-label="סגירה">×</button>'+
+      '<h3>צליל ללמידה</h3><div class="row">'+MODES.map(function(m){return '<button type="button" data-m="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div>'+
+      '<input type="range" min="0.05" max="1" step="0.05" aria-label="עוצמה"><p class="note">רעש חום ולבן "ממלאים" את הרקע ומפחיתים הסחות. המוזיקה בלי מילים, כדי לא להתחרות בקריאה.</p><hr>'+
+      '<h3>הקראה בקול</h3><div class="row"><button type="button" class="rd"></button></div>'+
+      '<div class="row"><button type="button" data-g="f">קול אישה</button><button type="button" data-g="m">קול גבר</button></div>'+
+      '<select class="sr-vs" aria-label="בחירת קול" style="width:100%;border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-size:14px;padding:6px;margin:0 0 10px"></select>'+
+      '<div class="row"><button type="button" data-r="0.8">איטי</button><button type="button" data-r="1">רגיל</button><button type="button" data-r="1.25">מהיר</button></div>'+
+      '<p class="note sr-vn">בזמן ההקראה אפשר ללחוץ על כל פסקה כדי לקפוץ אליה.</p></div><button class="sr-fab" type="button" aria-expanded="false"></button>';
+    document.body.appendChild(dock);fab=dock.querySelector('.sr-fab');panel=dock.querySelector('.sr-panel');
+    var rng=panel.querySelector('input');rng.value=vol();rng.oninput=function(){s('sr-vol',rng.value);setVol()};
+    fab.onclick=function(){var o=panel.hidden;panel.hidden=!o;fab.setAttribute('aria-expanded',o)};
+    panel.querySelector('.x').onclick=function(){panel.hidden=true;fab.setAttribute('aria-expanded','false')};
+    panel.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){play(b.dataset.m)}});
+    panel.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){rate=+b.dataset.r;s('sr-rate',rate);ui();if(reading)speakFrom(qi)}});
+    panel.querySelector('.rd').onclick=function(){if(reading)stopRead();else{if(!SS){panel.querySelector('.sr-vn').textContent='הדפדפן הזה לא תומך בהקראה.';return}speakFrom(firstVisible());panel.hidden=true}};
+    panel.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){s('sr-gender',b.dataset.g);s('sr-voice','');fillVoices();if(reading)speakFrom(qi)}});
+    panel.querySelector('.sr-vs').onchange=function(e){s('sr-voice',e.target.value);var v=heVoice();if(v&&gender(v))s('sr-gender',gender(v));fillVoices();if(reading)speakFrom(qi)};
+    if(SS){fillVoices();SS.onvoiceschanged=fillVoices;setTimeout(fillVoices,700)}
+    ui();place();addEventListener('resize',place);setTimeout(place,800);
+    /* resume remembered sound on the first tap of a new page (browsers need a gesture) */
+    if(g('sr-playing','0')==='1'){var m=g('sr-sound','off');cur=null;var once=function(e){if(e.target.closest&&e.target.closest('.sr-dock [data-m]'))return;removeEventListener('pointerdown',once,true);removeEventListener('keydown',once,true);play(m)};addEventListener('pointerdown',once,true);addEventListener('keydown',once,true);fab.title='הצליל יחזור בלחיצה הראשונה בעמוד'}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
