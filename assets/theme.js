@@ -171,7 +171,7 @@
     /* disclaimer line on every page */
     if(!/^about\//.test(rel)){var sf=document.createElement('p');sf.className='sitefoot';
       if(document.getElementById('bar')||document.querySelector('body > .nav'))sf.className+=' pad';
-      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> שבנה אביחי אהרוני, סטודנט, בעזרת בינה מלאכותית. יכולות להיות פה טעויות, אז מה שקובע תמיד הוא החומר של הקורס. <a href="'+ROOT+'about/">קצת עליי, פרטיות וכוס תה ←</a>';
+      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> שבנה אביחי אהרוני, סטודנט, בעזרת בינה מלאכותית. יכולות להיות פה טעויות, אז אם משהו נראה לכם מוזר, שווה להציץ גם בחומר של הקורס. <a href="'+ROOT+'about/">קצת עליי, פרטיות וכוס תה ←</a>';
       setTimeout(function(){body.appendChild(sf)},0)}
     /* more in this course */
     if(course&&sub){
