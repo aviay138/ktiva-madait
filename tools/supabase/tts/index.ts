@@ -1,15 +1,17 @@
-// Supabase Edge Function "tts": human-sounding Hebrew read-aloud through ElevenLabs.
-// - The ElevenLabs key lives only in the function secret ELEVENLABS_API_KEY (never in the site).
+// Supabase Edge Function "tts": human-sounding Hebrew read-aloud (Google Cloud TTS, Chirp 3 HD voices).
+// - The Google key lives only in the function secret GOOGLE_TTS_KEY (never in the site).
 // - Each paragraph is generated once and cached in the public Storage bucket "tts",
-//   so repeat listens (by anyone) cost no credits.
+//   so repeat listens (by anyone) cost nothing.
+// - Monthly cap (MONTHLY_CAP chars, default 900,000) stays under Google's 1M free characters.
 // - Anti-abuse: the text must actually appear on the given page of the study site.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE = "https://aviay138.github.io";
-const MODEL = Deno.env.get("ELEVEN_MODEL") || "eleven_v3";
-const VOICES: Record<string, string> = {
-  f: Deno.env.get("VOICE_F") || "EXAVITQu4vr4xnSDxMaL", // default female (Sarah); replace with a Hebrew voice
-  m: Deno.env.get("VOICE_M") || "JBFqnCBsd6RMkjVDRZzb", // default male (George); replace with a Hebrew voice
+const KEY = Deno.env.get("GOOGLE_TTS_KEY") || "";
+const CAP = +(Deno.env.get("MONTHLY_CAP") || 900000);
+const PREF: Record<string, string[]> = {
+  f: (Deno.env.get("VOICE_F") || "Aoede,Kore,Achernar,Leda,Zephyr").split(","),
+  m: (Deno.env.get("VOICE_M") || "Charon,Orus,Puck,Fenrir,Achird").split(","),
 };
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -18,8 +20,10 @@ const CORS = {
 };
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const pageCache = new Map<string, { t: number; text: string }>();
+let voiceCache: Record<string, string> | null = null;
 
-const letters = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/[^\p{L}\p{N}]+/gu, "");
+const letters = (s: string) =>
+  s.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\\u[0-9a-f]{4}/gi, " ").replace(/[^\p{L}\p{N}]+/gu, "");
 const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -38,6 +42,32 @@ async function sha(s: string) {
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 40);
 }
 
+// pick Hebrew Chirp 3 HD voices that really exist (falls back to the best other Hebrew voice)
+async function voices() {
+  if (voiceCache) return voiceCache;
+  const r = await fetch("https://texttospeech.googleapis.com/v1/voices?languageCode=he-IL", { headers: { "X-Goog-Api-Key": KEY } });
+  const j = await r.json();
+  const list: { name: string; ssmlGender: string }[] = j.voices || [];
+  const pick = (g: "f" | "m") => {
+    for (const p of PREF[g]) { const v = list.find((x) => x.name.endsWith("Chirp3-HD-" + p.trim())); if (v) return v.name; }
+    const want = g === "f" ? "FEMALE" : "MALE";
+    const rank = (n: string) => (/Chirp3-HD/.test(n) ? 4 : /Chirp-HD/.test(n) ? 3 : /Neural2|Studio/.test(n) ? 2 : /Wavenet/.test(n) ? 1 : 0);
+    return list.filter((x) => x.ssmlGender === want).sort((a, b) => rank(b.name) - rank(a.name))[0]?.name || "";
+  };
+  const vc = { f: pick("f"), m: pick("m") };
+  if (vc.f && vc.m) voiceCache = vc;
+  return vc;
+}
+
+async function useChars(n: number) {
+  const month = new Date().toISOString().slice(0, 7);
+  const { data } = await sb.from("tts_usage").select("chars").eq("month", month).maybeSingle();
+  const used = data?.chars || 0;
+  if (used + n > CAP) return false;
+  await sb.from("tts_usage").upsert({ month, chars: used + n });
+  return true;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -48,31 +78,33 @@ Deno.serve(async (req) => {
   const g = body.g === "m" ? "m" : "f";
   if (text.length < 2 || text.length > 1500) return json({ error: "length" }, 400);
   if (!/^\/ktiva-madait\/[\w\-\/]*$/.test(page)) return json({ error: "page" }, 400);
+  if (!KEY) return json({ error: "no-key" }, 503);
 
-  const voice = VOICES[g];
-  const key = `${MODEL}/${voice}/${await sha(text)}.mp3`;
+  const voice = (await voices())[g];
+  if (!voice) return json({ error: "no-voice" }, 503);
+  const key = `g/${voice}/${await sha(text)}.mp3`;
   const pub = sb.storage.from("tts").getPublicUrl(key).data.publicUrl;
 
-  // cached?
   const head = await fetch(pub, { method: "HEAD" });
-  if (head.ok) return json({ url: pub, cached: true });
+  if (head.ok) return json({ url: pub, cached: true, voice });
 
-  // the text must be on that page of the site
   try {
     const t = letters(text);
     if (t.length < 2 || !(await pageText(page)).includes(t)) return json({ error: "not-on-page" }, 403);
   } catch (e) {
     return json({ error: "page-fetch", detail: String(e) }, 502);
   }
+  if (!(await useChars(text.length))) return json({ error: "cap" }, 429);
 
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_64`, {
+  const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
     method: "POST",
-    headers: { "xi-api-key": Deno.env.get("ELEVENLABS_API_KEY")!, "Content-Type": "application/json", Accept: "audio/mpeg" },
-    body: JSON.stringify({ text, model_id: MODEL}),
+    headers: { "X-Goog-Api-Key": KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ input: { text }, voice: { languageCode: "he-IL", name: voice }, audioConfig: { audioEncoding: "MP3" } }),
   });
-  if (!r.ok) return json({ error: "eleven", status: r.status, detail: (await r.text()).slice(0, 300) }, 502);
-  const audio = new Uint8Array(await r.arrayBuffer());
+  if (!r.ok) return json({ error: "google", status: r.status, detail: (await r.text()).slice(0, 300) }, 502);
+  const { audioContent } = await r.json();
+  const audio = Uint8Array.from(atob(audioContent), (c) => c.charCodeAt(0));
   const up = await sb.storage.from("tts").upload(key, audio, { contentType: "audio/mpeg", upsert: true });
   if (up.error) return json({ error: "store", detail: up.error.message }, 500);
-  return json({ url: pub, cached: false });
+  return json({ url: pub, cached: false, voice });
 });
