@@ -26,7 +26,7 @@
 
   /* ---------- sound ---------- */
   var ctx=null,master=null,cur=null,nodes=[],timers=[];
-  var MODES=[['off','כבוי'],['brown','רעש חום'],['white','רעש לבן'],['rain','גשם'],['music','מוזיקה רגועה']];
+  var MODES=[['off','כבוי'],['brown','רעש חום'],['white','רעש לבן'],['rain','גשם'],['music','מוזיקה רגועה'],['piano','פסנתר רגוע']];
   function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
   function vol(){return (+g('sr-vol','0.5'))}
   function setVol(){if(master)master.gain.setTargetAtTime(cur?vol()*0.6:0,ctx.currentTime,0.3)}
@@ -47,7 +47,24 @@
       (function drop(){if(cur!=='rain')return;var t=ctx.currentTime,o=ctx.createBufferSource();o.buffer=noiseBuf('white');var f2=ctx.createBiquadFilter();f2.type='bandpass';f2.frequency.value=2500+Math.random()*3500;f2.Q.value=8;var e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(0.25+Math.random()*0.3,t+0.004);e.gain.exponentialRampToValueAtTime(0.001,t+0.06);o.connect(f2);f2.connect(e);e.connect(master);o.start(t);o.stop(t+0.08);timers.push(setTimeout(drop,30+Math.random()*160))})();
     }
     if(mode==='music')music();
+    if(mode==='piano')piano();
     setVol();ui();
+  }
+  /* soft generative piano: slow arpeggios over a gentle progression, light echo */
+  function piano(){
+    var out=ctx.createGain();out.gain.value=0.8;var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+    var dl=ctx.createDelay(1.5);dl.delayTime.value=0.42;var fb=ctx.createGain();fb.gain.value=0.28;var wet=ctx.createGain();wet.gain.value=0.35;
+    out.connect(lp);lp.connect(master);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);nodes.push(out,lp,dl,fb,wet);
+    function hz(m){return 440*Math.pow(2,(m-69)/12)}
+    function note(m,t,vel,len){[1,2,3].forEach(function(h,i){var o=ctx.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=hz(m)*h;var e=ctx.createGain();var v=vel*[1,0.25,0.08][i];
+      e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+0.008);e.gain.exponentialRampToValueAtTime(0.0006,t+len*(i?0.5:1));o.connect(e);e.connect(out);o.start(t);o.stop(t+len+0.05)})}
+    /* Fmaj7 · Em7 · Dm7 · Cmaj7(add9) */
+    var PR=[[41,53,57,60,64,67],[40,52,55,59,62,67],[38,50,53,57,60,65],[36,48,55,59,62,64]],k=0,STEP=0.62;
+    function bar(){if(cur!=='piano')return;var t=ctx.currentTime+0.05,ch=PR[k++%PR.length];
+      note(ch[0],t,0.16,6);note(ch[1],t+0.02,0.07,5);
+      var pat=[2,3,4,5,4,3,2,4];pat.forEach(function(ix,i){if(Math.random()<0.18&&i>0)return;var mm=ch[ix]+(Math.random()<0.12?12:0);note(mm,t+i*STEP+(Math.random()-.5)*0.03,0.05+Math.random()*0.03,3.2)});
+      timers.push(setTimeout(bar,pat.length*STEP*1000))}
+    bar();
   }
   function music(){
     var out=ctx.createGain();out.gain.value=0.9;var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
