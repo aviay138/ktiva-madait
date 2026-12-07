@@ -55,7 +55,7 @@
   /* shared leaderboard on question banks and exams */
   var BOARD_PAGES=['ktiva/quiz/','ktiva/exam/','mavo/quiz/','mavo/hard/','mavo/hai/','digital/practice/','digital/set1/','digital/set2/'];
   if(BOARD_PAGES.indexOf(rel)>-1){var bs=document.createElement('script');bs.src=ROOT+'assets/board.js?v=3';bs.defer=true;document.head.appendChild(bs)}
-  (function(){var ss=document.createElement('script');ss.src=ROOT+'assets/study.js?v=6';ss.defer=true;document.head.appendChild(ss)})();
+  (function(){var ss=document.createElement('script');ss.src=ROOT+'assets/study.js?v=7';ss.defer=true;document.head.appendChild(ss)})();
   /* GoatCounter: anonymous visit counts (no cookies). Dashboard: https://heder-limud.goatcounter.com */
   if(/github\.io$/.test(location.hostname)){
     var gc=document.createElement('script');gc.async=true;gc.src='//gc.zgo.at/count.js';gc.setAttribute('data-goatcounter','https://heder-limud.goatcounter.com/count');document.head.appendChild(gc);
@@ -140,6 +140,7 @@
   '.homesearch button{border:0;border-inline-start:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}'+
   '.homesearch:focus-within{box-shadow:-5px 5px 0 var(--ink)}'+
   '.chead .homesearch{border-color:var(--ink);margin-top:20px;max-width:560px;box-shadow:-5px 5px 0 var(--ink)}.homesearch input::placeholder{color:var(--mute);opacity:1}';
+  CSS+='.themebtn.ico{padding:0!important;width:44px;height:44px;display:inline-grid;place-items:center;line-height:0}.themebtn.ico svg{display:block}';
   var COL={ktiva:['#ff4a1c','#121212'],mavo:['#2b3bff','#fff'],digital:['#c6f432','#121212'],psych:['#b5135f','#fff']};
 
   function searchForm(placeholder,c){var f=document.createElement('form');f.className='homesearch';f.action=ROOT+'search/';f.setAttribute('role','search');
@@ -151,7 +152,8 @@
 
     /* theme button */
     var b=document.createElement('button');b.className='themebtn';b.type='button';
-    function label(){var d=isDark();b.textContent=d?'☀ מצב בהיר':'☾ מצב כהה';b.setAttribute('aria-label',d?'עבור למצב בהיר':'עבור למצב כהה')}
+    var SUN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',MOON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';b.classList.add('ico');
+    function label(){var d=isDark();b.innerHTML=d?SUN:MOON;var t=d?'מעבר למצב בהיר':'מעבר למצב כהה';b.setAttribute('aria-label',t);b.title=t}
     b.onclick=function(){var next=isDark()?'light':'dark';apply(next);try{localStorage.setItem(KEY,next)}catch(e){}label()};
     label();
 

@@ -17,12 +17,12 @@
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
   --mono:"IBM Plex Mono","IBM Plex Sans Hebrew",ui-monospace,monospace;
   --crs:var(--ink);--crsInk:var(--paper)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--soft:#23221f;--hair:#3a3833;--okbg:#163a26;--okfg:#c9f2d9;--nobg:#45190f;--nofg:#ffd6cc}}
-:root[data-theme="dark"]{--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--soft:#23221f;--hair:#3a3833;--okbg:#163a26;--okfg:#c9f2d9;--nobg:#45190f;--nofg:#ffd6cc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#f26a43;--mavo:#8a93ff;--digital:#bfe24f;--psych:#e0508f;--hair:#3e3b35;--okbg:#163a26;--okfg:#c9f2d9;--nobg:#45190f;--nofg:#ffd6cc}}
+:root[data-theme="dark"]{--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#f26a43;--mavo:#8a93ff;--digital:#bfe24f;--psych:#e0508f;--hair:#3e3b35;--okbg:#163a26;--okfg:#c9f2d9;--nobg:#45190f;--nofg:#ffd6cc}
 .c-ktiva{--crs:#ff4a1c;--crsInk:#121212}
 .c-mavo{--crs:#2b3bff;--crsInk:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-mavo{--crs:#6f7bff}}
-:root[data-theme="dark"] .c-mavo{--crs:#6f7bff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-mavo{--crs:#8a93ff}}
+:root[data-theme="dark"] .c-mavo{--crs:#8a93ff}
 .c-digital{--crs:#c6f432;--crsInk:#121212}
 .c-psych{--crs:#b5135f;--crsInk:#fff}
 
@@ -241,3 +241,11 @@ body.app-mem{--bg:var(--paper);--card:var(--paper);--line:var(--ink);--back:var(
 .app-mem .win .big{font-family:var(--display);font-size:80px;line-height:.85}
 .app-mem .btn{border-radius:0;border:2px solid var(--ink)}
 .app-mem .note{font-family:var(--mono);font-size:12px}
+
+/* dark mode: softer lines and dark shadows */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.app-quiz,:root:not([data-theme="light"]) body.app-dq,:root:not([data-theme="light"]) body.app-mem{--line:var(--edge)}}
+:root[data-theme="dark"] body.app-quiz,:root[data-theme="dark"] body.app-dq,:root[data-theme="dark"] body.app-mem{--line:var(--edge)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn,:root:not([data-theme="light"]) .sr-fab,:root:not([data-theme="light"]) .sr-panel,:root:not([data-theme="light"]) .tea,:root:not([data-theme="light"]) .homesearch:focus-within,:root:not([data-theme="light"]) .chead .homesearch{box-shadow:-4px 4px 0 rgba(0,0,0,.55)!important}}
+:root[data-theme="dark"] .themebtn,:root[data-theme="dark"] .sr-fab,:root[data-theme="dark"] .sr-panel,:root[data-theme="dark"] .tea,:root[data-theme="dark"] .homesearch:focus-within,:root[data-theme="dark"] .chead .homesearch{box-shadow:-4px 4px 0 rgba(0,0,0,.55)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}}
+:root[data-theme="dark"] .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}

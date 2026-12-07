@@ -18,8 +18,8 @@
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#c2185b}}
-:root[data-theme="dark"]{--paper:#0f0f0e;--ink:#f1eee6;--mute:#a19c90;--rule:#f1eee6;--soft:#23221f;--mavo:#6f7bff;--psych:#c2185b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#f26a43;--mavo:#8a93ff;--digital:#bfe24f;--psych:#e0508f;--rule:#57534b}}
+:root[data-theme="dark"]{--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#f26a43;--mavo:#8a93ff;--digital:#bfe24f;--psych:#e0508f;--rule:#57534b}
 .c-ktiva{--acc:var(--ktiva);--accInk:#121212}
 .c-mavo{--acc:var(--mavo);--accInk:#fff}
 .c-digital{--acc:var(--digital);--accInk:#121212}
@@ -150,3 +150,15 @@ a{color:inherit}
 .themebtn{position:fixed;bottom:18px;right:18px;z-index:60;font-family:var(--mono);font-size:12px;letter-spacing:.04em;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:8px 12px;cursor:pointer;box-shadow:-4px 4px 0 var(--ink)}
 .themebtn:hover{transform:translate(2px,-2px);box-shadow:-6px 6px 0 var(--ink)}
 @media print{.themebtn{display:none}}
+
+/* dark mode: softer borders and real (dark) shadows instead of bright cream blocks */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body *{border-color:var(--edge)!important}}
+:root[data-theme="dark"] body *{border-color:var(--edge)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--ktiva)!important}}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--ktiva)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card:hover,:root:not([data-theme="light"]) .card:focus-visible{box-shadow:-8px 8px 0 var(--acc)!important}}
+:root[data-theme="dark"] .card:hover,:root[data-theme="dark"] .card:focus-visible{box-shadow:-8px 8px 0 var(--acc)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn,:root:not([data-theme="light"]) .sr-fab,:root:not([data-theme="light"]) .sr-panel,:root:not([data-theme="light"]) .tea,:root:not([data-theme="light"]) .homesearch:focus-within,:root:not([data-theme="light"]) .chead .homesearch{box-shadow:-4px 4px 0 rgba(0,0,0,.55)!important}}
+:root[data-theme="dark"] .themebtn,:root[data-theme="dark"] .sr-fab,:root[data-theme="dark"] .sr-panel,:root[data-theme="dark"] .tea,:root[data-theme="dark"] .homesearch:focus-within,:root[data-theme="dark"] .chead .homesearch{box-shadow:-4px 4px 0 rgba(0,0,0,.55)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}}
+:root[data-theme="dark"] .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}

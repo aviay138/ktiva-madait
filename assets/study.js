@@ -7,7 +7,7 @@
 
   var CSS=
   '.sr-dock{position:fixed;right:18px;z-index:70;font-family:var(--sans,system-ui);direction:rtl}'+
-  '.sr-fab{border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;cursor:pointer;box-shadow:-4px 4px 0 var(--ink,#121212);display:flex;align-items:center;gap:6px}'+
+  '.sr-fab svg{display:block}.sr-fab{min-width:46px;min-height:46px;justify-content:center;border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;cursor:pointer;box-shadow:-4px 4px 0 var(--ink,#121212);display:flex;align-items:center;gap:6px}'+
   '.sr-fab.on{background:var(--ink,#121212);color:var(--paper,#fff)}'+
   '.sr-fab .dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:srp 1.6s ease-in-out infinite}'+
   '@keyframes srp{50%{opacity:.25}}'+
@@ -142,7 +142,7 @@
   /* ---------- UI ---------- */
   var dock,fab,panel;
   function ui(){if(!fab)return;var on=!!cur||reading;fab.classList.toggle('on',on);
-    fab.innerHTML=(on?'<span class="dot"></span>':'')+'🎧 צליל והקראה';
+    fab.innerHTML=(on?'<span class="dot"></span>':'')+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>';fab.setAttribute('aria-label','צליל והקראה');fab.title='צליל והקראה';
     panel.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('sel',(cur||'off')===b.dataset.m)});
     var rb=panel.querySelector('.rd');rb.textContent=reading?'■ עצירת ההקראה':'▶ הקראה מהמקום שבו אני נמצא/ת';
     panel.querySelectorAll('[data-r]').forEach(function(b){b.classList.toggle('sel',+b.dataset.r===rate)});
