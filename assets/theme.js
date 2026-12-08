@@ -209,11 +209,11 @@
     var ak=null;if(!isAsk){ak=document.createElement('a');ak.className='srchlink';ak.href=ROOT+'ask/'+(course?'?c='+course:'');ak.textContent='💬 שאלו את הסיכומים'}
     if(body.classList.contains('app')&&strip){
       var holder=strip.lastElementChild&&strip.lastElementChild.tagName==='SPAN'?strip.lastElementChild:strip.appendChild(document.createElement('span'));
-      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(ak)holder.appendChild(ak);if(sl)holder.appendChild(sl);holder.appendChild(b);
+      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(sl)holder.appendChild(sl);if(ak)holder.appendChild(ak);holder.appendChild(b);
     }else{
       body.appendChild(b);
-      if(sl&&strip){var last=strip.lastElementChild||strip;last.insertBefore(sl,last.firstChild)}
       if(ak&&strip){var lastk=strip.lastElementChild||strip;lastk.insertBefore(ak,lastk.firstChild)}
+      if(sl&&strip){var last=strip.lastElementChild||strip;last.insertBefore(sl,last.firstChild)}
       if(al&&strip){var last2=strip.lastElementChild||strip;last2.insertBefore(al,last2.firstChild)}
     }
 
