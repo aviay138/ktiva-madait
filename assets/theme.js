@@ -24,7 +24,7 @@
     ktiva:{n:'כתיבה מדעית',src:'לפי דף המיקוד ומצגות הקורס',items:[['explained/','הסיכום המוסבר'],['summary/','הסיכום המלא'],['lessons/','סיכום לפי שיעורים'],['videos/','המפגשים המקוונים'],['slides/','המצגות בלבד'],['learn/','צעד אחר צעד'],['quiz/','מאגר שאלות'],['exam/','המבחן לדוגמה']],learn:['sw-done',9]},
     mavo:{n:'מבוא לתקשורת',src:'לפי המצגות ודגשי המרצה',items:[['summary/','סיכום כל החומר'],['summary-2/','סיכום למבחן השני'],['learn/','צעד אחר צעד'],['quiz/','מאגר שאלות'],['hard/','150 שאלות קשות'],['hai/','השאלות של חי'],['memory/','זיכרון חוקרים']],learn:['study-done-v2',10]},
     digital:{n:'תרבות דיגיטלית',src:'לפי המצגות וקריאות החובה',items:[['summary/','סיכום זורם'],['glossary/','מילון מא׳ עד ת׳'],['extras/','פרטים שוליים'],['luddites/','הלודיטים'],['lesson-8/','שיעור 8: ויקיפדיה'],['learn/','צעד אחר צעד'],['practice/','המתרגל'],['set1/','סט שאלות 1'],['set2/','סט שאלות 2']],learn:['dg-done',9]},
-    psych:{n:'פסיכולוגיה של התקשורת',src:'לפי סיכומי השיעורים',items:[['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['lesson-6/','שיעור 6']]}
+    psych:{n:'פסיכולוגיה של התקשורת',src:'לפי סיכומי השיעורים',items:[['timeline/','ציר זמן'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['lesson-6/','שיעור 6']]}
   };
   /* Exam dates (YYYY-MM-DD). Add a date here and the countdown appears on the home page and the course page. */
   var EXAMS=[
@@ -54,8 +54,11 @@
   var course=COURSES[parts[0]]?parts[0]:null;
   var sub=course&&parts[1]?parts[1]+'/':null;
   var isHome=rel===''||rel==='index.html';
-  var isSearch=parts[0]==='search';
+  var isSearch=parts[0]==='search';var isAsk=parts[0]==='ask';
 
+  /* feedback: WhatsApp with the page already filled in */
+  var WA='972527731544';
+  function waLink(){var t='היי אביחי, הערה על חדר הלימוד:\n'+(document.title||'')+'\n'+location.href.split('#')[0]+'\n\n';return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
   function get(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
   function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -145,6 +148,7 @@
   '.morenav .src{margin-top:14px;font-size:13.5px;color:var(--mute)}'+
   '.hdoor{display:inline-block;vertical-align:-5px;margin-inline-start:8px;color:var(--ink);animation:hdoor 1.2s ease both;transition:opacity 1s}.hdoor.fade{opacity:0}@keyframes hdoor{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}'+
   '.sitefoot{max-width:1080px;margin:0 auto;padding:14px 20px 120px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--mute)}.sitefoot.pad{padding-bottom:170px}.sitefoot a{color:var(--ink);font-weight:700}'+
+  '.sitefoot .sr-wa{display:inline-block;margin-top:6px;border:2px solid currentColor;padding:3px 10px;font-weight:700;text-decoration:none;white-space:nowrap}'+
   '.nowbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:26px 0 8px}'+
   '.nowbar a{display:flex;flex-direction:column;gap:2px;border:2px solid var(--ink);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--paper);transition:transform .12s,box-shadow .12s;position:relative}'+
   '.nowbar a:hover{transform:translate(3px,-3px);box-shadow:-6px 6px 0 var(--ink)}'+
@@ -202,19 +206,23 @@
     var sl=null;
     if(!isSearch){sl=document.createElement('a');sl.className='srchlink';sl.href=ROOT+'search/'+(course?'?c='+course:'');sl.textContent='⌕ חיפוש'}
     var al=null;if(isHome){al=document.createElement('a');al.className='srchlink';al.href=ROOT+'about/';al.textContent='אודות'}
+    var ak=null;if(!isAsk){ak=document.createElement('a');ak.className='srchlink';ak.href=ROOT+'ask/'+(course?'?c='+course:'');ak.textContent='💬 שאלו את הסיכומים'}
     if(body.classList.contains('app')&&strip){
       var holder=strip.lastElementChild&&strip.lastElementChild.tagName==='SPAN'?strip.lastElementChild:strip.appendChild(document.createElement('span'));
-      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(sl)holder.appendChild(sl);holder.appendChild(b);
+      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(ak)holder.appendChild(ak);if(sl)holder.appendChild(sl);holder.appendChild(b);
     }else{
       body.appendChild(b);
       if(sl&&strip){var last=strip.lastElementChild||strip;last.insertBefore(sl,last.firstChild)}
+      if(ak&&strip){var lastk=strip.lastElementChild||strip;lastk.insertBefore(ak,lastk.firstChild)}
       if(al&&strip){var last2=strip.lastElementChild||strip;last2.insertBefore(al,last2.firstChild)}
     }
 
+    /* quiz pages: link wrong answers to the summary */
+    if(document.getElementById('qtext')&&!window.SRAsk){var as=document.createElement('script');as.src=ROOT+'assets/ask.js?v=2';document.head.appendChild(as)}
     /* disclaimer line on every page */
     if(!/^about\//.test(rel)){var sf=document.createElement('p');sf.className='sitefoot';
       if(document.getElementById('bar')||document.querySelector('body > .nav'))sf.className+=' pad';
-      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> שבנה אביחי אהרוני, סטודנט, בעזרת בינה מלאכותית. יכולות להיות פה טעויות, אז אם משהו נראה לכם מוזר, שווה להציץ גם בחומר של הקורס. <a href="'+ROOT+'about/">קצת עליי ופרטיות ←</a>';
+      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> שבנה אביחי אהרוני, סטודנט, בעזרת בינה מלאכותית. יכולות להיות פה טעויות, אז אם משהו נראה לכם מוזר, שווה להציץ גם בחומר של הקורס. <a href="'+ROOT+'about/">קצת עליי ופרטיות ←</a> · <a href="'+ROOT+'about/accessibility/">הצהרת נגישות</a> · <a class="sr-wa" target="_blank" rel="noopener" href="'+waLink()+'">מצאתם טעות? שלחו לי בוואטסאפ</a>';
       setTimeout(function(){body.appendChild(sf)},0)}
     /* more in this course */
     if(course&&sub){

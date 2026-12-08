@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ציר זמן · פסיכולוגיה של התקשורת · חדר הלימוד</title>
+<meta name="description" content="כל החוקרים, הניסויים והתיאוריות של הקורס על ציר זמן אחד, עם תרגול: מה קדם למה?">
+<link rel="stylesheet" href="../../assets/site.css?v=12"><script src="../../assets/theme.js?v=49"></script>
+<style>
+.tl-filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.tl-filters button{font:inherit;font-size:14.5px;font-weight:700;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:5px 12px;cursor:pointer}
+.tl-filters button.on{background:var(--ink);color:var(--paper)}
+.tl{position:relative;margin:0 0 30px;padding-inline-start:26px}
+.tl::before{content:"";position:absolute;top:6px;bottom:6px;inset-inline-start:7px;width:3px;background:var(--ink)}
+.dec{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;margin:26px 0 10px;position:relative}
+.dec::before{content:"";position:absolute;inset-inline-start:-26px;top:9px;width:17px;height:17px;background:var(--acc);border:3px solid var(--ink)}
+.ev{position:relative;border:2px solid var(--ink);background:var(--paper);padding:12px 14px 10px;margin:0 0 12px;cursor:pointer}
+.ev::before{content:"";position:absolute;inset-inline-start:-24px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.ev .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev .yr{font-family:var(--mono);font-size:13px;font-weight:700;background:var(--acc);color:var(--accInk);padding:1px 7px}
+.ev .who{font-weight:800;font-size:17px}
+.ev .kind{font-family:var(--mono);font-size:11px;color:var(--mute);margin-inline-start:auto}
+.ev h3{font-size:16px;margin:4px 0 0;font-weight:600}
+.ev .more{display:none;margin-top:8px;font-size:15.5px;line-height:1.65}
+.ev.open .more{display:block}
+.ev .more a{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:12.5px;border-bottom:1.5px solid currentColor;text-decoration:none}
+.game{border:2px solid var(--ink);box-shadow:-8px 8px 0 var(--ink);background:var(--paper);padding:16px;margin:10px 0 34px}
+.game h2{font-family:var(--display);font-size:34px;line-height:1;margin:0 0 6px}
+.game p.s{margin:0 0 12px;color:var(--mute);font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+.pair button{font:inherit;text-align:start;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:12px;cursor:pointer;min-height:84px}
+.pair button b{display:block;font-size:16.5px}
+.pair button span{font-size:14.5px;color:var(--mute)}
+.pair button.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}.pair button.ok span{color:#fff}
+.pair button.no{background:#c0392b;color:#fff;border-color:#c0392b}.pair button.no span{color:#fff}
+.pair button i{display:block;font-style:normal;font-family:var(--mono);font-weight:700;margin-top:6px}
+.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.gfoot .sc{font-family:var(--mono);font-size:13px}
+.gfoot button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:7px 16px;cursor:pointer}
+</style></head>
+<body class="c-psych">
+<div class="chead"><div class="wrap"><div class="strip" style="border-color:currentColor"><a href="../">→ פסיכולוגיה של התקשורת</a><span>ציר זמן</span></div>
+<h1>ציר זמן</h1><p>כל החוקרים, הניסויים והתיאוריות של הקורס, לפי הסדר שבו הם קרו. לוחצים על כרטיס כדי לראות מה חשוב לזכור, ומשם עוברים לשיעור.</p></div></div>
+<main class="wrap" style="max-width:820px">
+<section class="game" aria-label="תרגול">
+  <h2>מה קדם למה?</h2>
+  <p class="s">לחצו על מה שקרה קודם.</p>
+  <div class="pair" id="pair"></div>
+  <div class="gfoot"><span class="sc" id="sc"></span><button type="button" id="nx" hidden>עוד זוג ←</button></div>
+</section>
+<div class="tl-filters" id="flt"></div>
+<div class="tl" id="tl"></div>
+</main>
+<script>
+const EV=[{"y": 1943, "l": "1943", "who": "מאסלו", "t": "פירמידת הצרכים", "d": "הצרכים של האדם מסודרים מהבסיסיים (פיזיולוגיה, ביטחון) ועד הגשמה עצמית למעלה.", "les": 2, "a": "שקופיות-913-מאסלו-והגישה-ההומניסטית", "k": "theory"}, {"y": 1949, "l": "1949", "who": "הובלנד ועמיתיו", "t": "מסר חד צדדי מול דו צדדי", "d": "מה משכנע יותר: להציג רק את הצד שלי, או גם את הצד השני? תלוי בעמדת הקהל מלכתחילה.", "les": 3, "a": "חלק-ב-מה-אומרים-תוכן-המסר", "k": "exp"}, {"y": 1951, "l": "1951", "who": "אש", "t": "קונפורמיות: הקווים", "d": "כשכל הקבוצה עונה תשובה שגויה, הרבה אנשים הולכים אחריה, גם כשהם רואים שהיא טועה.", "les": 1, "a": "הניסוי-של-אש-1951-הליכה-אחרי-הקבוצה", "k": "exp"}, {"y": 1959.1, "l": "1959", "who": "פסטינגר וקרלסמית׳", "t": "דיסוננס קוגניטיבי: דולר מול 20 דולר", "d": "מי שקיבל רק דולר כדי לשקר ששינה את דעתו, כי לא הייתה לו הצדקה חיצונית מספקת.", "les": 5, "a": "חלק-ד-עמדות-והתנהגות-מצגת-4-שקופיות-15", "k": "exp"}, {"y": 1959.2, "l": "1959", "who": "מילר וקמפבל", "t": "ראשוניות מול אחרוניות", "d": "מתי עדיף לדבר ראשון ומתי אחרון: תלוי במרווח הזמן בין המסרים לבין ההחלטה.", "les": 4, "a": "חלק-ב-עדיף-לדבר-ראשון-או-אחרון", "k": "exp"}, {"y": 1961.1, "l": "1961", "who": "מילגרם", "t": "ציות לסמכות", "d": "רוב הנבדקים המשיכו לתת \"שוקים\" חשמליים כי מישהו בסמכות אמר להם להמשיך.", "les": 1, "a": "הניסוי-של-מילגרם-1961-ציות-לסמכות", "k": "exp"}, {"y": 1961.2, "l": "1961", "who": "קלמן", "t": "ציות, הזדהות, הפנמה", "d": "שלושה סוגים של שינוי עמדה, מהשטחי ועד העמוק.", "les": 2, "a": "שכנוע-ושינוי-עמדות-מצגת-3-שקופיות-111", "k": "theory"}, {"y": 1961.3, "l": "1961", "who": "שריף והובלנד", "t": "טווח קבלה וטווח דחייה", "d": "מסר נשפט לפי העמדה שכבר יש לנו: קרוב אליה נקבל, רחוק ממנה נדחה.", "les": 4, "a": "חלק-ד-למי-מעבירים-את-המסר-קהל-היעד", "k": "theory"}, {"y": 1966, "l": "1966", "who": "פרידמן ופרייזר", "t": "רגל בדלת", "d": "מתחילים בבקשה קטנה, ורק אחר כך מבקשים את הגדולה.", "les": 5, "a": "חלק-ב-תחבולות-שכנוע", "k": "exp"}, {"y": 1968, "l": "1968", "who": "לטנה ודרלי", "t": "אפקט הצופה מהצד", "d": "ככל שיש יותר אנשים בסביבה, כל אחד פחות נוטה לעזור.", "les": 1, "a": "המחקר-של-לטנה-ודרלי-1968-אפקט-הצופה-מהצד", "k": "exp"}, {"y": 1969, "l": "1969", "who": "ויקר", "t": "עמדות לא מנבאות התנהגות", "d": "סקירה של מחקרים רבים: מה שאנשים אומרים כמעט לא מנבא מה שהם עושים.", "les": 6, "a": "האם-עמדות-מנבאות-התנהגות", "k": "theory"}, {"y": 1970.5, "l": "שנות ה־70", "who": "גרבנר", "t": "תיאוריית הטיפוח", "d": "צפייה רבה בטלוויזיה מטפחת תמונת עולם שדומה למה שמוצג במסך.", "les": 2, "a": "שקופיות-1516-הבניית-המציאות-וסוגי-האפקטים", "k": "theory"}, {"y": 1971, "l": "1971", "who": "זימברדו", "t": "ניסוי הכלא של סטנפורד", "d": "אנשים רגילים שקיבלו תפקיד של סוהרים התחילו להתעלל באסירים תוך ימים.", "les": 1, "a": "ניסוי-הכלא-של-זימברדו-1971-השפעת-המצב-והתפקיד", "k": "exp"}, {"y": 1973, "l": "1973", "who": "קאץ, גורביץ׳ והאס", "t": "חמשת סוגי הצרכים מהמדיה", "d": "מחקר ישראלי: קוגניטיבי, רגשי, אינטגרטיבי־אישי, אינטגרטיבי־חברתי ובריחה.", "les": 1, "a": "תיאוריית-השימושים-והסיפוקים-מצגת-2-שקופיות-68", "k": "theory"}, {"y": 1974, "l": "1974", "who": "קאץ, בלומלר וגורביץ׳", "t": "שימושים וסיפוקים", "d": "הקהל פעיל: בוחר מדיה כדי לספק צרכים שלו.", "les": 1, "a": "תיאוריית-השימושים-והסיפוקים-מצגת-2-שקופיות-68", "k": "theory"}, {"y": 1977, "l": "1977", "who": "אייזן ופישביין", "t": "תיאוריית ההתנהגות המתוכננת", "d": "עמדה כלפי ההתנהגות, נורמות סובייקטיביות ושליטה נתפסת יוצרות כוונה, והכוונה מובילה להתנהגות.", "les": 6, "a": "תיאוריית-ההתנהגות-המתוכננת", "k": "theory"}, {"y": 1978, "l": "1978", "who": "צ׳יאלדיני ועמיתיו", "t": "תחבולות שכנוע", "d": "למשל כדור נמוך: הצעה אטרקטיבית, ורק אחרי ההתחייבות מתגלים עוד פרטים.", "les": 5, "a": "חלק-ב-תחבולות-שכנוע", "k": "exp"}, {"y": 1981, "l": "1981", "who": "פטי וקסיופו", "t": "מדידת שרירי הפנים", "d": "מדד חבוי: פעילות חשמלית בשרירי הפנים מגלה אם עמדה חיובית או שלילית, ואת עוצמתה.", "les": 6, "a": "איך-מודדים-עמדות", "k": "exp"}, {"y": 1985, "l": "1985", "who": "צילמן ובראיינט", "t": "ניהול מצב הרוח", "d": "אנשים בוחרים מדיה לפי מצב הרוח שלהם, כדי לשפר או לשמר אותו.", "les": 2, "a": "שקופית-14-תיאוריית-ניהול-מצב-הרוח", "k": "theory"}, {"y": 1992, "l": "1992", "who": "ליברמן וצ׳יקן", "t": "מתי מסר קיצוני משכנע", "d": "מסר מתון משכנע יותר, אבל מסר קיצוני יכול להצליח אם מומחה מעביר אותו.", "les": 3, "a": "חלק-ב-מה-אומרים-תוכן-המסר", "k": "exp"}, {"y": 1993, "l": "1993", "who": "וויליאמס ועמיתיו", "t": "גניבת הרעם", "d": "מי שחושף ראשון מידע שלילי על עצמו נתפס כישר, ומקטין את הנזק.", "les": 3, "a": "חלק-ב-מה-אומרים-תוכן-המסר", "k": "exp"}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=[['all','הכול'],['exp','ניסויים ומחקרים'],['theory','תיאוריות'],...[1,2,3,4,5,6].map(n=>['l'+n,'שיעור '+n])];
+let f='all';
+function draw(){
+  $('flt').innerHTML=F.map(([k,n])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${n}</button>`).join('');
+  const list=EV.filter(e=>f==='all'||e.k===f||('l'+e.les)===f);let dec=null,h='';
+  list.forEach((e,i)=>{const d=Math.floor(e.y/10)*10;if(d!==dec){dec=d;h+=`<div class="dec">שנות ה־${String(d).slice(2)}</div>`}
+    h+=`<article class="ev" tabindex="0" data-i="${EV.indexOf(e)}"><div class="top"><span class="yr">${esc(e.l)}</span><span class="who">${esc(e.who)}</span><span class="kind">${e.k==='exp'?'ניסוי / מחקר':'תיאוריה'} · שיעור ${e.les}</span></div><h3>${esc(e.t)}</h3><div class="more">${esc(e.d)}<br><a href="../lesson-${e.les}/#${encodeURIComponent(e.a)}">לקרוא בשיעור ${e.les} ←</a></div></article>`});
+  $('tl').innerHTML=h||'<p>אין פריטים בסינון הזה.</p>';
+}
+$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;draw()};
+$('tl').onclick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.ev');if(c)c.classList.toggle('open')};
+$('tl').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('ev')){e.preventDefault();e.target.classList.toggle('open')}};
+/* game: which came first? */
+let ok=0,tot=0,cur=null;
+function pick2(){let a,b;do{a=EV[Math.floor(Math.random()*EV.length)];b=EV[Math.floor(Math.random()*EV.length)]}while(a===b||Math.floor(a.y)===Math.floor(b.y)||a.l===b.l);return [a,b]}
+function round(){cur=pick2();$('nx').hidden=true;
+  $('pair').innerHTML=cur.map((e,i)=>`<button type="button" data-i="${i}"><b>${esc(e.who)}</b><span>${esc(e.t)}</span></button>`).join('');
+  $('sc').textContent=tot?`${ok} מתוך ${tot} נכון`:'';}
+$('pair').onclick=e=>{const b=e.target.closest('button');if(!b||!$('nx').hidden)return;
+  const i=+b.dataset.i,first=cur[0].y<cur[1].y?0:1;tot++;if(i===first)ok++;
+  [...$('pair').children].forEach((x,j)=>{if(j===first)x.classList.add('ok');else if(j===i)x.classList.add('no');x.insertAdjacentHTML('beforeend',`<i>${esc(cur[j].l)}</i>`)});
+  $('sc').textContent=`${ok} מתוך ${tot} נכון`;$('nx').hidden=false;if(window.SRScore&&tot%10===0)try{SRScore(ok,tot)}catch(_){}};
+$('nx').onclick=round;
+draw();round();
+</script>
+</body></html>
