@@ -228,8 +228,6 @@
     /* home page: countdown, continue, search */
     if(isHome){
       var hero=document.querySelector('.hero'),cards2=[];
-      var up=upcoming();up=up.filter(function(x,i){return i<2||x.n===up[0].n});
-      up.forEach(function(x){cards2.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+x.c+'/"><span class="k">'+esc(COURSES[x.c].n)+' · '+esc(x.t)+'</span><b>'+inDays(x.n)+'</b><span class="s">'+dstr(x.d)+'</span>'+(x.n<=7?checklist():'')+'<span class="go">←</span></a>')});
       var L=get('studyroom-last',null);
       if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
       if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
@@ -246,7 +244,7 @@
             var tag=past?'עבר':isNext?inDays(n):'בעוד '+n+' ימים';
             html+='<a class="r'+(past?' past':'')+(isNext?' next':'')+'" style="--x:'+COL[r.c][0]+';--xi:'+COL[r.c][1]+'" href="'+ROOT+r.c+'/">'+dt+'<span class="nm"><i></i>'+esc(COURSES[r.c].n)+'</span><span class="tg">'+tag+'</span></a>'})});
         var sec=document.createElement('section');sec.className='cal';sec.id='exams';sec.setAttribute('aria-label','לוח מבחנים');
-        sec.innerHTML='<h2>לוח מבחנים</h2><p class="lead">סמסטר א׳ תשפ״ז. המבחן הבא מסומן בצבע של הקורס.</p><div class="bring"><b>לפני כל מבחן</b>'+checklist()+'</div>'+html;
+        sec.innerHTML='<h2>לוח מבחנים</h2><p class="lead">סמסטר א׳ תשפ״ז. המבחן הבא מסומן בצבע של הקורס.</p>'+html;
         var mn=document.querySelector('main');if(mn&&mn.parentNode)mn.parentNode.insertBefore(sec,mn.nextSibling);
       })();
       if(hero&&!standalone()){
