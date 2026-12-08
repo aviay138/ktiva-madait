@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>…</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Assistant","Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;background:#120f0c;color:#f1e9dc;-webkit-tap-highlight-color:transparent}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+.stage.on{opacity:1;pointer-events:auto}
+.whisper{font-size:17px;line-height:1.6;max-width:320px;margin:0 0 18px;color:#d8ccb8;min-height:54px}
+.whisper small{display:block;font-size:13.5px;color:#8f8271;margin-top:4px}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+svg{display:block;max-width:100%}
+
+/* room 1 */
+#r1{background:radial-gradient(ellipse at 30% 25%,#3a2b1d 0%,#1d1610 55%,#110d09 100%)}
+.room{width:min(360px,92vw);height:auto}
+.book{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.book.pull{transform:translateY(-34px)}
+.key{pointer-events:none;opacity:0;transition:opacity .6s,transform .6s;transform-origin:center}
+.key.show{pointer-events:auto;opacity:1;animation:glint 2.2s ease-in-out infinite}
+.key.taken{opacity:0;transform:translateY(-30px) scale(.6)}
+@keyframes glint{50%{filter:drop-shadow(0 0 6px #ffd98a)}}
+.door{transform-origin:right center;transition:transform 1.4s ease}
+.door.open{transform:perspective(400px) rotateY(-75deg)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.inv{position:fixed;top:calc(16px + env(safe-area-inset-top));left:16px;font-size:22px;opacity:0;transition:opacity .6s}
+.inv.on{opacity:1}
+
+/* room 2 */
+#r2{background:#07090b}
+.corr{width:min(330px,88vw)}
+.lightbtn{position:relative;width:118px;height:118px;border-radius:50%;margin:4px auto 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.lightbtn .glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff6da 0%,#ffe6a6 30%,rgba(255,214,140,.15) 62%,transparent 72%);animation:pulse 4s ease-in-out infinite}
+.lightbtn.hold .glow{animation:none;transform:scale(1.25);transition:transform 4s linear}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.85}}
+.lightbtn svg{position:absolute;inset:0}
+.lightbtn circle.p{transition:stroke-dashoffset .1s linear}
+#r2 .whisper{color:#b8b3a6}
+
+/* the garden */
+#r3{background:#cfe9d6;color:#21402a;justify-content:flex-start;padding-top:calc(30px + env(safe-area-inset-top));overflow:hidden}
+#r3 .whisper{color:#2c5236}
+.garden{position:absolute;inset:0;width:100%;height:100%}
+.msg{position:relative;z-index:2;font-family:"Rubik","Assistant",system-ui,sans-serif}
+.msg h1{font-size:clamp(28px,8.4vw,44px);line-height:1.15;margin:0 0 6px;font-weight:800;color:#1f4a2b;letter-spacing:-.01em}
+.msg p{margin:0;font-size:17px;color:#2f5a3a}
+.breath{position:relative;z-index:2;margin-top:12px;font-size:15px;font-weight:700;color:#2f5a3a;height:22px;transition:opacity .8s}
+.sway{transform-box:fill-box;transform-origin:bottom center;animation:sway 6s ease-in-out infinite}
+.sway.b{animation-duration:7.5s;animation-delay:-2s}.sway.c{animation-duration:5.2s;animation-delay:-1s}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.chest{transform-box:fill-box;transform-origin:bottom center;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}40%{transform:scale(1.035,1.06)}}
+.fly{animation:fly 22s linear infinite}.fly.b{animation-duration:30s;animation-delay:-11s}
+@keyframes fly{0%{transform:translate(-60px,40px)}25%{transform:translate(90px,-10px)}50%{transform:translate(220px,30px)}75%{transform:translate(330px,-20px)}100%{transform:translate(460px,20px)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.25)}}
+.cloud{animation:drift 70s linear infinite}.cloud.b{animation-duration:95s;animation-delay:-40s}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(520px)}}
+.leaf{animation:fall 14s linear infinite;opacity:0}.leaf.b{animation-delay:-7s;animation-duration:17s}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(-90px,560px) rotate(260deg);opacity:0}}
+.bottom{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;z-index:3;display:flex;justify-content:center;gap:10px}
+.pill{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#1f4a2b;border:1.5px solid rgba(31,74,43,.35);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- room 1: a room with books and a locked door -->
+<section class="stage on" id="r1" aria-label="חדר">
+  <p class="whisper" id="w1">נכנסת לחדר.<br>אבל זה עוד לא החדר.</p>
+  <svg class="room" viewBox="0 0 360 300" role="img" aria-label="חדר עם מדף ספרים ודלת">
+    <!-- floor glow -->
+    <ellipse cx="180" cy="288" rx="170" ry="14" fill="#000" opacity=".35"/>
+    <!-- door -->
+    <g id="doorWrap">
+      <rect x="248" y="60" width="86" height="222" rx="4" fill="#0b0806"/>
+      <g class="door" id="door">
+        <rect x="248" y="60" width="86" height="222" rx="4" fill="#5a3d26" stroke="#2a1c11" stroke-width="3"/>
+        <rect x="260" y="74" width="62" height="78" rx="3" fill="none" stroke="#3f2a19" stroke-width="3"/>
+        <rect x="260" y="164" width="62" height="100" rx="3" fill="none" stroke="#3f2a19" stroke-width="3"/>
+        <circle cx="262" cy="176" r="5.5" fill="#c9a25a"/>
+        <rect x="259.5" y="184" width="5" height="9" rx="1.5" fill="#1a120b"/>
+      </g>
+      <rect x="248" y="60" width="86" height="222" fill="transparent" id="doorHit" style="cursor:pointer"/>
+    </g>
+    <!-- shelf -->
+    <rect x="20" y="96" width="190" height="186" fill="#2b1f15" stroke="#1a130c" stroke-width="3"/>
+    <rect x="20" y="182" width="190" height="7" fill="#1a130c"/>
+    <!-- top row books -->
+    <g>
+      <rect x="30" y="122" width="16" height="60" fill="#7a3b2e"/><rect x="47" y="128" width="13" height="54" fill="#3d5a6e"/>
+      <rect x="61" y="118" width="18" height="64" fill="#8c6b3a"/><rect x="80" y="130" width="12" height="52" fill="#58436b"/>
+      <g transform="rotate(-9 100 182)"><rect x="96" y="124" width="15" height="58" fill="#6b2f3a"/></g>
+      <rect x="128" y="126" width="16" height="56" fill="#3f4f3a"/><rect x="145" y="120" width="13" height="62" fill="#9a7b4f"/>
+      <rect x="159" y="132" width="17" height="50" fill="#4a3a5c"/><rect x="177" y="124" width="14" height="58" fill="#7a5a3a"/>
+    </g>
+    <!-- bottom row: one green book sits a little out of line -->
+    <g>
+      <rect x="30" y="214" width="14" height="66" fill="#5a4a33"/><rect x="45" y="222" width="18" height="58" fill="#36495a"/>
+      <rect x="64" y="210" width="13" height="70" fill="#7a3b2e"/>
+      <g class="book" id="book" style="cursor:pointer">
+        <rect x="78" y="218" width="17" height="62" fill="#3f7a4f"/>
+        <rect x="78" y="226" width="17" height="3" fill="#a9d4b1" opacity=".7"/>
+        <rect x="78" y="268" width="17" height="3" fill="#a9d4b1" opacity=".7"/>
+        <rect x="74" y="210" width="25" height="74" fill="transparent"/>
+      </g>
+      <rect x="96" y="216" width="15" height="64" fill="#8c6b3a"/><rect x="112" y="224" width="12" height="56" fill="#58436b"/>
+      <rect x="125" y="212" width="18" height="68" fill="#6b2f3a"/><rect x="144" y="220" width="14" height="60" fill="#3d5a6e"/>
+      <g transform="rotate(8 170 280)"><rect x="162" y="222" width="15" height="58" fill="#9a7b4f"/></g>
+    </g>
+    <!-- the key, hidden behind the green book -->
+    <g class="key" id="key" style="cursor:pointer">
+      <circle cx="86.5" cy="236" r="6" fill="none" stroke="#e8c36a" stroke-width="3"/>
+      <rect x="85" y="242" width="3" height="22" fill="#e8c36a"/><rect x="88" y="256" width="6" height="3" fill="#e8c36a"/><rect x="88" y="261" width="4" height="3" fill="#e8c36a"/>
+      <rect x="72" y="224" width="30" height="46" fill="transparent"/>
+    </g>
+    <!-- lamp -->
+    <circle cx="70" cy="40" r="60" fill="#ffcf7a" opacity=".06"/>
+    <line x1="70" y1="0" x2="70" y2="26" stroke="#2a1c11" stroke-width="2"/>
+    <path d="M52 44 L88 44 L80 26 L60 26 Z" fill="#d8a85a"/>
+    <ellipse cx="70" cy="46" rx="6" ry="3" fill="#fff1c8"/>
+  </svg>
+</section>
+
+<!-- room 2: a dark corridor with one light -->
+<section class="stage" id="r2" aria-label="חדר בתוך חדר">
+  <p class="whisper" id="w2">חדר בתוך חדר.<br>כאן כבר שקט יותר.<small>יש אור בקצה. אפשר להחזיק אותו, לאט.</small></p>
+  <svg class="corr" viewBox="0 0 330 150" aria-hidden="true">
+    <path d="M0 0 L130 52 L200 52 L330 0 Z" fill="#101317"/>
+    <path d="M0 150 L130 98 L200 98 L330 150 Z" fill="#0c0e11"/>
+    <path d="M0 0 L130 52 L130 98 L0 150 Z" fill="#0e1115"/>
+    <path d="M330 0 L200 52 L200 98 L330 150 Z" fill="#0e1115"/>
+    <rect x="130" y="52" width="70" height="46" fill="#1b1d1f"/>
+  </svg>
+  <button class="lightbtn" id="light" aria-label="להחזיק את האור">
+    <span class="glow"></span>
+    <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="55" fill="none" stroke="rgba(255,230,170,.15)" stroke-width="3"/><circle class="p" id="prog" cx="59" cy="59" r="55" fill="none" stroke="#ffe3a0" stroke-width="3" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6" transform="rotate(-90 59 59)"/></svg>
+  </button>
+</section>
+
+<!-- room 3: outside -->
+<section class="stage" id="r3" aria-label="בחוץ">
+  <svg class="garden" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset=".55" stop-color="#e8f4e4"/><stop offset="1" stop-color="#fdf4dc"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8d6"/><stop offset=".5" stop-color="#ffe9a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+      <g id="flower"><g fill="#fff"><ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="7" rx="4" ry="7"/><ellipse cx="-7" cy="0" rx="7" ry="4"/><ellipse cx="7" cy="0" rx="7" ry="4"/></g><circle r="4" fill="#f2c94c"/></g>
+      <g id="poppy"><circle r="8" fill="#ef8a7a"/><circle r="3" fill="#5b3a2e"/></g>
+      <g id="bell"><path d="M-5 0 Q0 -12 5 0 Q0 4 -5 0Z" fill="#a99ae0"/></g>
+    </defs>
+    <rect width="400" height="800" fill="url(#sky)"/>
+    <circle cx="300" cy="300" r="120" fill="url(#sun)"/>
+    <g class="cloud"><ellipse cx="60" cy="210" rx="46" ry="14" fill="#fff" opacity=".85"/><ellipse cx="82" cy="200" rx="26" ry="14" fill="#fff" opacity=".85"/></g>
+    <g class="cloud b"><ellipse cx="40" cy="140" rx="36" ry="11" fill="#fff" opacity=".7"/><ellipse cx="56" cy="132" rx="20" ry="11" fill="#fff" opacity=".7"/></g>
+    <!-- hills -->
+    <path d="M0 470 Q80 410 170 440 T400 420 V800 H0Z" fill="#a9d6a5"/>
+    <path d="M0 520 Q120 470 230 500 T400 490 V800 H0Z" fill="#8cc78b"/>
+    <!-- trees -->
+    <g><rect x="44" y="430" width="8" height="70" fill="#7a5a3a"/><circle cx="48" cy="420" r="30" fill="#5fa86a"/><circle cx="30" cy="438" r="20" fill="#6db677"/><circle cx="66" cy="440" r="20" fill="#56a062"/></g>
+    <g><rect x="352" y="440" width="7" height="58" fill="#7a5a3a"/><circle cx="355" cy="432" r="24" fill="#62ab6c"/><circle cx="340" cy="446" r="16" fill="#58a364"/></g>
+    <!-- meadow -->
+    <path d="M0 580 Q200 545 400 575 V800 H0Z" fill="#74b874"/>
+    <!-- the calm person, eyes closed -->
+    <g transform="translate(200 612) scale(1.3)">
+      <ellipse cx="0" cy="56" rx="78" ry="12" fill="#3f7a47" opacity=".35"/>
+      <!-- legs crossed -->
+      <path d="M-66 50 Q-40 22 0 36 Q40 22 66 50 Q40 62 0 56 Q-40 62 -66 50Z" fill="#3e6e8c"/>
+      <ellipse cx="-58" cy="50" rx="10" ry="6" fill="#e8b48f"/><ellipse cx="58" cy="50" rx="10" ry="6" fill="#e8b48f"/>
+      <!-- body (breathes) -->
+      <g class="chest">
+        <path d="M-34 40 Q-38 -18 -20 -34 Q0 -42 20 -34 Q38 -18 34 40Z" fill="#f2d7a6"/>
+        <path d="M-12 -36 Q0 -28 12 -36" fill="none" stroke="#e0bf86" stroke-width="2"/>
+      </g>
+      <!-- arms resting on knees -->
+      <path d="M-28 -20 Q-50 10 -46 40" fill="none" stroke="#f2d7a6" stroke-width="13" stroke-linecap="round"/>
+      <path d="M28 -20 Q50 10 46 40" fill="none" stroke="#f2d7a6" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="-46" cy="42" r="7" fill="#e8b48f"/><circle cx="46" cy="42" r="7" fill="#e8b48f"/>
+      <!-- head -->
+      <rect x="-7" y="-52" width="14" height="14" rx="5" fill="#e8b48f"/>
+      <circle cx="0" cy="-70" r="24" fill="#eebd96"/>
+      <path d="M-24 -72 Q-22 -98 2 -96 Q24 -96 24 -70 Q16 -84 0 -84 Q-14 -84 -24 -72Z" fill="#5a3b28"/>
+      <!-- closed eyes and a small smile -->
+      <path d="M-13 -68 Q-8 -64 -3 -68" fill="none" stroke="#5a3b28" stroke-width="2" stroke-linecap="round"/>
+      <path d="M3 -68 Q8 -64 13 -68" fill="none" stroke="#5a3b28" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 -57 Q0 -54 5 -57" fill="none" stroke="#b06a55" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="-15" cy="-60" r="3.5" fill="#f2a28f" opacity=".5"/><circle cx="15" cy="-60" r="3.5" fill="#f2a28f" opacity=".5"/>
+      <!-- a flower behind the ear -->
+      <use href="#flower" transform="translate(20 -84) scale(.55)"/>
+    </g>
+    <!-- foreground plants and flowers -->
+    <g>
+      <g class="sway"><path d="M18 800 Q22 700 12 640" stroke="#4e9a56" stroke-width="4" fill="none"/><use href="#flower" x="12" y="636"/></g>
+      <g class="sway b"><path d="M60 800 Q56 720 66 676" stroke="#4e9a56" stroke-width="3" fill="none"/><use href="#poppy" x="66" y="672"/></g>
+      <g class="sway c"><path d="M96 800 Q100 740 92 706" stroke="#4e9a56" stroke-width="3" fill="none"/><use href="#bell" x="92" y="704"/><use href="#bell" x="98" y="720"/></g>
+      <g class="sway b"><path d="M306 800 Q302 724 312 690" stroke="#4e9a56" stroke-width="3" fill="none"/><use href="#flower" x="312" y="686"/></g>
+      <g class="sway"><path d="M344 800 Q350 716 340 660" stroke="#4e9a56" stroke-width="4" fill="none"/><use href="#poppy" x="340" y="656"/></g>
+      <g class="sway c"><path d="M384 800 Q380 740 388 700" stroke="#4e9a56" stroke-width="3" fill="none"/><use href="#bell" x="388" y="698"/></g>
+      <g class="sway" fill="#5aa760"><path d="M120 800 Q126 750 116 720 Q132 760 130 800Z"/><path d="M140 800 Q150 742 160 726 Q150 770 152 800Z"/><path d="M250 800 Q244 752 236 730 Q256 760 262 800Z"/><path d="M272 800 Q284 748 292 736 Q284 772 284 800Z"/></g>
+      <g class="sway b" fill="#6cb872"><path d="M0 800 Q10 760 4 730 Q24 770 20 800Z"/><path d="M200 800 Q196 770 188 752 Q206 772 210 800Z"/><path d="M380 800 Q392 760 398 744 Q394 780 396 800Z"/></g>
+      <use href="#flower" x="160" y="760" transform="scale(1)"/><use href="#poppy" x="232" y="770"/><use href="#flower" x="268" y="744"/><use href="#bell" x="130" y="736"/>
+    </g>
+    <!-- butterflies and leaves -->
+    <g class="fly"><g transform="translate(0 500)"><ellipse class="wing" cx="0" cy="0" rx="7" ry="5" fill="#f4a3b5"/><ellipse class="wing" cx="0" cy="7" rx="5" ry="4" fill="#f7c2cf"/></g></g>
+    <g class="fly b"><g transform="translate(0 420)"><ellipse class="wing" cx="0" cy="0" rx="6" ry="4.5" fill="#f2c94c"/><ellipse class="wing" cx="0" cy="6" rx="4.5" ry="3.5" fill="#f6dc8a"/></g></g>
+    <path class="leaf" d="M320 260 q8 -8 16 0 q-8 8 -16 0Z" fill="#7cc07f"/>
+    <path class="leaf b" d="M140 220 q7 -7 14 0 q-7 7 -14 0Z" fill="#9ccf8e"/>
+  </svg>
+  <div class="msg">
+    <h1>צא להפסקה.</h1>
+    <p>תהיה בטבע. תנשום אוויר.</p>
+  </div>
+  <div class="breath" id="breath">שאיפה…</div>
+  <div class="bottom"><button class="pill" id="snd" type="button">🔈 צלילי טבע</button><a class="pill" href="../">חזרה לחדר הלימוד</a></div>
+</section>
+
+<div class="inv" id="inv" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n===3)garden()}
+  var hasKey=false,pulled=false;
+  $('book').onclick=function(){if(pulled)return;pulled=true;this.classList.add('pull');setTimeout(function(){$('key').classList.add('show');$('w1').innerHTML='משהו נצנץ מאחורי הספר.'},700)};
+  $('key').onclick=function(){if(!pulled||hasKey)return;hasKey=true;this.classList.remove('show');this.classList.add('taken');$('inv').textContent='🗝';$('inv').classList.add('on');$('w1').innerHTML='עכשיו יש לך מפתח.'};
+  var tries=0;
+  $('doorHit').onclick=function(){
+    if(!hasKey){tries++;var d=$('doorWrap');d.classList.remove('shake');void d.getBBox();d.classList.add('shake');
+      $('w1').innerHTML=tries<2?'הדלת נעולה.':tries<4?'הדלת נעולה.<small>אולי משהו בחדר לא במקום.</small>':'הדלת נעולה.<small>אחד הספרים בולט קצת מהשורה.</small>';return}
+    $('door').classList.add('open');$('inv').classList.remove('on');$('w1').innerHTML='';setTimeout(function(){go(2)},1500)};
+  /* room 2: hold the light for one slow breath */
+  var L=$('light'),P=$('prog'),C=345.6,t0=0,raf=0,NEED=4500,done=false;
+  function frame(){var p=Math.min(1,(Date.now()-t0)/NEED);P.style.strokeDashoffset=C*(1-p);
+    $('w2').innerHTML=p<.5?'שאיפה ארוכה…':'ועכשיו נשיפה…';
+    if(p>=1){done=true;release(true);document.body.style.transition='background 2s';setTimeout(function(){go(3)},300);return}raf=requestAnimationFrame(frame)}
+  function press(e){if(done)return;e.preventDefault();t0=Date.now();L.classList.add('hold');raf=requestAnimationFrame(frame)}
+  function release(ok){cancelAnimationFrame(raf);L.classList.remove('hold');if(!done){P.style.strokeDashoffset=C;if(t0&&ok!==true)$('w2').innerHTML='לאט.<small>נשימה אחת שלמה, בלי למהר.</small>'}t0=0}
+  L.addEventListener('pointerdown',press);['pointerup','pointerleave','pointercancel'].forEach(function(ev){L.addEventListener(ev,function(){release()})});
+  L.addEventListener('contextmenu',function(e){e.preventDefault()});
+  /* the garden */
+  var started=false;
+  function garden(){if(started)return;started=true;try{localStorage.setItem('sr-garden','1')}catch(e){}
+    var b=$('breath'),inh=true;(function cycle(){b.style.opacity=0;setTimeout(function(){b.textContent=inh?'שאיפה…':'נשיפה…';b.style.opacity=1},800);var d=inh?4000:6000;inh=!inh;setTimeout(cycle,d)})()}
+  /* soft nature sound, made in the browser: wind and a few birds */
+  var ctx=null,on=false,out=null,tm=[];
+  $('snd').onclick=function(){
+    if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);
+      var n=ctx.sampleRate*4,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0),last=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}
+      var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=500;var g=ctx.createGain();g.gain.value=.5;
+      var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg);lg.connect(f.frequency);lfo.start();src.connect(f);f.connect(g);g.connect(out);src.start()}
+    if(ctx.state==='suspended')ctx.resume();on=!on;out.gain.setTargetAtTime(on?.35:0,ctx.currentTime,.6);this.textContent=on?'🔇 שקט':'🔈 צלילי טבע';
+    tm.forEach(clearTimeout);tm=[];if(on)(function bird(){if(!on)return;var t=ctx.currentTime,k=2+Math.floor(Math.random()*4),base=2400+Math.random()*1800;
+      for(var j=0;j<k;j++){var o=ctx.createOscillator(),e=ctx.createGain(),s=t+j*.13;o.type='sine';o.frequency.setValueAtTime(base,s);o.frequency.exponentialRampToValueAtTime(base*(1.3+Math.random()*.4),s+.07);e.gain.setValueAtTime(0,s);e.gain.linearRampToValueAtTime(.05,s+.01);e.gain.exponentialRampToValueAtTime(.0005,s+.1);o.connect(e);e.connect(out);o.start(s);o.stop(s+.12)}
+      tm.push(setTimeout(bird,2500+Math.random()*6000))})()};
+})();
+</script>
+</body>
+</html>

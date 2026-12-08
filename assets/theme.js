@@ -136,6 +136,7 @@
   '.morenav .ml a{border:2px solid var(--ink);padding:7px 13px;text-decoration:none;font-weight:700;font-size:15px;background:var(--paper);transition:transform .12s,box-shadow .12s}'+
   '.morenav .ml a:hover{transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--ink)}'+
   '.morenav .src{margin-top:14px;font-size:13.5px;color:var(--mute)}'+
+  '.hdoor{display:inline-block;vertical-align:-5px;margin-inline-start:8px;color:var(--ink);animation:hdoor 1.2s ease both;transition:opacity 1s}.hdoor.fade{opacity:0}@keyframes hdoor{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}'+
   '.sitefoot{max-width:1080px;margin:0 auto;padding:14px 20px 120px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--mute)}.sitefoot.pad{padding-bottom:170px}.sitefoot a{color:var(--ink);font-weight:700}'+
   '.nowbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:26px 0 8px}'+
   '.nowbar a{display:flex;flex-direction:column;gap:2px;border:2px solid var(--ink);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--paper);transition:transform .12s,box-shadow .12s;position:relative}'+
@@ -231,6 +232,12 @@
       var L=get('studyroom-last',null);
       if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
       if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
+      /* a quiet secret: tap the footer name three times, and a small door appears */
+      (function(){var fn=document.querySelector('.wrap > .foot span');if(!fn)return;var n=0,t=0,shown=false;fn.style.cursor='default';
+        fn.addEventListener('click',function(){var now=Date.now();n=now-t<700?n+1:1;t=now;if(n<3||shown)return;shown=true;
+          var d=document.createElement('a');d.href=ROOT+'sheket/';d.className='hdoor';d.setAttribute('aria-label','דלת');
+          d.innerHTML='<svg viewBox="0 0 20 28" width="18" height="25" aria-hidden="true" style="filter:drop-shadow(0 0 4px #ffd98a)"><rect x="2" y="1" width="16" height="26" rx="1.5" fill="#ffd98a" opacity=".35" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="15" r="1.4" fill="currentColor"/></svg>';
+          fn.appendChild(d);setTimeout(function(){d.classList.add('fade')},7000);setTimeout(function(){d.remove();shown=false},8200)})})();
       (function(){
         var today=new Date();today.setHours(0,0,0,0);
         var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,o:over(x),d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
