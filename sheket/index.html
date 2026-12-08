@@ -68,6 +68,14 @@ svg{display:block;max-width:100%}
 .bottom{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;z-index:3;display:flex;justify-content:center;gap:10px}
 .pill{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#1f4a2b;border:1.5px solid rgba(31,74,43,.35);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* the jungle: a real filmed loop behind the garden */
+#r3 .jungle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#1d2b1c}
+#r3 .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,18,8,.62) 0%,rgba(6,18,8,.25) 32%,rgba(6,18,8,0) 55%,rgba(6,18,8,.35) 100%)}
+#r3.real{background:#1d2b1c}
+#r3.real .garden{display:none}
+#r3.real .msg h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+#r3.real .msg p,#r3.real .breath{color:#eef7ea;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -146,7 +154,8 @@ svg{display:block;max-width:100%}
 </section>
 
 <!-- room 3: outside -->
-<section class="stage" id="r3" aria-label="בחוץ">
+<section class="stage real" id="r3" aria-label="בחוץ">
+  <video class="jungle" id="jungle" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade" aria-hidden="true"></div>
   <svg class="garden" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset=".55" stop-color="#e8f4e4"/><stop offset="1" stop-color="#fdf4dc"/></linearGradient>
@@ -243,9 +252,14 @@ svg{display:block;max-width:100%}
   function release(ok){cancelAnimationFrame(raf);L.classList.remove('hold');if(!done){P.style.strokeDashoffset=C;if(t0&&ok!==true)$('w2').innerHTML='לאט.<small>נשימה אחת שלמה, בלי למהר.</small>'}t0=0}
   L.addEventListener('pointerdown',press);['pointerup','pointerleave','pointercancel'].forEach(function(ev){L.addEventListener(ev,function(){release()})});
   L.addEventListener('contextmenu',function(e){e.preventDefault()});
+  /* pick the portrait loop for phones, the landscape loop for wide screens, and start it (muted video may autoplay) */
+  function startJungle(){var v=$('jungle');if(!v)return;var tall=innerHeight>innerWidth;
+    v.poster='media/jungle-'+(tall?'p':'l')+'.jpg';v.src='media/jungle-'+(tall?'p':'l')+'.mp4';v.muted=true;
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+    v.onerror=function(){$('r3').classList.remove('real')}}
   /* the garden */
   var started=false;
-  function garden(){if(started)return;started=true;try{localStorage.setItem('sr-garden','1')}catch(e){}if(window.__gardenSound)window.__gardenSound();
+  function garden(){if(started)return;started=true;try{localStorage.setItem('sr-garden','1')}catch(e){}if(window.__gardenSound)window.__gardenSound();startJungle();
     var b=$('breath'),inh=true;(function cycle(){b.style.opacity=0;setTimeout(function(){b.textContent=inh?'שאיפה…':'נשיפה…';b.style.opacity=1},800);var d=inh?4000:6000;inh=!inh;setTimeout(cycle,d)})()}
   /* soft nature sound, made in the browser: wind and a few birds.
      The audio is unlocked on the press that holds the light (a real tap, which phones require),
@@ -255,8 +269,8 @@ svg{display:block;max-width:100%}
     if(ctx){if(ctx.state==='suspended')ctx.resume();return}
     var A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);
     var n=ctx.sampleRate*4,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0),last=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}
-    var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=500;var g=ctx.createGain();g.gain.value=.5;
-    var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg);lg.connect(f.frequency);lfo.start();src.connect(f);f.connect(g);g.connect(out);src.start()}
+    var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;var g=ctx.createGain();g.gain.value=.6;
+    var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=320;lfo.connect(lg);lg.connect(f.frequency);lfo.start();src.connect(f);f.connect(g);g.connect(out);src.start()}
   function setSound(v){
     initAudio();if(!ctx)return;if(ctx.state==='suspended')ctx.resume();on=v;out.gain.setTargetAtTime(on?.35:0,ctx.currentTime,.6);$('snd').textContent=on?'🔇 שקט':'🔈 צלילי טבע';
     tm.forEach(clearTimeout);tm=[];if(on)(function bird(){if(!on)return;var t=ctx.currentTime,k=2+Math.floor(Math.random()*4),base=2400+Math.random()*1800;
