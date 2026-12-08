@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ציר זמן · מבוא לתקשורת · חדר הלימוד</title>
+<meta name="description" content="שלוש המסורות של מחקרי ההשפעה, החוקרים והאסכולות של הקורס על ציר זמן אחד, עם תרגול: מה קדם למה?">
+<link rel="stylesheet" href="../../assets/site.css?v=12"><script src="../../assets/theme.js?v=50"></script>
+<style>
+.tl-filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.tl-filters button{font:inherit;font-size:14.5px;font-weight:700;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:5px 12px;cursor:pointer}
+.tl-filters button.on{background:var(--ink);color:var(--paper)}
+.tl{position:relative;margin:0 0 30px;padding-inline-start:26px}
+.tl::before{content:"";position:absolute;top:6px;bottom:6px;inset-inline-start:7px;width:3px;background:var(--ink)}
+.dec{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;margin:26px 0 10px;position:relative}
+.dec::before{content:"";position:absolute;inset-inline-start:-26px;top:9px;width:17px;height:17px;background:var(--acc);border:3px solid var(--ink)}
+.ev{position:relative;border:2px solid var(--ink);background:var(--paper);padding:12px 14px 10px;margin:0 0 12px;cursor:pointer}
+.ev::before{content:"";position:absolute;inset-inline-start:-24px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.ev .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev.era{border-style:dashed;background:color-mix(in srgb,var(--acc) 10%,var(--paper))}
+.ev .yr{font-family:var(--mono);font-size:13px;font-weight:700;background:var(--acc);color:var(--accInk);padding:1px 7px}
+.ev .who{font-weight:800;font-size:17px}
+.ev .kind{font-family:var(--mono);font-size:11px;color:var(--mute);margin-inline-start:auto}
+.ev h3{font-size:16px;margin:4px 0 0;font-weight:600}
+.ev .more{display:none;margin-top:8px;font-size:15.5px;line-height:1.65}
+.ev.open .more{display:block}
+.ev .more a{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:12.5px;border-bottom:1.5px solid currentColor;text-decoration:none}
+.game{border:2px solid var(--ink);box-shadow:-8px 8px 0 var(--ink);background:var(--paper);padding:16px;margin:10px 0 34px}
+.game h2{font-family:var(--display);font-size:34px;line-height:1;margin:0 0 6px}
+.game p.s{margin:0 0 12px;color:var(--mute);font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+.pair button{font:inherit;text-align:start;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:12px;cursor:pointer;min-height:84px}
+.pair button b{display:block;font-size:16.5px}
+.pair button span{font-size:14.5px;color:var(--mute)}
+.pair button.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}.pair button.ok span{color:#fff}
+.pair button.no{background:#c0392b;color:#fff;border-color:#c0392b}.pair button.no span{color:#fff}
+.pair button i{display:block;font-style:normal;font-family:var(--mono);font-weight:700;margin-top:6px}
+.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.gfoot .sc{font-family:var(--mono);font-size:13px}
+.gfoot button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:7px 16px;cursor:pointer}
+</style></head>
+<body class="c-mavo">
+<div class="chead"><div class="wrap"><div class="strip" style="border-color:currentColor"><a href="../">→ מבוא לתקשורת</a><span>ציר זמן</span></div>
+<h1>ציר זמן</h1><p>שלוש המסורות של מחקרי ההשפעה, והחוקרים והאסכולות של הקורס, לפי הסדר שבו הם קרו. לוחצים על כרטיס כדי לראות מה חשוב לזכור, ומשם עוברים לסיכום.</p></div></div>
+<main class="wrap" style="max-width:820px">
+<section class="game" aria-label="תרגול">
+  <h2>מה קדם למה?</h2>
+  <p class="s">לחצו על מה שקרה קודם.</p>
+  <div class="pair" id="pair"></div>
+  <div class="gfoot"><span class="sc" id="sc"></span><button type="button" id="nx" hidden>עוד זוג ←</button></div>
+</section>
+<div class="tl-filters" id="flt"></div>
+<div class="tl" id="tl"></div>
+</main>
+<script>
+const EV=[{"y": 1925, "l": "שנות ה־20 עד ה־40", "who": "המסורת הראשונה", "t": "השפעות חזקות", "d": "התקשורת נתפסת ככל־יכולה והקהל כפסיבי. המטאפורות: מחט תת־עורית וקליע הקסם.", "les": "שיעור 2", "u": "../summary/#המסורת-המוקדמת-של-השפעות-חזקות-שנות-ה-20-עד-ה-40", "k": "era"}, {"y": 1938, "l": "1938", "who": "אורסון וולס", "t": "\"מלחמת העולמות\"", "d": "תסכית רדיו על פלישת חייזרים שגרם לבהלה. כל אחת משתי המסורות הראשונות פירשה אותו אחרת.", "les": "שיעור 2", "u": "../summary/#המסורת-המוקדמת-של-השפעות-חזקות-שנות-ה-20-עד-ה-40", "k": "exp"}, {"y": 1940, "l": "1940", "who": "לזרספלד ושותפים", "t": "מחקר המערכה", "d": "בדק איך התקשורת משפיעה על הצבעה בבחירות. מסמן את המפנה מהמסורת הראשונה לשנייה.", "les": "שיעור 3", "u": "../summary/#מחקר-המערכה-1940-לזרספלד-ושותפים", "k": "exp"}, {"y": 1940.5, "l": "1940 ואילך", "who": "המסורת השנייה", "t": "השפעות מוגבלות", "d": "ההשפעה של התקשורת מוגבלת: בעיקר מחזקת דעות קיימות, ועוברת דרך אנשים.", "les": "שיעור 3", "u": "../summary/#שיעור-3-מסורת-ההשפעות-המוגבלות", "k": "era"}, {"y": 1948, "l": "1948", "who": "לאסוול", "t": "מודל לאסוול", "d": "מי אומר, מה, באיזה ערוץ, למי ובאיזו השפעה. מודל חד־כיווני שמשקף את רוח המסורת הראשונה.", "les": "שיעור 2", "u": "../summary/#המסורת-המוקדמת-של-השפעות-חזקות-שנות-ה-20-עד-ה-40", "k": "theory"}, {"y": 1955, "l": "1955", "who": "אליהוא כ\"ץ", "t": "הזרימה הדו־שלבית", "d": "המידע עובר מהתקשורת אל מנהיגי דעה, ומהם אלינו.", "les": "שיעור 3", "u": "../summary/#מודל-הזרימה-הדו-שלבית-אליהוא-כץ", "k": "theory"}, {"y": 1962, "l": "1962", "who": "רוג׳רס", "t": "הפצת חידושים", "d": "איך חידוש מתפשט בחברה: חמישה שלבים, ערוצים חיצוניים ומקומיים, סוכן שינוי ומנהיג דעה.", "les": "שיעור 4", "u": "../summary/#אסכולת-הפצת-החידושים-רוגרס", "k": "theory"}, {"y": 1970, "l": "1970 ו־1990", "who": "כ\"ץ ושותפיו", "t": "מחקר תרבות הפנאי", "d": "מה הישראלים עושים בשעות הפנאי ולמה. נבדק פעמיים, בהפרש של 20 שנה.", "les": "שיעור 4", "u": "../summary/#מחקר-תרבות-הפנאי-19701990-כץ-ושותפיו", "k": "exp"}, {"y": 1970.2, "l": "1970", "who": "טיצ׳נור, דונוהיו ואוליין", "t": "פער הידע", "d": "התקשורת מרחיבה את הפער בין מי שיודע למי שלא, כי בעלי פוטנציאל תקשורתי גבוה מרוויחים יותר.", "les": "מבחן שני", "u": "../summary-2/#אסכולת-פער-הידע", "k": "theory"}, {"y": 1970.4, "l": "שנות ה־70", "who": "המסורת השלישית", "t": "השפעות חזקות מאוחרות", "d": "חזרה לרעיון שלתקשורת כוח רב, אבל כוח שמצטבר לאורך שנים ומעצב חברה שלמה. חמש אסכולות.", "les": "שיעור 5", "u": "../summary/#שיעור-5-המסורת-המאוחרת-של-השפעות-חזקות-הבניית-המציאות", "k": "era"}, {"y": 1972, "l": "1972", "who": "מקומבס ושו", "t": "קביעת סדר היום", "d": "התקשורת לא קובעת מה לחשוב, אלא על מה לחשוב.", "les": "שיעורים 6–7", "u": "../summary/#אסכולת-קביעת-סדר-היום-agenda-setting", "k": "theory"}, {"y": 1974, "l": "1974", "who": "כ\"ץ, בלומלר וגורביץ׳", "t": "שימושים וסיפוקים", "d": "הקהל פעיל ובוחר תקשורת כדי לספק צרכים: מצורך ועד סיפוק.", "les": "שיעור 4", "u": "../summary/#אסכולת-השימושים-והסיפוקים", "k": "theory"}, {"y": 1974.5, "l": "1974", "who": "נואלה־נוימן", "t": "ספירלת השתיקה", "d": "מי שחושב שהוא במיעוט שותק, והתקשורת יכולה להפוך דעת מיעוט לדעת רוב אמיתית.", "les": "מבחן שני", "u": "../summary-2/#אסכולת-ספירלת-השתיקה", "k": "theory"}, {"y": 1976, "l": "1976", "who": "גרבנר וגרוס", "t": "טיפוח תפיסת העולם", "d": "צופים כבדים בטלוויזיה רואים את העולם כמו שהוא מוצג במסך.", "les": "שיעור 5", "u": "../summary/#טיפוח-תפיסת-העולם-גרבנר-וגרוס-1976", "k": "theory"}, {"y": 1982, "l": "1982", "who": "ניל פוסטמן", "t": "\"אובדן הילדות\"", "d": "התקשורת כסוכן חִברות שמתחרה בהורים ובבית הספר.", "les": "שיעורים 6–7", "u": "../summary/#אסכולת-הסוציאליזציה-חִברות", "k": "theory"}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=[['all','הכול'],['era','שלוש המסורות'],['exp','מחקרים'],['theory','אסכולות ומודלים'],['mid','מבחן אמצע'],['b','מבחן שני']];
+let f='all';
+function draw(){
+  $('flt').innerHTML=F.map(([k,n])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${n}</button>`).join('');
+  const list=EV.filter(e=>f==='all'||e.k===f||(f==='b'&&e.les==='מבחן שני')||(f==='mid'&&e.les!=='מבחן שני'));let dec=null,h='';
+  list.forEach((e,i)=>{const d=Math.floor(e.y/10)*10;if(d!==dec){dec=d;h+=`<div class="dec">שנות ה־${String(d).slice(2)}</div>`}
+    h+=`<article class="ev${e.k==='era'?' era':''}" tabindex="0" data-i="${EV.indexOf(e)}"><div class="top"><span class="yr">${esc(e.l)}</span><span class="who">${esc(e.who)}</span><span class="kind">${e.k==='exp'?'מחקר':e.k==='era'?'מסורת':'אסכולה / מודל'} · ${esc(e.les)}</span></div><h3>${esc(e.t)}</h3><div class="more">${esc(e.d)}<br><a href="${e.u}">לקרוא בסיכום ←</a></div></article>`});
+  $('tl').innerHTML=h||'<p>אין פריטים בסינון הזה.</p>';
+}
+$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;draw()};
+$('tl').onclick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.ev');if(c)c.classList.toggle('open')};
+$('tl').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('ev')){e.preventDefault();e.target.classList.toggle('open')}};
+/* game: which came first? */
+let ok=0,tot=0,cur=null;
+function pick2(){let a,b;do{a=EV[Math.floor(Math.random()*EV.length)];b=EV[Math.floor(Math.random()*EV.length)]}while(a===b||Math.floor(a.y)===Math.floor(b.y)||a.l===b.l||a.k==='era'||b.k==='era');return [a,b]}
+function round(){cur=pick2();$('nx').hidden=true;
+  $('pair').innerHTML=cur.map((e,i)=>`<button type="button" data-i="${i}"><b>${esc(e.who)}</b><span>${esc(e.t)}</span></button>`).join('');
+  $('sc').textContent=tot?`${ok} מתוך ${tot} נכון`:'';}
+$('pair').onclick=e=>{const b=e.target.closest('button');if(!b||!$('nx').hidden)return;
+  const i=+b.dataset.i,first=cur[0].y<cur[1].y?0:1;tot++;if(i===first)ok++;
+  [...$('pair').children].forEach((x,j)=>{if(j===first)x.classList.add('ok');else if(j===i)x.classList.add('no');x.insertAdjacentHTML('beforeend',`<i>${esc(cur[j].l)}</i>`)});
+  $('sc').textContent=`${ok} מתוך ${tot} נכון`;$('nx').hidden=false;if(window.SRScore&&tot%10===0)try{SRScore(ok,tot)}catch(_){}};
+$('nx').onclick=round;
+draw();round();
+</script>
+</body></html>
