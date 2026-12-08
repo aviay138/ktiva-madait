@@ -77,12 +77,21 @@ svg{display:block;max-width:100%}
 #r3.real .garden{display:none}
 #r3.real .msg h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 #r3.real .msg p,#r3.real .breath{color:#eef7ea;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* room 1 sits in a filmed room */
+#r1 .roomvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#r1 .roomshade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,8,.55) 0%,rgba(8,10,8,.15) 30%,rgba(8,10,8,.2) 55%,rgba(6,7,6,.85) 78%,#060706 100%)}
+#r1{justify-content:flex-end;padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+#r1 .whisper{position:absolute;top:calc(40px + env(safe-area-inset-top));left:0;right:0;margin:0 auto;z-index:2;color:#f2ead8;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#r1 .room{position:relative;z-index:1;width:min(300px,80vw);filter:brightness(.72) saturate(.55) sepia(.18) hue-rotate(35deg) drop-shadow(0 10px 24px rgba(0,0,0,.7))}
+#r1 .lamp{display:none}
 </style>
 </head>
 <body>
 
 <!-- room 1: a room with books and a locked door -->
 <section class="stage on" id="r1" aria-label="חדר">
+  <video class="roomvid" id="roomvid" muted loop playsinline autoplay aria-hidden="true"></video><div class="roomshade" aria-hidden="true"></div>
   <p class="whisper" id="w1">נכנסת לחדר.<br>אבל זה עוד לא החדר.</p>
   <svg class="room" viewBox="0 0 360 300" role="img" aria-label="חדר עם מדף ספרים ודלת">
     <!-- floor glow -->
@@ -130,11 +139,13 @@ svg{display:block;max-width:100%}
       <rect x="85" y="242" width="3" height="22" fill="#e8c36a"/><rect x="88" y="256" width="6" height="3" fill="#e8c36a"/><rect x="88" y="261" width="4" height="3" fill="#e8c36a"/>
       <rect x="72" y="224" width="30" height="46" fill="transparent"/>
     </g>
+    <g class="lamp">
     <!-- lamp -->
     <circle cx="70" cy="40" r="60" fill="#ffcf7a" opacity=".06"/>
     <line x1="70" y1="0" x2="70" y2="26" stroke="#2a1c11" stroke-width="2"/>
     <path d="M52 44 L88 44 L80 26 L60 26 Z" fill="#d8a85a"/>
     <ellipse cx="70" cy="46" rx="6" ry="3" fill="#fff1c8"/>
+    </g>
   </svg>
 </section>
 
@@ -227,7 +238,8 @@ svg{display:block;max-width:100%}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n===2&&window.__tunnel)window.__tunnel();if(n===3){garden();tunOn=false}}
+  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n>1){var rv=$('roomvid');if(rv)rv.pause()}if(n===2&&window.__tunnel)window.__tunnel();if(n===3){garden();tunOn=false}}
+  (function(){var v=$('roomvid'),k=innerHeight>innerWidth?'p':'l';v.poster='media/room-'+k+'.jpg';v.src='media/room-'+k+'.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})();
   var hasKey=false,pulled=false;
   $('book').onclick=function(){if(pulled)return;pulled=true;this.classList.add('pull');setTimeout(function(){$('key').classList.add('show');$('w1').innerHTML='משהו נצנץ מאחורי הספר.'},700)};
   $('key').onclick=function(){if(!pulled||hasKey)return;hasKey=true;this.classList.remove('show');this.classList.add('taken');$('inv').textContent='🗝';$('inv').classList.add('on');$('w1').innerHTML='עכשיו יש לך מפתח.'};
