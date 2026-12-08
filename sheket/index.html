@@ -41,6 +41,10 @@ svg{display:block;max-width:100%}
 #r2 .whisper{position:relative;z-index:2;color:#e8dcc6;text-shadow:0 2px 12px #000}
 #r2 .whisper small{color:#b3a58e}
 .tunhit{position:absolute;inset:0;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.bring{position:absolute;left:50%;bottom:calc(56px + env(safe-area-inset-bottom));width:120px;height:120px;margin:0;border-radius:50%;z-index:2;pointer-events:none;display:grid;place-items:center;transform:translateX(-50%) scale(.62);transform-origin:center;border:2px solid rgba(255,236,200,.75);background:radial-gradient(circle,rgba(255,236,200,.22),rgba(255,236,200,.04) 70%);box-shadow:0 0 30px rgba(255,220,160,.25);transition:opacity .8s}
+.bring span{font-size:15px;font-weight:700;color:#fff3dc;text-shadow:0 1px 8px #000}
+.bring.idle{animation:bpulse 3.2s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 0 44px rgba(255,220,160,.55)}}
 .tunflash{position:absolute;inset:0;z-index:3;background:#fffaf0;opacity:0;pointer-events:none;transition:opacity 1.1s ease}
 .tunflash.on{opacity:1}
 /* the garden */
@@ -78,20 +82,12 @@ svg{display:block;max-width:100%}
 #r3.real .msg h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 #r3.real .msg p,#r3.real .breath{color:#eef7ea;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 
-/* room 1 sits in a filmed room */
-#r1 .roomvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-#r1 .roomshade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,8,.55) 0%,rgba(8,10,8,.15) 30%,rgba(8,10,8,.2) 55%,rgba(6,7,6,.85) 78%,#060706 100%)}
-#r1{justify-content:flex-end;padding-bottom:calc(46px + env(safe-area-inset-bottom))}
-#r1 .whisper{position:absolute;top:calc(40px + env(safe-area-inset-top));left:0;right:0;margin:0 auto;z-index:2;color:#f2ead8;text-shadow:0 2px 14px rgba(0,0,0,.8)}
-#r1 .room{position:relative;z-index:1;width:min(300px,80vw);filter:brightness(.72) saturate(.55) sepia(.18) hue-rotate(35deg) drop-shadow(0 10px 24px rgba(0,0,0,.7))}
-#r1 .lamp{display:none}
 </style>
 </head>
 <body>
 
 <!-- room 1: a room with books and a locked door -->
 <section class="stage on" id="r1" aria-label="חדר">
-  <video class="roomvid" id="roomvid" muted loop playsinline autoplay aria-hidden="true"></video><div class="roomshade" aria-hidden="true"></div>
   <p class="whisper" id="w1">נכנסת לחדר.<br>אבל זה עוד לא החדר.</p>
   <svg class="room" viewBox="0 0 360 300" role="img" aria-label="חדר עם מדף ספרים ודלת">
     <!-- floor glow -->
@@ -150,9 +146,10 @@ svg{display:block;max-width:100%}
 </section>
 
 <!-- room 2: a dark corridor with one light -->
-<section class="stage" id="r2" aria-label="מנהרה">
+<section class="stage" id="r2" aria-label="מערה">
   <canvas id="tun" aria-hidden="true"></canvas>
-  <p class="whisper" id="w2">מנהרה. חשוך כאן ושקט.<small>יש אור בקצה. החזיקו את האצבע על המסך, והפנס יאיר את הדרך.</small></p>
+  <p class="whisper" id="w2">מערה. חשוך כאן ושקט.<br>יוצאים החוצה בנשימה אחת עמוקה.<small>החזיקו את האצבע על המסך ושאפו לאט. כשהעיגול מתחיל לקטון, נשפו. הפנס יאיר את הדרך אל היציאה.</small></p>
+  <div class="bring idle" id="bring" aria-hidden="true"><span id="blabel">להחזיק ולשאוף</span></div>
   <div class="tunhit" id="light" role="button" aria-label="להחזיק ולהתקדם במנהרה"></div>
   <div class="tunflash" id="tflash"></div>
 </section>
@@ -238,8 +235,7 @@ svg{display:block;max-width:100%}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n>1){var rv=$('roomvid');if(rv)rv.pause()}if(n===2&&window.__tunnel)window.__tunnel();if(n===3){garden();tunOn=false}}
-  (function(){var v=$('roomvid'),k=innerHeight>innerWidth?'p':'l';v.poster='media/room-'+k+'.jpg';v.src='media/room-'+k+'.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})();
+  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n===2&&window.__tunnel)window.__tunnel();if(n===3){garden();tunOn=false}}
   var hasKey=false,pulled=false;
   $('book').onclick=function(){if(pulled)return;pulled=true;this.classList.add('pull');setTimeout(function(){$('key').classList.add('show');$('w1').innerHTML='משהו נצנץ מאחורי הספר.'},700)};
   $('key').onclick=function(){if(!pulled||hasKey)return;hasKey=true;this.classList.remove('show');this.classList.add('taken');$('inv').textContent='🗝';$('inv').classList.add('on');$('w1').innerHTML='עכשיו יש לך מפתח.'};
@@ -250,34 +246,43 @@ svg{display:block;max-width:100%}
     $('door').classList.add('open');$('inv').classList.remove('on');$('w1').innerHTML='';setTimeout(function(){go(2)},1500)};
   /* room 2: a WebGL stone tunnel. Holding walks you forward; the flashlight follows your finger;
      the light at the end grows until it floods into the garden. */
-  var L=$('light'),cv=$('tun'),W2=$('w2'),WALK=7,prog=0,walk=0,hold=false,done=false,tunOn=false,said=-1;
+  var L=$('light'),cv=$('tun'),W2=$('w2'),WALK=9,prog=0,walk=0,hold=false,done=false,tunOn=false,said=-1;
   var BT=[0,-.04],B=[0,-.04];
   var gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'}),U={},GW=0,GH=0;
-  var FS='precision highp float;uniform vec2 uRes,uB;uniform float uT,uP,uW;'+
+  var FS='precision highp float;uniform vec2 uRes,uB;uniform float uT,uP,uW,uImgA,uHasTex;uniform sampler2D uTex;'+
   'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
   'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}'+
-  'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}'+
-  'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;'+
-  'uv.y+=uW*sin(uT*5.2)*.007;uv.x+=uW*sin(uT*2.6)*.005;'+
-  'vec2 q=uv*vec2(1.,1.12);float r=max(length(q),.002);float a=atan(q.y,q.x);'+
-  'float depth=.3/r;float tr=uP*16.+uT*.02;'+
-  'float N=14.;vec2 g=vec2(a/6.28318*N,(depth+tr)*2.3);float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 id=floor(g);id.x=mod(id.x,N);vec2 f=fract(g);'+
-  'float mort=smoothstep(0.,.07,f.x)*smoothstep(1.,.93,f.x)*smoothstep(0.,.1,f.y)*smoothstep(1.,.9,f.y);'+
-  'float gr=fbm(vec2(cos(a),sin(a))*3.5+vec2(depth+tr)*1.7);float var=h(id);'+
-  'float gr2=fbm(vec2(cos(a),sin(a))*9.+vec2(depth+tr)*5.);vec3 st=mix(vec3(.30,.26,.21),vec3(.50,.44,.36),var)*(.45+.95*gr)*(.8+.4*gr2);'+
-  'float wet=smoothstep(-.2,-.9,sin(a))*.35;st=mix(st,st*.55+vec3(.02,.03,.03),wet);'+
-  'st*=mix(.3,1.,mort);'+
-  'vec2 bd=uv-uB;float d2=dot(bd,bd);float beam=smoothstep(.075,.0,d2)*.75+exp(-d2/.01)*.9+.12*exp(-d2/.05);'+
-  'float att=1./(1.+pow(depth*.42,2.));float fog=exp(-depth*.06);'+
-  'float er=.012+.05*uP+1.1*pow(uP,7.);'+
-  'float day=smoothstep(er,er*.55,r);'+
-  'float glow=exp(-r/(er*1.5+.012));float far=exp(-r/(er*5.+.05))*(.03+.55*uP*uP);'+
-  'float lit=beam*att*1.6*fog+.004+far;'+
-  'vec3 col=st*lit*vec3(1.,.92,.78);'+
-  'col+=vec3(1.,.9,.68)*glow*(.35+.6*uP);'+
-  'col=mix(col,vec3(1.,.98,.92),day);'+
-  'float dust=pow(n(uv*70.+vec2(uT*.9,-uT*.6)),38.)*beam*1.3;col+=dust*vec3(1.,.95,.82);'+
-  'col*=1.-.38*dot(uv,uv);col+=(h(gl_FragCoord.xy+fract(uT))-.5)*.018;'+
+  'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.07+vec2(1.7,9.2);a*=.5;}return s;}'+
+  'float rid(vec2 p){return 1.-abs(2.*fbm(p)-1.);}'+
+  'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;float asp=uRes.x/uRes.y;'+
+  'uv.y+=uW*sin(uT*4.6)*.008;uv.x+=uW*sin(uT*2.3)*.006;'+
+  'vec2 q=uv;q.y*=q.y<0.?1.35:1.05;'+
+  'float r0=max(length(q),.002);float a=atan(q.y,q.x);vec2 cs=vec2(cos(a),sin(a));'+
+  'float tr=uP*11.+uT*.015;float d0=.3/r0;'+
+  'float wob=fbm(cs*1.4+vec2(d0+tr)*.22);'+
+  'float r=r0*(.72+.62*wob);float depth=.3/r;'+
+  'vec2 tp=cs*2.6+vec2(depth+tr)*1.25;'+
+  'float rock=fbm(tp);float cr=rid(tp*1.9+3.1);float fine=fbm(tp*6.+11.);'+
+  'vec3 st=mix(vec3(.20,.17,.14),vec3(.46,.40,.33),rock)*(.65+.55*fine);'+
+  'st*=mix(.45,1.,smoothstep(.55,.9,cr));'+
+  'float moss=smoothstep(.55,.75,fbm(tp*1.3+5.))*smoothstep(.0,.9,uP)*exp(-depth*.05);st=mix(st,vec3(.16,.27,.12)*(.7+.6*fine),moss*.6);'+
+  'float wet=smoothstep(-.3,-.95,cs.y)*.4;st=mix(st,st*.5+vec3(.02,.025,.03),wet);'+
+  'vec2 bd=uv-uB;float d2=dot(bd,bd);float beam=smoothstep(.08,.0,d2)*.7+exp(-d2/.011)*.9+.12*exp(-d2/.05);'+
+  'float att=1./(1.+pow(depth*.42,2.));float fog=exp(-depth*.05);'+
+  'float er=.018+.06*uP+1.25*pow(uP,6.);'+
+  'float mr=er*(1.+.38*(fbm(cs*1.6+7.)-.5));'+
+  'float rm=length(uv*vec2(1.,1.08));'+
+  'float day=smoothstep(mr,mr*.72,rm);'+
+  'float glow=exp(-max(rm-mr,0.)/(er*1.1+.02));float far=exp(-rm/(er*5.+.06))*(.04+.6*uP*uP);'+
+  'float lit=beam*att*1.6*fog*(1.-.45*uP)+.005+far;'+
+  'vec3 col=st*lit*vec3(1.,.92,.8);'+
+  'col+=vec3(.95,1.,.9)*glow*(.25+.55*uP)*(1.-day);'+
+  'float sc=max(1.,asp/uImgA);vec2 tc=vec2(.5)+vec2(uv.x/uImgA,uv.y)/sc;'+
+  'vec3 view=uHasTex>.5?texture2D(uTex,tc).rgb:vec3(.85,.95,.86);'+
+  'view=mix(vec3(1.,.99,.95),view,smoothstep(.0,.55,uP)*.85+.15);'+
+  'col=mix(col,view,day);'+
+  'float dust=pow(n(uv*70.+vec2(uT*.9,-uT*.6)),38.)*beam*1.2;col+=dust*vec3(1.,.95,.82);'+
+  'col*=1.-.38*dot(uv,uv)*(1.-day);col+=(h(gl_FragCoord.xy+fract(uT))-.5)*.016;'+
   'gl_FragColor=vec4(clamp(col,0.,1.),1.);}';
   function mk(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null}
   var glok=!!gl;
@@ -285,7 +290,9 @@ svg{display:block;max-width:100%}
     if(glok){var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
       var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-      ['uRes','uB','uT','uP','uW'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)})}}
+      ['uRes','uB','uT','uP','uW','uImgA','uHasTex','uTex'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)})}}
+  var hasTex=0,imgA=.5625;
+  function loadView(){if(!glok)return;var tall=innerHeight>innerWidth,im=new Image();im.onload=function(){var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);['TEXTURE_WRAP_S','TEXTURE_WRAP_T'].forEach(function(w){gl.texParameteri(gl.TEXTURE_2D,gl[w],gl.CLAMP_TO_EDGE)});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);imgA=im.width/im.height;hasTex=1};im.src='media/jungle-'+(tall?'p2':'l')+'.jpg'}
   if(!glok)document.documentElement.classList.add('nogl');
   function gsize(){var d=Math.min(devicePixelRatio||1,1.5);GW=Math.round(cv.clientWidth*d);GH=Math.round(cv.clientHeight*d);cv.width=GW;cv.height=GH;if(glok)gl.viewport(0,0,GW,GH)}
   addEventListener('resize',function(){if(tunOn)gsize()});
@@ -296,13 +303,14 @@ svg{display:block;max-width:100%}
     walk+=((hold&&!done?1:0)-walk)*Math.min(1,dt*4);
     if(!hold){var t=now/1000;BT[0]=Math.sin(t*.4)*.06;BT[1]=-.04+Math.sin(t*.27)*.03}
     B[0]+=(BT[0]-B[0])*Math.min(1,dt*6);B[1]+=(BT[1]-B[1])*Math.min(1,dt*6);
-    var k=prog<.02?-1:prog<.4?0:prog<.75?1:2;
-    if(hold&&k!==said&&k>=0){said=k;W2.innerHTML=['צעד אחרי צעד…','שאיפה ארוכה…','ועכשיו נשיפה…<small>האור קרוב.</small>'][k]}
-    if(glok){gl.uniform2f(U.uRes,GW,GH);gl.uniform2f(U.uB,B[0],B[1]);gl.uniform1f(U.uT,(now-T0)/1000);gl.uniform1f(U.uP,prog);gl.uniform1f(U.uW,walk);gl.drawArrays(gl.TRIANGLES,0,3)}
-    if(prog>=1&&!done){done=true;hold=false;$('tflash').classList.add('on');W2.style.opacity=0;setTimeout(function(){go(3)},1200)}}
-  window.__tunnel=function(){if(tunOn)return;tunOn=true;gsize();requestAnimationFrame(tick)};
+    var k=prog<.01?-1:prog<.5?0:1;
+    if(hold&&k!==said&&k>=0){said=k;W2.innerHTML=['שאיפה ארוכה…<small>ממלאים את הריאות לאט, תוך כדי הליכה.</small>','ועכשיו נשיפה…<small>משחררים לאט. האור קרוב.</small>'][k]}
+    var ring=$('bring');if(ring){var sz=prog<=0?.62:prog<.5?.62+prog/.5*.58:1.2-(prog-.5)/.5*.58;ring.style.transform='translateX(-50%) scale('+sz.toFixed(3)+')';ring.classList.toggle('idle',prog<=0||!hold);$('blabel').textContent=prog<=0?'להחזיק ולשאוף':prog<.5?'שאיפה':'נשיפה'}
+    if(glok){gl.uniform2f(U.uRes,GW,GH);gl.uniform2f(U.uB,B[0],B[1]);gl.uniform1f(U.uT,(now-T0)/1000);gl.uniform1f(U.uP,prog);gl.uniform1f(U.uW,walk);gl.uniform1f(U.uImgA,imgA);gl.uniform1f(U.uHasTex,hasTex);gl.uniform1i(U.uTex,0);gl.drawArrays(gl.TRIANGLES,0,3)}
+    if(prog>=1&&!done){done=true;hold=false;W2.style.opacity=0;$('bring').style.opacity=0;setTimeout(function(){go(3)},900)}}
+  window.__tunnel=function(){if(tunOn)return;tunOn=true;gsize();loadView();requestAnimationFrame(tick)};
   function press(e){if(done)return;e.preventDefault();hold=true;toUV(e);try{L.setPointerCapture(e.pointerId)}catch(_){}}
-  function release(){if(!hold)return;hold=false;if(!done&&prog>.02){said=-1;W2.innerHTML='אפשר לעצור.<small>כשתרצו, ממשיכים.</small>'}}
+  function release(){if(!hold)return;hold=false;if(!done&&prog>.02){said=-1;W2.innerHTML='אפשר לעצור.<small>כשתרצו, מחזיקים שוב וממשיכים לנשום.</small>'}}
   L.addEventListener('pointerdown',press);L.addEventListener('pointermove',function(e){if(hold)toUV(e)});
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){L.addEventListener(ev,release)});
   L.addEventListener('contextmenu',function(e){e.preventDefault()});
