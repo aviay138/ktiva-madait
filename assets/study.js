@@ -246,7 +246,7 @@
   var PR={n:0,s:0,ch:null,on:false},PID=g('sr-pid','')||(function(){var x=Math.random().toString(36).slice(2,10);s('sr-pid',x);return x})(),hideT=null;
   function prCourse(){var m=(location.pathname.match(/\/(ktiva|mavo|digital|psych)\//)||[])[1];return m||''}
   function prTrack(){if(PR.ch&&PR.on){var st=tmState();PR.ch.track({s:st&&st.k==='s'?1:0,c:prCourse()}).catch(function(){})}}
-  function prDraw(){var el=document.querySelector('.sr-now');if(el){el.hidden=PR.n<1;el.innerHTML='<i></i><b>'+PR.n+'</b> '+(PR.n===1?'נבט':'נבטים')+' בחדר'+(PR.s?' · '+PR.s+' בסבב':'')}if(tmPanel&&!tmPanel.hidden)tmDraw()}
+  function prDraw(){var el=document.querySelector('.sr-now');if(el){el.hidden=PR.n<1;el.innerHTML='<i></i><b>'+PR.n+'</b> בחדר עכשיו'+(PR.s?' · '+PR.s+' בסבב':'')}if(tmPanel&&!tmPanel.hidden)tmDraw()}
   function prInit(){if(!/^https?:/.test(location.protocol))return;var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';sc.async=true;
     sc.onload=function(){try{var cl=window.supabase.createClient('https://ukbfkgmkqojkiuxfuyec.supabase.co','sb_publishable_0MeOTYK7etuMPb20LPVknQ_2hDjj_6b',{auth:{persistSession:false,autoRefreshToken:false}});
       var ch=cl.channel('studyroom-now',{config:{presence:{key:PID}}});PR.ch=ch;
@@ -268,7 +268,7 @@
     var lab=run?(brk?'הפסקה, נשארו ':(sh?'סבב משותף, נשארו ':'טיימר למידה, נשארו '))+mmss(ms):'טיימר למידה';tmFab.setAttribute('aria-label',lab);tmFab.title=lab;
     if(tmPanel.hidden)return;
     var mode=tmPanel.dataset.mode||'me',nx=tmPanel.dataset.next||'f',k=run?(sh?(ph.k==='f'?'f':'b'):st.k):nx;
-    var others=Math.max(0,PR.n-1),pres=PR.n?'<p class="tm-pres"><i></i>'+(others?'<b>'+others+'</b> '+(others===1?'נבט':'נבטים')+' איתך':'רק את/ה בחדר')+(PR.s?' · '+PR.s+' בסבב':'')+'</p>':'';
+    var others=Math.max(0,PR.n-1),pres=PR.n?'<p class="tm-pres"><i></i>'+(others?'<b>'+others+'</b> איתך בחדר':'רק את/ה בחדר')+(PR.s?' · '+PR.s+' בסבב':'')+'</p>':'';
     var tabs=run?'':'<div class="tm-tabs"><button type="button" data-mode="me" class="'+(mode==='me'?'sel':'')+'">הטיימר שלי</button><button type="button" data-mode="sh" class="'+(mode==='sh'?'sel':'')+'">סבב משותף</button></div>';
     var n=doneToday(),dots=n?Array.apply(null,Array(Math.min(n,8))).map(function(){return '<i></i>'}).join('')+(n>8?' +'+(n-8):'')+' &nbsp;היום':'';
     var head,big,sub,pp=p,icon,btns,tip;
