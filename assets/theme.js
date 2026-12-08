@@ -154,7 +154,7 @@
   '.nowbar a.ex{background:var(--x);color:var(--xi)}.nowbar a.ex span.s{color:inherit;opacity:.85}'+
   '.nowbar a .go{position:absolute;left:14px;bottom:10px;font-size:22px}'+
   '.chk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;padding-inline-end:26px}.chk>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.2;padding:5px 9px;border:1.5px solid currentColor;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent)}.chk svg{flex:none}'+
-  '.cal{max-width:1080px;margin:46px auto 0;padding:0 20px;font-family:var(--sans);color:var(--ink)}'+
+  '.cal{max-width:1080px;margin:28px auto 0;padding:0;font-family:var(--sans);color:var(--ink)}'+
   '.cal h2{font-family:var(--display);font-size:clamp(40px,9vw,64px);line-height:.9;margin:0 0 6px}'+
   '.cal .lead{color:var(--mute);margin:0 0 16px;font-size:15px}'+
   '.cal .bring{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:2px solid var(--ink);padding:12px 14px;margin:0 0 22px;font-size:15px}.cal .bring>b{font-family:var(--mono);font-size:12px;letter-spacing:.05em;font-weight:500;color:var(--mute);margin-inline-end:4px}'+
@@ -238,18 +238,8 @@
       var meta=document.querySelector('.chead .meta');if(meta){var s=document.createElement('span');s.textContent=COURSES[course].src;meta.appendChild(s)}
     }
 
-    /* home page: countdown, continue, search */
-    if(isHome){
-      var hero=document.querySelector('.hero'),cards2=[];
-      var L=get('studyroom-last',null);
-      if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
-      if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
-      /* a quiet secret: tap the footer name three times, and a small door appears */
-      (function(){var fn=document.querySelector('.wrap > .foot span');if(!fn)return;var n=0,t=0,shown=false;fn.style.cursor='default';
-        fn.addEventListener('click',function(){var now=Date.now();n=now-t<700?n+1:1;t=now;if(n<3||shown)return;shown=true;
-          var d=document.createElement('a');d.href=ROOT+'sheket/';d.className='hdoor';d.setAttribute('aria-label','דלת');
-          d.innerHTML='<svg viewBox="0 0 20 28" width="18" height="25" aria-hidden="true" style="filter:drop-shadow(0 0 4px #ffd98a)"><rect x="2" y="1" width="16" height="26" rx="1.5" fill="#ffd98a" opacity=".35" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="15" r="1.4" fill="currentColor"/></svg>';
-          fn.appendChild(d);setTimeout(function(){d.classList.add('fade')},7000);setTimeout(function(){d.remove();shown=false},8200)})})();
+    /* semester schedule room (luz/) */
+    if(parts[0]==='luz'){
       (function(){
         var today=new Date();today.setHours(0,0,0,0);
         var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,o:over(x),d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
@@ -269,15 +259,29 @@
           return '<div class="r l k-'+e[3]+(past?' past':'')+'"><span class="dt"><b>'+dm(f)+'</b>'+(e[1]?'<small>עד '+dm(t)+'</small>':'יום '+DAYS[f.getDay()])+'</span><span class="nm">'+esc(e[2])+(e[4]?'<small>'+esc(e[4]).replace(/\d\d:\d\d–\d\d:\d\d/,'<bdi dir="ltr">$&</bdi>')+'</small>':'')+'</span><span class="tg">'+(KIND[e[3]]?'<b>'+KIND[e[3]]+'</b>':'')+'</span></div>'}).join('')}
         var TABS=[['x','מבחנים שלנו'],['a','סמסטר א׳'],['b','סמסטר ב׳'],['s','קיץ']];
         var sec=document.createElement('section');sec.className='cal';sec.id='exams';sec.setAttribute('aria-label','חדר לו״ז סמסטר');
-        sec.innerHTML='<div class="room"><div class="rh"><h2>חדר לו״ז סמסטר</h2><p>תקשורת, תשפ״ז · לומדים בימי שלישי ורביעי</p></div>'+
+        sec.innerHTML='<div class="room">'+
           '<div class="tabs" role="tablist">'+TABS.map(function(t,i){return '<button type="button" role="tab" data-k="'+t[0]+'" aria-selected="'+(!i)+'">'+t[1]+'</button>'}).join('')+'</div>'+
           TABS.map(function(t,i){return '<div class="pane" role="tabpanel" data-k="'+t[0]+'"'+(i?' hidden':'')+'>'+(i?list(t[0]):html)+'</div>'}).join('')+'</div>'+
           '<a class="full" href="'+ROOT+'assets/files/luz-tashpaz.pdf">הלוח המלא של המכללה (PDF) ←</a><p class="lead">מוצג רק מה שנוגע לימי שלישי ורביעי ולתקופות הבחינות, לפי לוח האקדמית עמק יזרעאל. תאריכים יכולים להשתנות, אז כדאי לבדוק גם בהודעות המכללה.</p>';
         sec.querySelector('.tabs').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(!k)return;
           sec.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-k')===k)});
           sec.querySelectorAll('.pane').forEach(function(p){p.hidden=p.getAttribute('data-k')!==k})});
-        var mn=document.querySelector('main');if(mn&&mn.parentNode)mn.parentNode.insertBefore(sec,mn.nextSibling);
+        var mn=document.querySelector('main');if(mn)mn.appendChild(sec);
       })();
+    }
+
+    /* home page: countdown, continue, search */
+    if(isHome){
+      var hero=document.querySelector('.hero'),cards2=[];
+      var L=get('studyroom-last',null);
+      if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
+      if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
+      /* a quiet secret: tap the footer name three times, and a small door appears */
+      (function(){var fn=document.querySelector('.wrap > .foot span');if(!fn)return;var n=0,t=0,shown=false;fn.style.cursor='default';
+        fn.addEventListener('click',function(){var now=Date.now();n=now-t<700?n+1:1;t=now;if(n<3||shown)return;shown=true;
+          var d=document.createElement('a');d.href=ROOT+'sheket/';d.className='hdoor';d.setAttribute('aria-label','דלת');
+          d.innerHTML='<svg viewBox="0 0 20 28" width="18" height="25" aria-hidden="true" style="filter:drop-shadow(0 0 4px #ffd98a)"><rect x="2" y="1" width="16" height="26" rx="1.5" fill="#ffd98a" opacity=".35" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="15" r="1.4" fill="currentColor"/></svg>';
+          fn.appendChild(d);setTimeout(function(){d.classList.add('fade')},7000);setTimeout(function(){d.remove();shown=false},8200)})})();
       if(hero&&!standalone()){
         var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
         var ib=document.createElement('div');ib.className='installbox';

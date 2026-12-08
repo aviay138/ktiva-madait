@@ -24,6 +24,7 @@
 .c-mavo{--acc:var(--mavo);--accInk:#fff}
 .c-digital{--acc:var(--digital);--accInk:#121212}
 .c-psych{--acc:var(--psych);--accInk:#fff}
+.c-luz{--acc:#ffb81c;--accInk:#121212}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
