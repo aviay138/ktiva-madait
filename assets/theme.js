@@ -28,8 +28,21 @@
   };
   /* Exam dates (YYYY-MM-DD). Add a date here and the countdown appears on the home page and the course page. */
   var EXAMS=[
-    {c:'ktiva',d:'2026-12-08',t:'מבחן אמצע'}
+    {c:'digital',d:'2026-11-25',t:'מבחן אמצע',g:'mid'},
+    {c:'mavo',d:'2026-12-02',t:'מבחן אמצע',g:'mid'},
+    {c:'ktiva',d:'2026-12-08',t:'מבחן אמצע',g:'mid'},
+    {c:'digital',d:'2027-01-12',t:'מועד א׳',g:'a'},
+    {c:'mavo',d:'2027-01-12',t:'מועד א׳',g:'a'},
+    {c:'psych',d:'2027-01-20',t:'מועד א׳',g:'a'},
+    {c:'digital',d:'2027-02-09',t:'מועד ב׳',g:'b'},
+    {c:'mavo',d:'2027-02-09',t:'מועד ב׳',g:'b'},
+    {c:'psych',d:'2027-02-17',t:'מועד ב׳',g:'b'}
   ];
+  /* other semester dates, shown in the exam calendar on the home page */
+  var EVENTS=[{d:'2027-01-10',t:'סוף סמסטר א׳',g:'a'},{d:'2027-03-02',t:'תחילת סמסטר ב׳',g:'b'}];
+  var IC_ID='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4.5M14 13.5h3"/></svg>';
+  var IC_PC='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20M9.5 10l1.8 1.8 3.4-3.6"/></svg>';
+  function checklist(){return '<span class="chk"><span>'+IC_ID+'תעודת זהות</span><span>'+IC_PC+'לבדוק את תוכנת הבחינה במחשב</span></span>'}
 
   var course=COURSES[parts[0]]?parts[0]:null;
   var sub=course&&parts[1]?parts[1]+'/':null;
@@ -105,7 +118,7 @@
 
   function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return 'עכשיו';if(m<60)return 'לפני '+m+' דקות';var h=Math.round(m/60);if(h<24)return h===1?'לפני שעה':h===2?'לפני שעתיים':'לפני '+h+' שעות';var d=Math.round(h/24);return d===1?'אתמול':d===2?'שלשום':'לפני '+d+' ימים'}
   var DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
-  function upcoming(c){var now=new Date();now.setHours(0,0,0,0);return EXAMS.filter(function(x){return !c||x.c===c}).map(function(x){var d=new Date(x.d+'T00:00:00');return {c:x.c,t:x.t,d:d,n:Math.round((d-now)/864e5)}}).filter(function(x){return x.n>=0&&x.n<=90}).sort(function(a,b){return a.n-b.n})}
+  function upcoming(c){var now=new Date();now.setHours(0,0,0,0);return EXAMS.filter(function(x){return !c||x.c===c}).map(function(x){var d=new Date(x.d+'T00:00:00');return {c:x.c,t:x.t,d:d,n:Math.round((d-now)/864e5)}}).filter(function(x){return x.n>=0&&x.n<=120}).sort(function(a,b){return a.n-b.n})}
   function inDays(n){return n===0?'היום':n===1?'מחר':n===2?'מחרתיים':'בעוד '+n+' ימים'}
   function dstr(d){return 'יום '+DAYS[d.getDay()]+' · '+d.getDate()+'.'+(d.getMonth()+1)}
   function learnProg(c){var L=COURSES[c].learn;if(!L)return '';var a=get(L[0],[]);return a&&a.length?a.length+'/'+L[1]+' פרקים במסע הלימוד':''}
@@ -130,6 +143,19 @@
   '.nowbar span.s{font-size:14px;color:var(--mute)}'+
   '.nowbar a.ex{background:var(--x);color:var(--xi)}.nowbar a.ex span.s{color:inherit;opacity:.85}'+
   '.nowbar a .go{position:absolute;left:14px;bottom:10px;font-size:22px}'+
+  '.chk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;padding-inline-end:26px}.chk>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.2;padding:5px 9px;border:1.5px solid currentColor;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent)}.chk svg{flex:none}'+
+  '.cal{max-width:1080px;margin:46px auto 0;padding:0 20px;font-family:var(--sans);color:var(--ink)}'+
+  '.cal h2{font-family:var(--display);font-size:clamp(40px,9vw,64px);line-height:.9;margin:0 0 6px}'+
+  '.cal .lead{color:var(--mute);margin:0 0 16px;font-size:15px}'+
+  '.cal .bring{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:2px solid var(--ink);padding:12px 14px;margin:0 0 22px;font-size:15px}.cal .bring>b{font-family:var(--mono);font-size:12px;letter-spacing:.05em;font-weight:500;color:var(--mute);margin-inline-end:4px}'+
+  '.cal .bring .chk{margin:0;padding:0}'+
+  '.cal h3{font-family:var(--mono);font-size:12px;letter-spacing:.06em;font-weight:500;color:var(--mute);margin:22px 0 6px;border-bottom:2px solid var(--ink);padding-bottom:6px}'+
+  '.cal .r{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);text-decoration:none;color:inherit}'+
+  '.cal .r .dt{font-family:var(--mono);font-size:13px;line-height:1.35}.cal .r .dt b{display:block;font-family:var(--display);font-size:26px;font-weight:700;line-height:1}'+
+  '.cal .r .nm{font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:9px}.cal .r .nm i{width:12px;height:12px;border-radius:50%;background:var(--x);flex:none;border:1.5px solid var(--ink)}'+
+  '.cal .r .tg{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}'+
+  '.cal .r.ev .nm{font-weight:500;color:var(--mute)}.cal .r.past{opacity:.45}.cal .r.past .nm{text-decoration:line-through;text-decoration-thickness:1.5px}'+
+  '.cal .r.next{background:var(--x);color:var(--xi);border-bottom-color:transparent;padding-inline:10px;margin-inline:-10px}.cal .r.next .tg{color:inherit;font-weight:700}.cal .r.next .nm i{border-color:currentColor;background:var(--xi)}'+
   '.installbox{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}'+
   '.installbox button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:16px;line-height:1.3;padding:10px 16px;cursor:pointer;max-width:100%;white-space:normal;text-align:start;transition:transform .12s,box-shadow .12s}'+
   '.installbox ol{margin:0;padding-inline-start:22px;font-size:15px;color:var(--mute);flex-basis:100%;line-height:1.6}.installbox ol b{color:var(--ink)}'+
@@ -189,7 +215,7 @@
     if(course&&!sub){
       var main=document.querySelector('main'),sec=main&&main.querySelector('.sec');
       var cards=[];
-      upcoming(course).forEach(function(x){cards.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+course+'/'+(COURSES[course].items.filter(function(i){return /quiz|practice/.test(i[0])})[0]||['',''])[0]+'"><span class="k">'+esc(x.t)+' · '+dstr(x.d)+'</span><b>'+inDays(x.n)+'</b><span class="s">לתרגל עכשיו</span><span class="go">←</span></a>')});
+      upcoming(course).forEach(function(x){cards.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+course+'/'+(COURSES[course].items.filter(function(i){return /quiz|practice/.test(i[0])})[0]||['',''])[0]+'"><span class="k">'+esc(x.t)+' · '+dstr(x.d)+'</span><b>'+inDays(x.n)+'</b><span class="s">לתרגל עכשיו</span>'+(x.n<=7?checklist():'')+'<span class="go">←</span></a>')});
       var last=get('studyroom-last-'+course,null);
       if(last&&last.u){var lp=/learn/.test(last.u)?learnProg(course):'';cards.push('<a href="'+ROOT+last.u+'"><span class="k">להמשיך מאיפה שעצרת · '+ago(last.ts)+'</span><b>'+esc(last.t)+'</b><span class="s">'+(lp||'לחצו כדי לחזור')+'</span><span class="go">←</span></a>')}
       if(cards.length&&main){var nb=document.createElement('div');nb.className='nowbar';nb.innerHTML=cards.join('');main.insertBefore(nb,main.firstChild)}
@@ -200,10 +226,27 @@
     /* home page: countdown, continue, search */
     if(isHome){
       var hero=document.querySelector('.hero'),cards2=[];
-      upcoming().forEach(function(x){cards2.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+x.c+'/"><span class="k">'+esc(COURSES[x.c].n)+' · '+esc(x.t)+'</span><b>'+inDays(x.n)+'</b><span class="s">'+dstr(x.d)+'</span><span class="go">←</span></a>')});
+      var up=upcoming();up=up.filter(function(x,i){return i<2||x.n===up[0].n});
+      up.forEach(function(x){cards2.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+x.c+'/"><span class="k">'+esc(COURSES[x.c].n)+' · '+esc(x.t)+'</span><b>'+inDays(x.n)+'</b><span class="s">'+dstr(x.d)+'</span>'+(x.n<=7?checklist():'')+'<span class="go">←</span></a>')});
       var L=get('studyroom-last',null);
       if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
       if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
+      (function(){
+        var today=new Date();today.setHours(0,0,0,0);
+        var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
+        rows.sort(function(a,b){return a.d-b.d||(a.ev?1:0)-(b.ev?1:0)});
+        var nextD=null;rows.forEach(function(r){if(!r.ev&&r.d>=today&&(!nextD||r.d<nextD))nextD=+r.d});
+        var G={mid:'מבחני אמצע הסמסטר',a:'מועדי א׳',b:'מועדי ב׳'},html='';
+        ['mid','a','b'].forEach(function(g){var rs=rows.filter(function(r){return r.g===g});if(!rs.length)return;html+='<h3>'+G[g]+'</h3>';
+          rs.forEach(function(r){var past=r.d<today,n=Math.round((r.d-today)/864e5),isNext=!r.ev&&+r.d===nextD;
+            var dt='<span class="dt"><b>'+r.d.getDate()+'.'+(r.d.getMonth()+1)+'</b>יום '+DAYS[r.d.getDay()]+'</span>';
+            if(r.ev){html+='<div class="r ev'+(past?' past':'')+'">'+dt+'<span class="nm">'+esc(r.t)+'</span><span class="tg"></span></div>';return}
+            var tag=past?'עבר':isNext?inDays(n):'בעוד '+n+' ימים';
+            html+='<a class="r'+(past?' past':'')+(isNext?' next':'')+'" style="--x:'+COL[r.c][0]+';--xi:'+COL[r.c][1]+'" href="'+ROOT+r.c+'/">'+dt+'<span class="nm"><i></i>'+esc(COURSES[r.c].n)+'</span><span class="tg">'+tag+'</span></a>'})});
+        var sec=document.createElement('section');sec.className='cal';sec.id='exams';sec.setAttribute('aria-label','לוח מבחנים');
+        sec.innerHTML='<h2>לוח מבחנים</h2><p class="lead">סמסטר א׳ תשפ״ז. המבחן הבא מסומן בצבע של הקורס.</p><div class="bring"><b>לפני כל מבחן</b>'+checklist()+'</div>'+html;
+        var mn=document.querySelector('main');if(mn&&mn.parentNode)mn.parentNode.insertBefore(sec,mn.nextSibling);
+      })();
       if(hero&&!standalone()){
         var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
         var ib=document.createElement('div');ib.className='installbox';
