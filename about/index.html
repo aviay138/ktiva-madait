@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אודות · חדר הלימוד</title>
 <meta name="description" content="מי בנה את חדר הלימוד, על מה החומר מבוסס, מה חשוב לדעת לפני שמשתמשים בו, ואיך אפשר לפרגן.">
-<link rel="stylesheet" href="../assets/site.css?v=11"><script src="../assets/theme.js?v=35"></script>
+<link rel="stylesheet" href="../assets/site.css?v=11"><script src="../assets/theme.js?v=36"></script>
 <style>
 .shead{background:#121212;color:#f1eee6;border-bottom:2px solid var(--rule)}
 .shead .strip{border-color:currentColor}
@@ -15,12 +15,6 @@
 .ab li{margin-bottom:6px}
 .note{border:2px solid var(--ink);border-inline-start:10px solid var(--ktiva);padding:14px 16px;margin:8px 0 18px;background:var(--paper)}
 .note p{margin:0}
-.tea{border:2px solid var(--ink);box-shadow:-8px 8px 0 var(--ink);padding:20px 20px 18px;margin:18px 0 8px;background:var(--paper)}
-.tea h2{margin-top:0}
-.tea .num[hidden]{display:none}.tea .num{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
-.tea .num b{font-family:var(--mono);font-size:24px;letter-spacing:.04em;direction:ltr}
-.tea button{border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
-.tea small{display:block;color:var(--mute);font-size:14.5px;line-height:1.6;margin-top:8px}
 .upd{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:30px}
 </style>
 </head>
@@ -47,19 +41,9 @@
 <li><strong>מה שנשאר אצלכם במכשיר:</strong> מצב כהה, איפה עצרתם בלמידה, הצליל וההקראה שבחרתם. זה לא עוזב את המכשיר.</li>
 </ul>
 
-<div class="tea" id="tea">
-<h2>להזמין אותי לכוס תה</h2>
-<p>האתר חינמי. אם הוא עזר לכם ובא לכם לפרגן, אפשר להזמין אותי לכוס תה צמחים בביט. ממש לא חובה, ובהצלחה במבחנים!</p>
-<div class="num" id="bitbox" hidden><span>ביט לאביחי אהרוני:</span><b id="bitnum"></b><button type="button" id="bitcopy">העתקת המספר</button></div>
-<small>יש לכם רעיון לשיפור, או משהו שחסר לכם באתר? אשמח לשמוע.</small>
-</div>
+<h2>ומה עוד?</h2>
+<p>יש לכם רעיון לשיפור, או משהו שחסר לכם באתר? אשמח לשמוע. ובהצלחה במבחנים!</p>
 
 <p class="upd">עודכן לאחרונה: דצמבר 2026</p>
 </main>
-<script>
-/* מספר הביט להזמנה לכוס תה. ריק = הקופסה מציגה רק את הטקסט */
-var BIT='052-773-1544';
-(function(){if(!BIT)return;var b=document.getElementById('bitbox');document.getElementById('bitnum').textContent=BIT;b.hidden=false;
- document.getElementById('bitcopy').onclick=function(){var t=this;(navigator.clipboard?navigator.clipboard.writeText(BIT.replace(/\D/g,'')):Promise.reject()).then(function(){t.textContent='הועתק ✓'},function(){t.textContent=BIT})}})();
-</script>
 </body></html>

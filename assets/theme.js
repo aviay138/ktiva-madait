@@ -30,7 +30,7 @@
   var EXAMS=[
     {c:'digital',d:'2026-11-25',t:'מבחן אמצע',g:'mid'},
     {c:'mavo',d:'2026-12-02',t:'מבחן אמצע',g:'mid'},
-    {c:'ktiva',d:'2026-12-08',t:'מבחן אמצע',g:'mid'},
+    {c:'ktiva',d:'2026-12-08',t:'מבחן אמצע',g:'mid',h:13},
     {c:'digital',d:'2027-01-12',t:'מועד א׳',g:'a'},
     {c:'mavo',d:'2027-01-12',t:'מועד א׳',g:'a'},
     {c:'psych',d:'2027-01-20',t:'מועד א׳',g:'a'},
@@ -118,7 +118,9 @@
 
   function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return 'עכשיו';if(m<60)return 'לפני '+m+' דקות';var h=Math.round(m/60);if(h<24)return h===1?'לפני שעה':h===2?'לפני שעתיים':'לפני '+h+' שעות';var d=Math.round(h/24);return d===1?'אתמול':d===2?'שלשום':'לפני '+d+' ימים'}
   var DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
-  function upcoming(c){var now=new Date();now.setHours(0,0,0,0);return EXAMS.filter(function(x){return !c||x.c===c}).map(function(x){var d=new Date(x.d+'T00:00:00');return {c:x.c,t:x.t,d:d,n:Math.round((d-now)/864e5)}}).filter(function(x){return x.n>=0&&x.n<=120}).sort(function(a,b){return a.n-b.n})}
+  function upcoming(c){var now=new Date();now.setHours(0,0,0,0);return EXAMS.filter(function(x){return !c||x.c===c}).filter(function(x){return !over(x)}).map(function(x){var d=new Date(x.d+'T00:00:00');return {c:x.c,t:x.t,d:d,n:Math.round((d-now)/864e5)}}).filter(function(x){return x.n>=0&&x.n<=120}).sort(function(a,b){return a.n-b.n})}
+  /* an exam is over after its day, or on its day after hour h (default 18) */
+  function over(x){var e=new Date(x.d+'T00:00:00');e.setHours(x.h||18);return new Date()>=e}
   function inDays(n){return n===0?'היום':n===1?'מחר':n===2?'מחרתיים':'בעוד '+n+' ימים'}
   function dstr(d){return 'יום '+DAYS[d.getDay()]+' · '+d.getDate()+'.'+(d.getMonth()+1)}
   function learnProg(c){var L=COURSES[c].learn;if(!L)return '';var a=get(L[0],[]);return a&&a.length?a.length+'/'+L[1]+' פרקים במסע הלימוד':''}
@@ -199,7 +201,7 @@
     /* disclaimer line on every page */
     if(!/^about\//.test(rel)){var sf=document.createElement('p');sf.className='sitefoot';
       if(document.getElementById('bar')||document.querySelector('body > .nav'))sf.className+=' pad';
-      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> שבנה אביחי אהרוני, סטודנט, בעזרת בינה מלאכותית. יכולות להיות פה טעויות, אז אם משהו נראה לכם מוזר, שווה להציץ גם בחומר של הקורס. <a href="'+ROOT+'about/">קצת עליי, פרטיות וכוס תה ←</a>';
+      sf.innerHTML='חדר הלימוד הוא אתר עזר <b>לא רשמי</b> שבנה אביחי אהרוני, סטודנט, בעזרת בינה מלאכותית. יכולות להיות פה טעויות, אז אם משהו נראה לכם מוזר, שווה להציץ גם בחומר של הקורס. <a href="'+ROOT+'about/">קצת עליי ופרטיות ←</a>';
       setTimeout(function(){body.appendChild(sf)},0)}
     /* more in this course */
     if(course&&sub){
@@ -233,12 +235,12 @@
       if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
       (function(){
         var today=new Date();today.setHours(0,0,0,0);
-        var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
+        var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,o:over(x),d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
         rows.sort(function(a,b){return a.d-b.d||(a.ev?1:0)-(b.ev?1:0)});
-        var nextD=null;rows.forEach(function(r){if(!r.ev&&r.d>=today&&(!nextD||r.d<nextD))nextD=+r.d});
+        var nextD=null;rows.forEach(function(r){if(!r.ev&&!r.o&&r.d>=today&&(!nextD||r.d<nextD))nextD=+r.d});
         var G={mid:'מבחני אמצע הסמסטר',a:'מועדי א׳',b:'מועדי ב׳'},html='';
         ['mid','a','b'].forEach(function(g){var rs=rows.filter(function(r){return r.g===g});if(!rs.length)return;html+='<h3>'+G[g]+'</h3>';
-          rs.forEach(function(r){var past=r.d<today,n=Math.round((r.d-today)/864e5),isNext=!r.ev&&+r.d===nextD;
+          rs.forEach(function(r){var past=r.ev?r.d<today:r.o,n=Math.round((r.d-today)/864e5),isNext=!r.ev&&+r.d===nextD;
             var dt='<span class="dt"><b>'+r.d.getDate()+'.'+(r.d.getMonth()+1)+'</b>יום '+DAYS[r.d.getDay()]+'</span>';
             if(r.ev){html+='<div class="r ev'+(past?' past':'')+'">'+dt+'<span class="nm">'+esc(r.t)+'</span><span class="tg"></span></div>';return}
             var tag=past?'עבר':isNext?inDays(n):'בעוד '+n+' ימים';
