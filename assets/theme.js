@@ -40,6 +40,13 @@
   ];
   /* other semester dates, shown in the exam calendar on the home page */
   var EVENTS=[{d:'2027-01-10',t:'סוף סמסטר א׳',g:'a'},{d:'2027-03-02',t:'תחילת סמסטר ב׳',g:'b'}];
+  /* College calendar 2026-27 (assets/files/luz-tashpaz.pdf), filtered to our study days: Tuesday and Wednesday.
+     [from, to or '', title, kind: start|off|exam|event, note] */
+  var LUZ={
+    a:[['2026-10-13','','היום הראשון שלנו','start'],['2026-10-21','','אירוע פתיחת סמסטר','event','12:00–14:00'],['2026-10-27','','בחירות לכנסת','off','אין לימודים'],['2026-12-08','','חג החגים','event','12:00–14:00'],['2027-01-06','','היום האחרון שלנו בסמסטר א׳','start'],['2027-01-11','2027-02-07','תקופת מועדי א׳','exam'],['2027-02-08','2027-02-28','תקופת מועדי ב׳','exam']],
+    b:[['2027-03-02','','תחילת סמסטר ב׳','start'],['2027-03-17','','אירוע פתיחת סמסטר ב׳','event','12:00–14:00'],['2027-03-23','','חופשת פורים','off'],['2027-04-13','','טקס מצטיינים','event','12:00–14:00'],['2027-04-20','2027-04-28','חופשת פסח','off','חוזרים ביום ג׳ 4.5'],['2027-05-04','','טקס יום השואה','event','10:00, אין לימודים בזמן הטקס'],['2027-05-11','2027-05-12','יום הזיכרון ויום העצמאות','off'],['2027-06-16','','היום האחרון של סמסטר ב׳','start'],['2027-06-17','2027-07-07','תקופת מועדי א׳','exam'],['2027-07-08','2027-07-28','תקופת מועדי ב׳','exam']],
+    s:[['2027-07-20','','היום הראשון שלנו בקיץ','start'],['2027-09-01','','היום האחרון שלנו בקיץ','start','סמסטר הקיץ במכללה נגמר ב-3.9']]
+  };
   var IC_ID='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4.5M14 13.5h3"/></svg>';
   var IC_PC='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20M9.5 10l1.8 1.8 3.4-3.6"/></svg>';
   function checklist(){return '<span class="chk"><span>'+IC_ID+'תעודת זהות</span><span>'+IC_PC+'לבדוק את תוכנת הבחינה במחשב</span></span>'}
@@ -169,6 +176,11 @@
   '.homesearch button{border:0;border-inline-start:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}'+
   '.homesearch:focus-within{box-shadow:-5px 5px 0 var(--ink)}'+
   '.chead .homesearch{border-color:var(--ink);margin-top:20px;max-width:560px;box-shadow:-5px 5px 0 var(--ink)}.homesearch input::placeholder{color:var(--mute);opacity:1}';
+  CSS+='.cal{scroll-margin-top:12px}.cal .room{border:2px solid var(--ink)}.cal .rh{background:#121212;color:#f1eee6;padding:20px 18px 16px}.cal .rh h2{margin:0}.cal .rh p{margin:8px 0 0;font-size:15px;opacity:.8}'+
+  '.cal .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}.cal .tabs button{font:inherit;font-weight:700;font-size:15px;line-height:1.2;padding:12px 4px;border:0;border-inline-start:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.cal .tabs button:first-child{border-inline-start:0}.cal .tabs button[aria-selected="true"]{background:var(--ktiva);color:#121212}'+
+  '.cal .pane{padding:4px 16px 14px}.cal .pane .bring{margin:16px 0 0}'+
+  '.cal .r .dt small{display:block;font-size:11.5px;color:var(--mute)}.cal .r.l{--x:var(--soft)}.cal .r.l .nm{display:block}.cal .r.l .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.cal .r.l.k-event .nm{font-weight:500}.cal .r.l .tg b{font-weight:500;border:1.5px solid var(--ink);padding:2px 8px}.cal .r.l.k-off .tg b{background:var(--digital);color:#121212}.cal .r.l.k-exam .tg b{background:var(--ktiva);color:#121212}'+
+  '.cal .full{display:inline-block;margin-top:12px;font-weight:700;font-size:15px}';
   CSS+='.themebtn.ico{padding:0!important;width:44px;height:44px;display:inline-grid;place-items:center;line-height:0}.themebtn.ico svg{display:block}';
   var COL={ktiva:['#ff4a1c','#121212'],mavo:['#2b3bff','#fff'],digital:['#c6f432','#121212'],psych:['#b5135f','#fff']};
 
@@ -250,8 +262,20 @@
             if(r.ev){html+='<div class="r ev'+(past?' past':'')+'">'+dt+'<span class="nm">'+esc(r.t)+'</span><span class="tg"></span></div>';return}
             var tag=past?'עבר':isNext?inDays(n):'בעוד '+n+' ימים';
             html+='<a class="r'+(past?' past':'')+(isNext?' next':'')+'" style="--x:'+COL[r.c][0]+';--xi:'+COL[r.c][1]+'" href="'+ROOT+r.c+'/">'+dt+'<span class="nm"><i></i>'+esc(COURSES[r.c].n)+'</span><span class="tg">'+tag+'</span></a>'})});
-        var sec=document.createElement('section');sec.className='cal';sec.id='exams';sec.setAttribute('aria-label','לוח מבחנים');
-        sec.innerHTML='<h2>לוח מבחנים</h2><p class="lead">סמסטר א׳ תשפ״ז. המבחן הבא מסומן בצבע של הקורס.</p>'+html;
+        var KIND={off:'חופש',exam:'בחינות',event:'אירוע',start:''};
+        function day(s){return new Date(s+'T00:00:00')}
+        function dm(d){return d.getDate()+'.'+(d.getMonth()+1)}
+        function list(k){return LUZ[k].map(function(e){var f=day(e[0]),t=e[1]?day(e[1]):f,past=t<today;
+          return '<div class="r l k-'+e[3]+(past?' past':'')+'"><span class="dt"><b>'+dm(f)+'</b>'+(e[1]?'<small>עד '+dm(t)+'</small>':'יום '+DAYS[f.getDay()])+'</span><span class="nm">'+esc(e[2])+(e[4]?'<small>'+esc(e[4]).replace(/\d\d:\d\d–\d\d:\d\d/,'<bdi dir="ltr">$&</bdi>')+'</small>':'')+'</span><span class="tg">'+(KIND[e[3]]?'<b>'+KIND[e[3]]+'</b>':'')+'</span></div>'}).join('')}
+        var TABS=[['x','מבחנים שלנו'],['a','סמסטר א׳'],['b','סמסטר ב׳'],['s','קיץ']];
+        var sec=document.createElement('section');sec.className='cal';sec.id='exams';sec.setAttribute('aria-label','חדר לו״ז סמסטר');
+        sec.innerHTML='<div class="room"><div class="rh"><h2>חדר לו״ז סמסטר</h2><p>תקשורת, תשפ״ז · לומדים בימי שלישי ורביעי</p></div>'+
+          '<div class="tabs" role="tablist">'+TABS.map(function(t,i){return '<button type="button" role="tab" data-k="'+t[0]+'" aria-selected="'+(!i)+'">'+t[1]+'</button>'}).join('')+'</div>'+
+          TABS.map(function(t,i){return '<div class="pane" role="tabpanel" data-k="'+t[0]+'"'+(i?' hidden':'')+'>'+(i?list(t[0]):html)+'</div>'}).join('')+'</div>'+
+          '<a class="full" href="'+ROOT+'assets/files/luz-tashpaz.pdf">הלוח המלא של המכללה (PDF) ←</a><p class="lead">מוצג רק מה שנוגע לימי שלישי ורביעי ולתקופות הבחינות, לפי לוח האקדמית עמק יזרעאל. תאריכים יכולים להשתנות, אז כדאי לבדוק גם בהודעות המכללה.</p>';
+        sec.querySelector('.tabs').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(!k)return;
+          sec.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-k')===k)});
+          sec.querySelectorAll('.pane').forEach(function(p){p.hidden=p.getAttribute('data-k')!==k})});
         var mn=document.querySelector('main');if(mn&&mn.parentNode)mn.parentNode.insertBefore(sec,mn.nextSibling);
       })();
       if(hero&&!standalone()){
