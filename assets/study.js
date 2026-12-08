@@ -220,7 +220,7 @@
   '.tm-dots i{width:9px;height:9px;border-radius:50%;background:#3fa463;display:inline-block}'+
   '.tm-tabs{display:flex;gap:4px;justify-content:center;margin:0 0 10px;padding:3px;border:2px solid var(--ink,#121212);border-radius:999px;width:max-content;margin-inline:auto}.tm-tabs button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer}.tm-tabs button.sel{background:var(--ink,#121212);color:var(--paper,#fff)}'+
   '.tm-pres{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;margin:0 0 2px}.tm-pres i,.sr-now i{width:8px;height:8px;border-radius:50%;background:#3fa463;box-shadow:0 0 0 0 rgba(63,164,99,.6);animation:tmp 2s infinite}@keyframes tmp{70%{box-shadow:0 0 0 7px rgba(63,164,99,0)}100%{box-shadow:0 0 0 0 rgba(63,164,99,0)}}'+
-  '.sr-now{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;padding:6px 13px;border:2px solid var(--ink,#121212);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-size:14px;cursor:pointer;box-shadow:-3px 3px 0 var(--ink,#121212)}.sr-now[hidden]{display:none}.sr-now b{font-family:var(--mono,monospace)}'+
+  '.sr-now{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:5px 12px;border:2px solid var(--ink,#121212);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-size:14px;cursor:pointer;box-shadow:-3px 3px 0 var(--ink,#121212)}.sr-now[hidden]{display:none}.sr-now b{font-family:var(--mono,monospace)}'+
   '@media (prefers-reduced-motion:reduce){.tm-pres i,.sr-now i{animation:none}}'+
   '.tm-tip{font-size:12.5px;color:var(--mute,#666);line-height:1.5;margin:4px 0 0}'+
   '.tm-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-140%);z-index:90;background:var(--paper,#fff);color:var(--ink,#121212);border:2px solid var(--ink,#121212);box-shadow:-4px 4px 0 var(--ink,#121212);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.4;width:max-content;transition:transform .45s cubic-bezier(.2,1.4,.4,1);direction:rtl;font-family:var(--sans,system-ui);max-width:calc(100vw - 30px);text-align:center}'+
@@ -246,7 +246,7 @@
   var PR={n:0,s:0,ch:null,on:false},PID=g('sr-pid','')||(function(){var x=Math.random().toString(36).slice(2,10);s('sr-pid',x);return x})(),hideT=null;
   function prCourse(){var m=(location.pathname.match(/\/(ktiva|mavo|digital|psych)\//)||[])[1];return m||''}
   function prTrack(){if(PR.ch&&PR.on){var st=tmState();PR.ch.track({s:st&&st.k==='s'?1:0,c:prCourse()}).catch(function(){})}}
-  function prDraw(){var el=document.querySelector('.sr-now');if(el){el.hidden=PR.n<1;el.innerHTML='<i></i><b>'+PR.n+'</b> לומדים באתר עכשיו'+(PR.s?' · '+PR.s+' בסבב המשותף':'')}if(tmPanel&&!tmPanel.hidden)tmDraw()}
+  function prDraw(){var el=document.querySelector('.sr-now');if(el){el.hidden=PR.n<1;el.innerHTML='<i></i><b>'+PR.n+'</b> '+(PR.n===1?'נבט':'נבטים')+' בחדר'+(PR.s?' · '+PR.s+' בסבב':'')}if(tmPanel&&!tmPanel.hidden)tmDraw()}
   function prInit(){if(!/^https?:/.test(location.protocol))return;var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';sc.async=true;
     sc.onload=function(){try{var cl=window.supabase.createClient('https://ukbfkgmkqojkiuxfuyec.supabase.co','sb_publishable_0MeOTYK7etuMPb20LPVknQ_2hDjj_6b',{auth:{persistSession:false,autoRefreshToken:false}});
       var ch=cl.channel('studyroom-now',{config:{presence:{key:PID}}});PR.ch=ch;
@@ -268,7 +268,7 @@
     var lab=run?(brk?'הפסקה, נשארו ':(sh?'סבב משותף, נשארו ':'טיימר למידה, נשארו '))+mmss(ms):'טיימר למידה';tmFab.setAttribute('aria-label',lab);tmFab.title=lab;
     if(tmPanel.hidden)return;
     var mode=tmPanel.dataset.mode||'me',nx=tmPanel.dataset.next||'f',k=run?(sh?(ph.k==='f'?'f':'b'):st.k):nx;
-    var others=Math.max(0,PR.n-1),pres=PR.n?'<p class="tm-pres"><i></i>'+(others?'<b>'+others+'</b> '+(others===1?'לומד/ת':'לומדים')+' איתך עכשיו':'כרגע רק את/ה כאן')+(PR.s?' · '+PR.s+' בסבב המשותף':'')+'</p>':'';
+    var others=Math.max(0,PR.n-1),pres=PR.n?'<p class="tm-pres"><i></i>'+(others?'<b>'+others+'</b> '+(others===1?'נבט':'נבטים')+' איתך':'רק את/ה בחדר')+(PR.s?' · '+PR.s+' בסבב':'')+'</p>':'';
     var tabs=run?'':'<div class="tm-tabs"><button type="button" data-mode="me" class="'+(mode==='me'?'sel':'')+'">הטיימר שלי</button><button type="button" data-mode="sh" class="'+(mode==='sh'?'sel':'')+'">סבב משותף</button></div>';
     var n=doneToday(),dots=n?Array.apply(null,Array(Math.min(n,8))).map(function(){return '<i></i>'}).join('')+(n>8?' +'+(n-8):'')+' &nbsp;היום':'';
     var head,big,sub,pp=p,icon,btns,tip;
