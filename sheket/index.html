@@ -33,17 +33,16 @@ svg{display:block;max-width:100%}
 .inv{position:fixed;top:calc(16px + env(safe-area-inset-top));left:16px;font-size:22px;opacity:0;transition:opacity .6s}
 .inv.on{opacity:1}
 
-/* room 2 */
-#r2{background:#07090b}
-.corr{width:min(330px,88vw)}
-.lightbtn{position:relative;width:118px;height:118px;border-radius:50%;margin:4px auto 0;touch-action:none;user-select:none;-webkit-user-select:none}
-.lightbtn .glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff6da 0%,#ffe6a6 30%,rgba(255,214,140,.15) 62%,transparent 72%);animation:pulse 4s ease-in-out infinite}
-.lightbtn.hold .glow{animation:none;transform:scale(1.25);transition:transform 4s linear}
-@keyframes pulse{50%{transform:scale(1.12);opacity:.85}}
-.lightbtn svg{position:absolute;inset:0}
-.lightbtn circle.p{transition:stroke-dashoffset .1s linear}
-#r2 .whisper{color:#b8b3a6}
-
+/* room 2: a stone tunnel, a flashlight, a light at the end */
+#r2{background:#050403;justify-content:flex-start;padding-top:calc(34px + env(safe-area-inset-top))}
+#tun{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nogl #tun{display:none}
+.nogl #r2{background:radial-gradient(circle at 50% 50%,#fff3d6 0,#e9c98a 3%,#3a2d1f 12%,#0b0907 40%,#050403 100%)}
+#r2 .whisper{position:relative;z-index:2;color:#e8dcc6;text-shadow:0 2px 12px #000}
+#r2 .whisper small{color:#b3a58e}
+.tunhit{position:absolute;inset:0;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.tunflash{position:absolute;inset:0;z-index:3;background:#fffaf0;opacity:0;pointer-events:none;transition:opacity 1.1s ease}
+.tunflash.on{opacity:1}
 /* the garden */
 #r3{background:#cfe9d6;color:#21402a;justify-content:flex-start;padding-top:calc(30px + env(safe-area-inset-top));overflow:hidden}
 #r3 .whisper{color:#2c5236}
@@ -140,19 +139,11 @@ svg{display:block;max-width:100%}
 </section>
 
 <!-- room 2: a dark corridor with one light -->
-<section class="stage" id="r2" aria-label="חדר בתוך חדר">
-  <p class="whisper" id="w2">חדר בתוך חדר.<br>כאן כבר שקט יותר.<small>יש אור בקצה. אפשר להחזיק אותו, לאט.</small></p>
-  <svg class="corr" viewBox="0 0 330 150" aria-hidden="true">
-    <path d="M0 0 L130 52 L200 52 L330 0 Z" fill="#101317"/>
-    <path d="M0 150 L130 98 L200 98 L330 150 Z" fill="#0c0e11"/>
-    <path d="M0 0 L130 52 L130 98 L0 150 Z" fill="#0e1115"/>
-    <path d="M330 0 L200 52 L200 98 L330 150 Z" fill="#0e1115"/>
-    <rect x="130" y="52" width="70" height="46" fill="#1b1d1f"/>
-  </svg>
-  <button class="lightbtn" id="light" aria-label="להחזיק את האור">
-    <span class="glow"></span>
-    <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="55" fill="none" stroke="rgba(255,230,170,.15)" stroke-width="3"/><circle class="p" id="prog" cx="59" cy="59" r="55" fill="none" stroke="#ffe3a0" stroke-width="3" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6" transform="rotate(-90 59 59)"/></svg>
-  </button>
+<section class="stage" id="r2" aria-label="מנהרה">
+  <canvas id="tun" aria-hidden="true"></canvas>
+  <p class="whisper" id="w2">מנהרה. חשוך כאן ושקט.<small>יש אור בקצה. החזיקו את האצבע על המסך, והפנס יאיר את הדרך.</small></p>
+  <div class="tunhit" id="light" role="button" aria-label="להחזיק ולהתקדם במנהרה"></div>
+  <div class="tunflash" id="tflash"></div>
 </section>
 
 <!-- room 3: outside -->
@@ -236,7 +227,7 @@ svg{display:block;max-width:100%}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n===3)garden()}
+  function go(n){document.querySelectorAll('.stage').forEach(function(s,i){s.classList.toggle('on',i===n-1)});if(n===2&&window.__tunnel)window.__tunnel();if(n===3){garden();tunOn=false}}
   var hasKey=false,pulled=false;
   $('book').onclick=function(){if(pulled)return;pulled=true;this.classList.add('pull');setTimeout(function(){$('key').classList.add('show');$('w1').innerHTML='משהו נצנץ מאחורי הספר.'},700)};
   $('key').onclick=function(){if(!pulled||hasKey)return;hasKey=true;this.classList.remove('show');this.classList.add('taken');$('inv').textContent='🗝';$('inv').classList.add('on');$('w1').innerHTML='עכשיו יש לך מפתח.'};
@@ -245,14 +236,63 @@ svg{display:block;max-width:100%}
     if(!hasKey){tries++;var d=$('doorWrap');d.classList.remove('shake');void d.getBBox();d.classList.add('shake');
       $('w1').innerHTML=tries<2?'הדלת נעולה.':tries<4?'הדלת נעולה.<small>אולי משהו בחדר לא במקום.</small>':'הדלת נעולה.<small>אחד הספרים בולט קצת מהשורה.</small>';return}
     $('door').classList.add('open');$('inv').classList.remove('on');$('w1').innerHTML='';setTimeout(function(){go(2)},1500)};
-  /* room 2: hold the light for one slow breath */
-  var L=$('light'),P=$('prog'),C=345.6,t0=0,raf=0,NEED=4500,done=false;
-  function frame(){var p=Math.min(1,(Date.now()-t0)/NEED);P.style.strokeDashoffset=C*(1-p);
-    $('w2').innerHTML=p<.5?'שאיפה ארוכה…':'ועכשיו נשיפה…';
-    if(p>=1){done=true;release(true);document.body.style.transition='background 2s';setTimeout(function(){go(3)},300);return}raf=requestAnimationFrame(frame)}
-  function press(e){if(done)return;e.preventDefault();t0=Date.now();L.classList.add('hold');raf=requestAnimationFrame(frame)}
-  function release(ok){cancelAnimationFrame(raf);L.classList.remove('hold');if(!done){P.style.strokeDashoffset=C;if(t0&&ok!==true)$('w2').innerHTML='לאט.<small>נשימה אחת שלמה, בלי למהר.</small>'}t0=0}
-  L.addEventListener('pointerdown',press);['pointerup','pointerleave','pointercancel'].forEach(function(ev){L.addEventListener(ev,function(){release()})});
+  /* room 2: a WebGL stone tunnel. Holding walks you forward; the flashlight follows your finger;
+     the light at the end grows until it floods into the garden. */
+  var L=$('light'),cv=$('tun'),W2=$('w2'),WALK=7,prog=0,walk=0,hold=false,done=false,tunOn=false,said=-1;
+  var BT=[0,-.04],B=[0,-.04];
+  var gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'}),U={},GW=0,GH=0;
+  var FS='precision highp float;uniform vec2 uRes,uB;uniform float uT,uP,uW;'+
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}'+
+  'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}'+
+  'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;'+
+  'uv.y+=uW*sin(uT*5.2)*.007;uv.x+=uW*sin(uT*2.6)*.005;'+
+  'vec2 q=uv*vec2(1.,1.12);float r=max(length(q),.002);float a=atan(q.y,q.x);'+
+  'float depth=.3/r;float tr=uP*16.+uT*.02;'+
+  'float N=14.;vec2 g=vec2(a/6.28318*N,(depth+tr)*2.3);float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 id=floor(g);id.x=mod(id.x,N);vec2 f=fract(g);'+
+  'float mort=smoothstep(0.,.07,f.x)*smoothstep(1.,.93,f.x)*smoothstep(0.,.1,f.y)*smoothstep(1.,.9,f.y);'+
+  'float gr=fbm(vec2(cos(a),sin(a))*3.5+vec2(depth+tr)*1.7);float var=h(id);'+
+  'float gr2=fbm(vec2(cos(a),sin(a))*9.+vec2(depth+tr)*5.);vec3 st=mix(vec3(.30,.26,.21),vec3(.50,.44,.36),var)*(.45+.95*gr)*(.8+.4*gr2);'+
+  'float wet=smoothstep(-.2,-.9,sin(a))*.35;st=mix(st,st*.55+vec3(.02,.03,.03),wet);'+
+  'st*=mix(.3,1.,mort);'+
+  'vec2 bd=uv-uB;float d2=dot(bd,bd);float beam=smoothstep(.075,.0,d2)*.75+exp(-d2/.01)*.9+.12*exp(-d2/.05);'+
+  'float att=1./(1.+pow(depth*.42,2.));float fog=exp(-depth*.06);'+
+  'float er=.012+.05*uP+1.1*pow(uP,7.);'+
+  'float day=smoothstep(er,er*.55,r);'+
+  'float glow=exp(-r/(er*1.5+.012));float far=exp(-r/(er*5.+.05))*(.03+.55*uP*uP);'+
+  'float lit=beam*att*1.6*fog+.004+far;'+
+  'vec3 col=st*lit*vec3(1.,.92,.78);'+
+  'col+=vec3(1.,.9,.68)*glow*(.35+.6*uP);'+
+  'col=mix(col,vec3(1.,.98,.92),day);'+
+  'float dust=pow(n(uv*70.+vec2(uT*.9,-uT*.6)),38.)*beam*1.3;col+=dust*vec3(1.,.95,.82);'+
+  'col*=1.-.38*dot(uv,uv);col+=(h(gl_FragCoord.xy+fract(uT))-.5)*.018;'+
+  'gl_FragColor=vec4(clamp(col,0.,1.),1.);}';
+  function mk(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null}
+  var glok=!!gl;
+  if(glok){var vs=mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=mk(gl.FRAGMENT_SHADER,FS);glok=!!(vs&&fs);
+    if(glok){var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
+      var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+      ['uRes','uB','uT','uP','uW'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)})}}
+  if(!glok)document.documentElement.classList.add('nogl');
+  function gsize(){var d=Math.min(devicePixelRatio||1,1.5);GW=Math.round(cv.clientWidth*d);GH=Math.round(cv.clientHeight*d);cv.width=GW;cv.height=GH;if(glok)gl.viewport(0,0,GW,GH)}
+  addEventListener('resize',function(){if(tunOn)gsize()});
+  function toUV(e){var h=innerHeight;BT[0]=(e.clientX-innerWidth/2)/h;BT[1]=-(e.clientY-h/2)/h}
+  var lastT=0,T0=performance.now();
+  function tick(now){if(!tunOn)return;requestAnimationFrame(tick);var dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;
+    if(hold&&!done){prog=Math.min(1,prog+dt/WALK)}
+    walk+=((hold&&!done?1:0)-walk)*Math.min(1,dt*4);
+    if(!hold){var t=now/1000;BT[0]=Math.sin(t*.4)*.06;BT[1]=-.04+Math.sin(t*.27)*.03}
+    B[0]+=(BT[0]-B[0])*Math.min(1,dt*6);B[1]+=(BT[1]-B[1])*Math.min(1,dt*6);
+    var k=prog<.02?-1:prog<.4?0:prog<.75?1:2;
+    if(hold&&k!==said&&k>=0){said=k;W2.innerHTML=['צעד אחרי צעד…','שאיפה ארוכה…','ועכשיו נשיפה…<small>האור קרוב.</small>'][k]}
+    if(glok){gl.uniform2f(U.uRes,GW,GH);gl.uniform2f(U.uB,B[0],B[1]);gl.uniform1f(U.uT,(now-T0)/1000);gl.uniform1f(U.uP,prog);gl.uniform1f(U.uW,walk);gl.drawArrays(gl.TRIANGLES,0,3)}
+    if(prog>=1&&!done){done=true;hold=false;$('tflash').classList.add('on');W2.style.opacity=0;setTimeout(function(){go(3)},1200)}}
+  window.__tunnel=function(){if(tunOn)return;tunOn=true;gsize();requestAnimationFrame(tick)};
+  function press(e){if(done)return;e.preventDefault();hold=true;toUV(e);try{L.setPointerCapture(e.pointerId)}catch(_){}}
+  function release(){if(!hold)return;hold=false;if(!done&&prog>.02){said=-1;W2.innerHTML='אפשר לעצור.<small>כשתרצו, ממשיכים.</small>'}}
+  L.addEventListener('pointerdown',press);L.addEventListener('pointermove',function(e){if(hold)toUV(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){L.addEventListener(ev,release)});
   L.addEventListener('contextmenu',function(e){e.preventDefault()});
   /* the garden opens on the waterfall; after a few seconds it melts into the forest */
   var WATERFALL_SECS=8;
