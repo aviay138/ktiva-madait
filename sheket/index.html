@@ -254,7 +254,7 @@ svg{display:block;max-width:100%}
   L.addEventListener('contextmenu',function(e){e.preventDefault()});
   /* pick the portrait loop for phones, the landscape loop for wide screens, and start it (muted video may autoplay) */
   function startJungle(){var v=$('jungle');if(!v)return;var tall=innerHeight>innerWidth;
-    v.poster='media/jungle-'+(tall?'p':'l')+'.jpg';v.src='media/jungle-'+(tall?'p':'l')+'.mp4';v.muted=true;
+    v.poster='media/jungle-'+(tall?'p2':'l')+'.jpg';v.src='media/jungle-'+(tall?'p2':'l')+'.mp4';v.muted=true;
     var p=v.play();if(p&&p.catch)p.catch(function(){});
     v.onerror=function(){$('r3').classList.remove('real')}}
   /* the garden */
