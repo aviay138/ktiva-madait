@@ -53,7 +53,7 @@ await p.evaluate((SUB)=>{
   `;
   document.head.appendChild(st);
 },SUB);
-await p.waitForTimeout(600);await p.evaluate(()=>{document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'||e.matches('.sitefoot,.nowbar,.morenav,.installbox,.srchlink,.homesearch,.lnav,.more'))e.remove()})});
+await p.waitForTimeout(600);await p.evaluate(()=>{document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'||e.matches('.sitefoot,.nowbar,.morenav,.installbox,.srchlink,.homesearch,.lnav'))e.remove()})});
 await p.emulateMedia({media:'print',colorScheme:'light'});await p.evaluate(()=>document.fonts.ready);
 await p.pdf({path:out,format:'A4',printBackground:true,margin:{top:'16mm',bottom:'18mm',left:'15mm',right:'15mm'},displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font-size:8px;width:100%;text-align:center;color:#888;font-family:monospace"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'});
 await b.close();console.log('ok',out)})();
