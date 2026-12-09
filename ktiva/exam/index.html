@@ -76,12 +76,12 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 .dot.cur{outline:2px solid var(--accent)}
 .note{font-size:.88rem;color:var(--muted)}
 .navbar{position:sticky;bottom:0;z-index:5;background:var(--surface);margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.navbar button{min-height:46px;padding-inline:22px}
+.navbar button{min-height:46px;padding-inline:22px}.navbar{flex-wrap:wrap}.finish{font-weight:700}.finish.warn{border-color:var(--bad);color:var(--bad)}
 @media (max-width:600px){.kbd{display:none}.wrap{padding-block:16px 24px;gap:14px}.panel{padding:16px}.navbar{margin-inline:-16px;padding-inline:16px}.opt{padding:14px 12px;min-height:48px}.q{font-size:1.15rem}}
 @media (max-width:480px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../../assets/app.css?v=3"><script src="../../assets/theme.js?v=51"></script>
+<link rel="stylesheet" href="../../assets/app.css?v=3"><script src="../../assets/theme.js?v=52"></script>
 
 </head><body class="app app-quiz c-ktiva">
 <header class="ahead"><div class="ahd"><div class="strip"><a href="../">→ כתיבה מדעית</a><span></span></div><h1>המבחן לדוגמה של אילת</h1><p>22 השאלות של המבחן לדוגמה שאילת העלתה לאתר הקורס, באותו סדר ובאותו מבנה כמו במבחן האמיתי: 90 דקות, עונים על 20 (אם עונים על כולן נבדקות 20 הראשונות), כל תשובה 5%. ההסברים לקוחים מדף התשובות שלה. <b>שימו לב:</b> לפי דף המיקוד המעודכן ומצגת החזרה, כל 22 השאלות כאן עוסקות בנושאים שבמיקוד.</p></div></header>
@@ -118,7 +118,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
     <div class="row navbar">
       <button id="prev">הקודמת</button>
       <span class="spacer"></span>
-      <button class="primary" id="next">הבאה</button>
+      <button class="finish" id="finish">סיים וקבל ציון</button><button class="primary" id="next">הבאה</button>
     </div>
     <div class="dots" id="dots" hidden></div>
     <p class="note kbd">טיפ: אפשר לבחור תשובה במקשים 1–4 ולהתקדם ב-Enter.</p>
@@ -204,17 +204,20 @@ $('next').onclick=()=>{
     finish();
   }else finish();
 };
+$('finish').onclick=()=>{const f=$('finish'),left=run.items.filter(x=>x.ans===null).length;
+  if(left&&f.dataset.confirm!=='1'){f.dataset.confirm='1';f.classList.add('warn');f.textContent=`${left} בלי תשובה. לחץ שוב לציון`;return}
+  delete f.dataset.confirm;f.classList.remove('warn');f.textContent='סיים וקבל ציון';finish()};
 $('prev').onclick=()=>{if(run.i>0){run.i--;render()}};
 $('quit').onclick=()=>{clearInterval(timerId);deadline=0;document.querySelector('header').hidden=false;run=null;$('quiz').hidden=true;$('results').hidden=true;$('setup').hidden=false;updateAvail()};
 $('opts').addEventListener('click',()=>{delete $('next').dataset.confirm});
 
 function finish(){
   delete $('next').dataset.confirm;
-  if(run.mode==='exam'){run.items.forEach(x=>{if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
+  if(run.mode==='exam'){run.items.forEach(x=>{if(x.ans===null)return;if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
   clearInterval(timerId);const n=run.items.length,c=run.items.filter(x=>x.ans===0).length;
   const first=run.items.slice(0,20).filter(x=>x.ans===0).length;
   $('pct').textContent=Math.min(100,c*5);
-  $('scoreline').textContent=`${c} נכונות מתוך ${n} · ציון לפי השיטה של המבחן (5% לתשובה, עד 100): ${Math.min(100,c*5)}`;window.SRScore&&SRScore(c,n);
+  $('scoreline').textContent=`${c} נכונות מתוך ${n} · ציון לפי השיטה של המבחן (5% לתשובה, עד 100): ${Math.min(100,c*5)}`+(run.items.some(x=>x.ans===null)?` · ענית על ${run.items.filter(x=>x.ans!==null).length} מתוך ${n}`:'');window.SRScore&&SRScore(c,n);
   const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,c:0};by[l].n++;if(x.ans===0)by[l].c++});
   $('bylesson').innerHTML='<tr><th>מפגש</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l].split(' · ')[1]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
   $('retry-wrong').disabled=c===n;

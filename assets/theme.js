@@ -21,9 +21,9 @@
   var parts=rel.split('/').filter(Boolean);
 
   var COURSES={
-    ktiva:{n:'כתיבה מדעית',src:'לפי דף המיקוד ומצגות הקורס',items:[['explained/','הסיכום המוסבר'],['summary/','הסיכום המלא'],['lessons/','סיכום לפי שיעורים'],['videos/','המפגשים המקוונים'],['slides/','המצגות בלבד'],['learn/','צעד אחר צעד'],['quiz/','מאגר שאלות'],['exam/','המבחן לדוגמה']],learn:['sw-done',9]},
-    mavo:{n:'מבוא לתקשורת',src:'לפי המצגות ודגשי המרצה',items:[['timeline/','ציר זמן'],['summary/','סיכום כל החומר'],['summary-2/','סיכום למבחן השני'],['learn/','צעד אחר צעד'],['quiz/','מאגר שאלות'],['hard/','150 שאלות קשות'],['hai/','השאלות של חי'],['memory/','זיכרון חוקרים']],learn:['study-done-v2',10]},
-    digital:{n:'תרבות דיגיטלית',src:'לפי המצגות וקריאות החובה',items:[['summary/','סיכום זורם'],['glossary/','מילון מא׳ עד ת׳'],['extras/','פרטים שוליים'],['luddites/','הלודיטים'],['lesson-8/','שיעור 8: ויקיפדיה'],['learn/','צעד אחר צעד'],['practice/','המתרגל'],['set1/','סט שאלות 1'],['set2/','סט שאלות 2']],learn:['dg-done',9]},
+    ktiva:{n:'כתיבה מדעית',src:'לפי דף המיקוד ומצגות הקורס',items:[['explained/','הסיכום המוסבר'],['summary/','הסיכום המלא'],['lessons/','סיכום לפי שיעורים'],['videos/','המפגשים המקוונים'],['slides/','המצגות בלבד'],['learn/','צעד אחר צעד'],['quiz/','תרגול שאלות'],['exam/','המבחן לדוגמה']],learn:['sw-done',9]},
+    mavo:{n:'מבוא לתקשורת',src:'לפי המצגות ודגשי המרצה',items:[['timeline/','ציר זמן'],['summary/','סיכום כל החומר'],['summary-2/','סיכום למבחן השני'],['learn/','צעד אחר צעד'],['quiz/','תרגול שאלות'],['memory/','זיכרון חוקרים']],learn:['study-done-v2',10]},
+    digital:{n:'תרבות דיגיטלית',src:'לפי המצגות וקריאות החובה',items:[['summary/','סיכום זורם'],['glossary/','מילון מא׳ עד ת׳'],['extras/','פרטים שוליים'],['luddites/','הלודיטים'],['lesson-8/','שיעור 8: ויקיפדיה'],['learn/','צעד אחר צעד'],['practice/','תרגול שאלות'],['cards/','כרטיסיות']],learn:['dg-done',9]},
     psych:{n:'פסיכולוגיה של התקשורת',src:'לפי סיכומי השיעורים',items:[['timeline/','ציר זמן'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['lesson-6/','שיעור 6']]}
   };
   /* Exam dates (YYYY-MM-DD). Add a date here and the countdown appears on the home page and the course page. */
@@ -76,7 +76,7 @@
     if(!document.querySelector('meta[name=theme-color]'))head('meta',{name:'theme-color',content:'#f1eee6'});
   }catch(e){}
   /* shared leaderboard on question banks and exams */
-  var BOARD_PAGES=['ktiva/quiz/','ktiva/exam/','mavo/quiz/','mavo/hard/','mavo/hai/','digital/practice/','digital/set1/','digital/set2/'];
+  var BOARD_PAGES=['ktiva/quiz/','ktiva/exam/','mavo/quiz/','digital/practice/'];
   if(BOARD_PAGES.indexOf(rel)>-1){var bs=document.createElement('script');bs.src=ROOT+'assets/board.js?v=3';bs.defer=true;document.head.appendChild(bs)}
   (function(){var ss=document.createElement('script');ss.src=ROOT+'assets/study.js?v=13';ss.defer=true;document.head.appendChild(ss)})();
   /* GoatCounter: anonymous visit counts (no cookies). Dashboard: https://heder-limud.goatcounter.com */
