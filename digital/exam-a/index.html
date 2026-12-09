@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבחן האמצע · מועד א׳ · תרבות דיגיטלית</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow reading column; a setup panel, then one question card at a time, then a results ledger. */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#1c2420; --muted:#5a655f; --line:#d6dbd5;
+  --accent:#2f5d4a; --accent-soft:#e1ede6; --good:#1f7a4d; --good-soft:#e3f3ea; --bad:#b23a32; --bad-soft:#f8e5e2;
+  --display:"Frank Ruhl Libre","David",Georgia,serif; --body:"Heebo","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131815; --surface:#1b221e; --ink:#e8ece8; --muted:#a0aca5; --line:#323d37;
+  --accent:#8cc9ad; --accent-soft:#1f3a2e; --good:#6fd19c; --good-soft:#173527; --bad:#f08a80; --bad-soft:#3d2120; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131815; --surface:#1b221e; --ink:#e8ece8; --muted:#a0aca5; --line:#323d37;
+  --accent:#8cc9ad; --accent-soft:#1f3a2e; --good:#6fd19c; --good-soft:#173527; --bad:#f08a80; --bad-soft:#3d2120; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.label{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg);font-size:.95rem;user-select:none}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode span{display:flex;flex-direction:column;gap:2px;border-radius:8px;padding:12px 14px}
+.mode b{font-family:var(--display);font-size:1.15rem}
+.mode small{font-size:.85rem;opacity:.85}
+.summary{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+button{font-family:inherit;font-size:1rem;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.hard{border-color:var(--bad);color:var(--bad)}
+.tag.easy{border-color:var(--good);color:var(--good)}
+.q{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.4;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.opt{width:100%;text-align:right;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;line-height:1.5;background:var(--bg)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;background:var(--surface)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;opacity:1}
+.explain{border-inline-start:4px solid var(--good);background:var(--good-soft);padding:12px 14px;border-radius:6px;display:flex;flex-direction:column;gap:6px}
+.explain.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain b{display:block}
+.explain .why{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .big{font-family:var(--display);font-weight:900;font-size:3.2rem;line-height:1;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:var(--muted);font-weight:700}
+.review{display:flex;flex-direction:column;gap:14px}
+.ritem{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.ritem .rq{font-weight:700}
+.ritem .you.bad{color:var(--bad)} .ritem .you.ok{color:var(--good)}
+.ritem .exp{color:var(--muted);font-size:.93rem}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dot{width:28px;height:28px;padding:0;border-radius:6px;font-size:.75rem;font-variant-numeric:tabular-nums}
+.dot.done{background:var(--accent-soft);border-color:var(--accent)}
+.dot.cur{outline:2px solid var(--accent)}
+.note{font-size:.88rem;color:var(--muted)}
+.navbar{position:sticky;bottom:0;z-index:5;background:var(--surface);margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.navbar button{min-height:46px;padding-inline:22px}.navbar{flex-wrap:wrap}.finish{font-weight:700}.finish.warn{border-color:var(--bad);color:var(--bad)}
+@media (max-width:600px){.kbd{display:none}.wrap{padding-block:16px 24px;gap:14px}.panel{padding:16px}.navbar{margin-inline:-16px;padding-inline:16px}.opt{padding:14px 12px;min-height:48px}.q{font-size:1.15rem}}
+@media (max-width:480px){.modes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../../assets/app.css?v=3"><script src="../../assets/theme.js?v=52"></script>
+
+</head><body class="app app-quiz c-digital">
+<header class="ahead"><div class="ahd"><div class="strip"><a href="../#practice">→ תרבות דיגיטלית</a><span>25.11.26</span></div><h1>מבחן האמצע · מועד א׳</h1><p>25 השאלות של מבחן האמצע שנערך ב-25.11.26, מתוך ״טופס 0״ שירון העלה לאתר הקורס, עם סדר תשובות מעורבב והסבר לכל שאלה. 25 שאלות, 4 נקודות לשאלה, 75 דקות.</p></div></header>
+<div class="wrap">
+  
+
+  <section id="setup" class="panel" aria-label="הגדרות">
+    <div class="field">
+      <span class="label">מצב</span>
+      <div class="modes">
+        <label class="chip mode"><input type="radio" name="mode" value="exam" checked><span><b>מבחן אמיתי</b><small>75 דקות, בלי רמזים. בסוף ציון, טבלה לפי נושאים והסברים</small></span></label>
+        <label class="chip mode"><input type="radio" name="mode" value="practice"><span><b>תרגול</b><small>אחרי כל שאלה רואים את התשובה הנכונה וההסבר</small></span></label>
+      </div>
+    </div>
+    <div class="field"><div class="chips"><label class="chip"><input type="checkbox" id="timer-on" checked><span>שעון של 75 דקות (במצב מבחן)</span></label><label class="chip"><input type="checkbox" id="shuffle-opts"><span>לערבב את סדר התשובות</span></label></div></div>
+    <div class="row">
+      <span class="summary" id="avail">25 שאלות · 4 נקודות לשאלה</span>
+      <span class="spacer"></span>
+      <button class="primary" id="start">התחל</button>
+    </div>
+    <p class="note">סדר התשובות כאן כבר מעורבב (בטופס המקורי א׳ תמיד נכונה). אפשר לסמן ״לערבב״ כדי לקבל סדר חדש בכל פעם. כל שאלה מסומנת בנושא שלה בסיכום הזורם.</p>
+  </section>
+
+  <section id="quiz" class="panel" hidden aria-live="polite">
+    <div class="row">
+      <span class="meta" id="qmeta"></span>
+      <span class="spacer"></span>
+      <button id="quit">חזרה להגדרות</button>
+    </div>
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+    <p class="q" id="qtext"></p><div id="qimg" hidden></div>
+    <ol class="opts" id="opts"></ol>
+    <div id="feedback" hidden></div>
+    <div class="row navbar">
+      <button id="prev">הקודמת</button>
+      <span class="spacer"></span>
+      <button class="finish" id="finish">סיים וקבל ציון</button><button class="primary" id="next">הבאה</button>
+    </div>
+    <div class="dots" id="dots" hidden></div>
+    <p class="note kbd">טיפ: אפשר לבחור תשובה במקשים 1–4 ולהתקדם ב-Enter.</p>
+  </section>
+
+  <section id="results" class="panel" hidden>
+    <div class="score"><span class="big" id="pct"></span><span id="scoreline"></span></div>
+    <div style="overflow-x:auto"><table id="bylesson"></table></div>
+    <div class="row">
+      <button class="primary" id="retry-wrong">לתרגל את הטעויות</button>
+      <button id="again">שוב מההתחלה</button>
+      <span class="spacer"></span>
+      <label class="chip"><input type="checkbox" id="show-wrong" checked><span>הצג רק טעויות</span></label>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</div>
+
+<script>
+const LESSONS={"1": "נושא 1 · תולדות הרשת ותרבות דיגיטלית", "2": "נושא 2 · טכנולוגיה וחברה", "3": "נושא 3 · רשתות ושיתוף פעולה", "4": "נושא 4 · בינה מלאכותית", "5": "נושא 5 · סייברפסיכולוגיה וטרקל"};
+const $=id=>document.getElementById(id);
+let BANK=[],run=null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let wrongSet=new Set(store.get('dg-exam-a-wrong-v1',[]));
+function saveWrong(){store.set('dg-exam-a-wrong-v1',[...wrongSet])}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let timerId=null,deadline=0;
+function settings(){return{mode:document.querySelector('[name=mode]:checked').value}}
+function updateAvail(){}
+function restoreSettings(){}
+function start(list,mode){
+  const mix=$('shuffle-opts').checked;const items=list.map(q=>({q,order:mix?shuffle([0,1,2,3]):q.o.slice(),ans:null}));
+  run={mode,items,i:0};
+  $('setup').hidden=true;$('results').hidden=true;$('quiz').hidden=false;
+  $('dots').hidden=mode!=='exam';
+  document.querySelector('header').hidden=true;render();window.scrollTo(0,0);
+}
+$('start').onclick=()=>{const s=settings();start(BANK.slice(),s.mode);if(s.mode==='exam'&&$('timer-on').checked){deadline=Date.now()+75*60000;clearInterval(timerId);timerId=setInterval(()=>{const t=$('ttag');if(!run){clearInterval(timerId);return}const left=deadline-Date.now();if(left<=0){clearInterval(timerId);finish();return}if(t)t.textContent='⏱ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')},1000)}else{deadline=0}};
+
+function render(){
+  const it=run.items[run.i],q=it.q,n=run.items.length,exam=run.mode==='exam';
+  const answered=run.items.filter(x=>x.ans!==null).length;
+  const correct=run.items.filter(x=>x.ans===0).length;
+  $('qmeta').innerHTML=`<span class="tag">שאלה ${run.i+1} מתוך ${n}</span><span class="tag">${LESSONS[q.l].split(' · ')[0]}</span>${deadline&&exam?'<span class="tag" id="ttag"></span>':''}${exam?'':`<span class="tag">נכונות: ${correct}/${answered}</span>`}`;
+  $('prog').style.width=(answered/n*100)+'%';
+  $('qtext').textContent=q.q;$('qimg').hidden=!q.img;$('qimg').innerHTML=q.img||'';
+  const ol=$('opts');ol.innerHTML='';
+  const locked=!exam&&it.ans!==null;
+  it.order.forEach((oi,pos)=>{
+    const li=document.createElement('li');const b=document.createElement('button');
+    b.className='opt';b.id=`opt-${pos}`;
+    b.innerHTML=`<span class="k">${pos+1}</span><span></span>`;b.lastChild.textContent=q.a[oi];
+    if(exam&&it.ans===oi)b.classList.add('sel');
+    if(locked){b.disabled=true;if(oi===0)b.classList.add('ok');else if(oi===it.ans)b.classList.add('no')}
+    b.onclick=()=>choose(oi);li.appendChild(b);ol.appendChild(li);
+  });
+  const fb=$('feedback');
+  if(locked){const ok=it.ans===0;fb.hidden=false;fb.className='explain'+(ok?'':' wrong');fb.innerHTML='';
+    const h=document.createElement('b');h.textContent=ok?'נכון!':'לא נכון. התשובה הנכונה: '+q.a[0];fb.appendChild(h);
+    const w=document.createElement('span');w.className='why';w.textContent='הסבר';fb.appendChild(w);
+    const p=document.createElement('div');p.textContent=q.e;fb.appendChild(p);
+  }else fb.hidden=true;
+  $('prev').disabled=run.i===0;
+  const last=run.i===n-1;
+  $('next').textContent=last?(exam?'סיום והגשה':'סיום'):'הבאה';
+  $('next').disabled=!exam&&it.ans===null;
+  if(exam){const d=$('dots');d.innerHTML='';run.items.forEach((x,k)=>{const b=document.createElement('button');b.className='dot'+(x.ans!==null?' done':'')+(k===run.i?' cur':'');b.textContent=k+1;b.setAttribute('aria-label',`מעבר לשאלה ${k+1}`);b.onclick=()=>{run.i=k;render()};d.appendChild(b)})}
+}
+function choose(oi){
+  const it=run.items[run.i];
+  if(run.mode==='practice'){if(it.ans!==null)return;it.ans=oi;
+    if(oi===0)wrongSet.delete(it.q.id);else wrongSet.add(it.q.id);saveWrong();}
+  else it.ans=oi;
+  render();
+  if(run.mode==='practice'){const fb=$('feedback');requestAnimationFrame(()=>{const r=fb.getBoundingClientRect(),nb=document.querySelector('.navbar').offsetHeight;if(r.bottom>innerHeight-nb)window.scrollBy({top:r.bottom-(innerHeight-nb)+12,behavior:'smooth'})})}
+}
+$('next').onclick=()=>{
+  if(run.i<run.items.length-1){run.i++;render();const t=$('quiz').getBoundingClientRect().top;if(t<0)window.scrollTo(0,window.scrollY+t-8)}
+  else if(run.mode==='exam'){
+    const left=run.items.filter(x=>x.ans===null).length;
+    if(left&&$('next').dataset.confirm!=='1'){$('next').dataset.confirm='1';$('next').textContent=`יש ${left} שאלות בלי תשובה. לחץ שוב להגשה`;return}
+    finish();
+  }else finish();
+};
+$('finish').onclick=()=>{const f=$('finish'),left=run.items.filter(x=>x.ans===null).length;
+  if(left&&f.dataset.confirm!=='1'){f.dataset.confirm='1';f.classList.add('warn');f.textContent=`${left} בלי תשובה. לחץ שוב לציון`;return}
+  delete f.dataset.confirm;f.classList.remove('warn');f.textContent='סיים וקבל ציון';finish()};
+$('prev').onclick=()=>{if(run.i>0){run.i--;render()}};
+$('quit').onclick=()=>{clearInterval(timerId);deadline=0;document.querySelector('header').hidden=false;run=null;$('quiz').hidden=true;$('results').hidden=true;$('setup').hidden=false;updateAvail()};
+$('opts').addEventListener('click',()=>{delete $('next').dataset.confirm});
+
+function finish(){
+  delete $('next').dataset.confirm;
+  if(run.mode==='exam'){run.items.forEach(x=>{if(x.ans===null)return;if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
+  clearInterval(timerId);const n=run.items.length,c=run.items.filter(x=>x.ans===0).length;
+  const first=run.items.slice(0,20).filter(x=>x.ans===0).length;
+  $('pct').textContent=Math.round(c/n*100);
+  $('scoreline').textContent=`${c} נכונות מתוך ${n} · ציון לפי השיטה של המבחן (4 נקודות לשאלה): ${Math.round(c/n*100)}`+(run.items.some(x=>x.ans===null)?` · ענית על ${run.items.filter(x=>x.ans!==null).length} מתוך ${n}`:'');window.SRScore&&SRScore(c,n);
+  const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,c:0};by[l].n++;if(x.ans===0)by[l].c++});
+  $('bylesson').innerHTML='<tr><th>#</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>'+Object.keys(by).sort().map(l=>`<tr><td>${l}</td><td>${LESSONS[l].split(' · ')[1]}</td><td>${by[l].c}/${by[l].n}</td><td>${Math.round(by[l].c/by[l].n*100)}%</td></tr>`).join('');
+  $('retry-wrong').disabled=c===n;
+  $('quiz').hidden=true;$('results').hidden=false;renderReview();window.scrollTo(0,0);
+}
+function renderReview(){
+  const only=$('show-wrong').checked,box=$('review');box.innerHTML='';
+  run.items.forEach((x,k)=>{
+    if(only&&x.ans===0)return;
+    const d=document.createElement('div');d.className='ritem';
+    const ok=x.ans===0;
+    d.innerHTML=`<div class="meta"><span class="tag">שאלה ${k+1}</span><span class="tag">${LESSONS[x.q.l].split(' · ')[0]}</span></div><div class="rq"></div><div class="you ${ok?'ok':'bad'}"></div>${ok?'':'<div class="right"></div>'}<div class="exp"></div>`;
+    d.querySelector('.rq').textContent=x.q.q;
+    d.querySelector('.you').textContent=(ok?'✓ ענית נכון: ':'✗ התשובה שלך: ')+(x.ans===null?'לא ענית':x.q.a[x.ans]);
+    if(!ok)d.querySelector('.right').textContent='התשובה הנכונה: '+x.q.a[0];
+    d.querySelector('.exp').textContent=x.q.e;
+    box.appendChild(d);
+  });
+  if(!box.children.length)box.innerHTML='<p class="note">אין טעויות. כל הכבוד!</p>';
+}
+$('show-wrong').onchange=renderReview;
+$('again').onclick=()=>$('quit').onclick();
+$('retry-wrong').onclick=()=>{deadline=0;start(run.items.filter(x=>x.ans!==0).map(x=>x.q),'practice')};
+
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.target.tagName==='INPUT')return;
+  const n=+e.key;if(n>=1&&n<=4){const b=$(`opt-${n-1}`);if(b&&!b.disabled)b.click()}
+  else if(e.key==='Enter'&&!$('next').disabled){e.preventDefault();$('next').click()}
+});
+
+restoreSettings();
+BANK=[{"id": "exam-a1", "l": 1, "q": "ליהיא מגלה שמיד בסוף המבחן הזה תשלח מערכת תומקס למרצה הקורס דוח ובו הפרטים: כמה סטודנטים הגישו, תוך כמה דקות, ומכמה עמדות מחשב. לפי ג'יימס קארי, איזו תפיסה של תקשורת מייצג דוח כזה?", "a": ["תפיסת התקשורת כהעברה, הבוחנת כמה מידע עבר, כמה מהר ולכמה אנשים", "תפיסת התקשורת כטקס, הבוחנת איזו קהילה נוצרת כשאנחנו מתקשרים", "תפיסת התקשורת כהבנייה חברתית, שבה המשתמשים קובעים את משמעות הדוח", "תפיסת התקשורת כדיאלקטיקה, שבה החופש שהמערכת מעניקה כרוך בפיקוח"], "e": "דוח שסופר כמה, תוך כמה זמן ומאיפה הוא מדידה של מסירת מידע: זו תקשורת כהעברה. תקשורת כטקס הייתה שואלת מה המבחן המשותף עושה לקבוצה ולתחושת ה\"אנחנו\".", "o": [3, 1, 2, 0]}, {"id": "exam-a2", "l": 1, "q": "בעבר שלחה גאיה לחבריה באגודת הצפרים הישראלית נתונים אודות נדידת הציפורים בדואר אלקטרוני. כיום היא וחבריה מעדכנים יחד מפה מקוונת שבעזרתה הקהילה עוקבת אחר נדידת הציפורים. מה ממחיש את המעבר מ״קומת התקשורת״ ל״קומת הרשת״ לפי פישר (2022)?", "a": ["הצפרים בונים יחד מאגר משותף, וכל תצפית חדשה משנה את המפה שעומדת לרשות כולם", "פרטי התצפיות מיוצגים בקוד דיגיטלי אחיד, ולכן אפשר לבצע עליהם חישובים במחשב", "תצפית יכולה להגיע לצפרים במקומות מרוחקים גם כשהם פועלים בשעות שונות ביממה", "ניתן להעביר את אותה תצפית בדיוק אל מספר גדול מאוד של נמענים, בעלות נמוכה"], "e": "קומת הרשת של פישר היא הרשת כמקום שחיים ויוצרים בו יחד. מפה משותפת שכולם מעדכנים היא בדיוק זה. שאר התשובות מתארות תכונות של קומת המידע (קוד אחיד, חישוב) או של קומת התקשורת (העברה מהירה וזולה לרבים).", "o": [1, 0, 3, 2]}, {"id": "exam-a3", "l": 1, "q": "בניגוד לשלבים הראשונים של התפתחות האינטרנט, ה-WWW הוצע ופותח ב-CERN שהוא מרכז מחקר אירופי במימון ציבורי. לפי פישר (2022), כיצד יש למקם את תרומתו של מרכז CERN מבחינת זירות ההתפתחות של הרשת?", "a": ["זירת השירות הציבורי, שדחפה את הרשת לכיוון ביזור הכוח, פתיחות וחופש", "זירת השוק, שדחפה את הרשת לכיוון הסחרה ותחרות בין חברות מסחריות", "זירת הצבא, שדחפה את הרשת לכיוון פיקוד, שליטה ושמירה על סודיות", "זירת תרבות הנגד, שדחפה את הרשת לכיוון ריכוז כוח בידי קהילות סגורות"], "e": "CERN הוא מוסד מחקר ציבורי אירופי שנתן את ה־WWW לעולם בחינם. אצל פישר זו זירת השירות הציבורי, שדחפה לכיוון חופש ופתיחות. הצבא והשוק דחפו לכיוון שליטה.", "o": [3, 2, 1, 0]}, {"id": "exam-a4", "l": 2, "q": "בקבוצת ההורים של כיתה ד-3 מתנהל ויכוח סוער: חלק מההורים בטוחים שהצ'אטבוטים ״ירחיקו את הילדים זה מזה ויהפכו את השיחות ביניהם לעניין טכני״. רנא, שלמדה בקורס, מעירה שכבר שמעה את הטיעון הזה, רק על מכשיר אחר. למה היא מתכוונת?", "a": ["כבר ב-1904 חשש צ'ארלס קולי שהטלפון ירחיק אותנו זה מזה, כך שהחשש לא חדש", "כבר ב-1904 הוכיח צ'ארלס קולי שהטלפון מקרב בין אנשים, ולכן אין בסיס לחשש כזה", "הלודיטים הרסו במאה ה-19 מכשירי טלפון, מחשש שיחליפו את השיחה פנים אל פנים", "גורדון מור חזה ב-1965 שמספר השיחות בין בני אדם יקטן בחצי כל שנה וחצי עד שנתיים"], "e": "צ'ארלס קולי חשש כבר ב־1904 שהטלפון ירחיק אנשים. הלקח: הפחד מטכנולוגיה חדשה חוזר עם כל מכשיר. הלודיטים ניפצו מכונות טקסטיל, לא טלפונים, ומור דיבר על טרנזיסטורים.", "o": [1, 0, 2, 3]}, {"id": "exam-a5", "l": 2, "q": "ראש עירייה מודיע שאין טעם לתכנן נתיבי תחבורה ציבורית חדשים, כי ״בתוך כמה שנים הבינה המלאכותית תפתור את בעיית הפקקים בעצמה״. מה מהבאים מתאר את גישתו, לאור הדימוי של ״דאוס אקס מכינה״?", "a": ["הוא מצפה שהטכנולוגיה תופיע מבחוץ ברגע האחרון, ותחסוך ממנו החלטות", "הוא מניח שהחברה מעצבת את הטכנולוגיה, ולכן מפריז בכוחם של התושבים", "הוא מניח שהטכנולוגיה מסוכנת, ולכן מעכב פיתוחים שיכולים להועיל לעיר", "הוא מניח שהתחבורה הציבורית היא טכנולוגיה מיושנת, ולכן אין טעם לשפר אותה"], "e": "דאוס אקס מכינה הוא האל שיורד במכונה בסוף ההצגה ופותר הכול. ראש העירייה מחכה שהטכנולוגיה \"תנחת\" ותפתור את הבעיה במקומו, בלי מדיניות והחלטות.", "o": [0, 2, 3, 1]}, {"id": "exam-a6", "l": 2, "q": "סבא רבא של ניצן עיבד אדמה במושב, סבא שלה עבד בקו ייצור במפעל טקסטיל, והיא עצמה מנתחת נתונים בחברת סייבר. כיצד ניתן לתאר את המסלול המשפחתי הזה ברוח ההבחנות של אלווין טופלר?", "a": ["כמעבר בין שלושה גלים, מהחברה החקלאית דרך החברה התעשייתית ועד חברת המידע", "כמעבר בין שלוש מהפכות תעשייתיות, שבכל אחת מהן הוחלפה מכונה ישנה בחדשה", "כמעבר בין שלוש תקופות של המחשב, מהמחשב המרכזי דרך המחשב האישי ועד הענן", "כמסלול של ניידות חברתית אישית, שאינו קשור לשינויים טכנולוגיים וחברתיים רחבים"], "e": "זו תורת שלושת הגלים של טופלר: גל חקלאי, גל תעשייתי וגל המידע. המסלול המשפחתי עובר בדיוק בין שלושתם.", "o": [0, 3, 1, 2]}, {"id": "exam-a7", "l": 2, "q": "שני סטודנטים מתווכחים על שירותי הסטרימינג של נטפליקס. גמיל: ״צפייה רצופה בפרקים שינתה את תחושת הזמן שלנו, בלי קשר למה שאנחנו רואים״. ליהי: ״מודלי המנוי והרגולציה הם שקבעו איך הסטרימינג ייראה״. מה נכון לומר על עמדותיהם?", "a": ["גמיל קרוב לדטרמיניזם טכנולוגי, ליהי קרובה להבנייה החברתית של הטכנולוגיה", "ליהי קרובה לדטרמיניזם טכנולוגי, גמיל קרוב להבנייה החברתית של הטכנולוגיה", "שניהם קרובים לדטרמיניזם טכנולוגי", "ליהי קרובה לדטרמיניזם טכנולוגי, גמיל קרוב להבניית המציאות של התקשורת"], "e": "גמיל אומר שהטכנולוגיה עצמה משנה אותנו, בלי קשר לתוכן: זה דטרמיניזם (קרוב למקלוהן). ליהי אומרת שמודל עסקי ואינטרסים עיצבו את הטכנולוגיה: זו הבנייה חברתית.", "o": [3, 2, 0, 1]}, {"id": "exam-a8", "l": 2, "q": "עירייה מעבירה את כל תשלומי החניה לאפליקציה ומסירה את המדחנים שפעלו על כסף מזומן. בפועל, קשישים ללא טלפון חכם מתקשים לחנות במרכז העיר. מה ממחישה הדוגמה, ברוח האמירה ש״גם לטכנולוגיה יש פוליטיקה״?", "a": ["מדובר בהחלטה שנראית ניטרלית מבחינת הטכנולוגיה אבל יכולה להפלות בפועל", "הטכנולוגיה מתפתחת ומתקדמת לפי היגיון פנימי משלה, ולכן אין לעירייה כל אחריות לתוצאה", "תושבי העיר המשתמשים יקבעו את משמעות האפליקציה, והקשישים יסתגלו אליה עם הזמן", "כל טכנולוגיה חדשה היא בהכרח התקדמות, ולכן ההתנגדות לאפליקציה היא שמרנות מיותרת"], "e": "\"לכל טכנולוגיה יש פוליטיקה\" (וינר): החלטה שנראית טכנית וניטרלית מפלה בפועל קבוצה מסוימת, כמו הגשרים הנמוכים של מוזס. כאן הקשישים בלי סמארטפון.", "o": [2, 1, 3, 0]}, {"id": "exam-a9", "l": 2, "q": "במחקרו בדק ריזק שלושה דורות של שבבי מחשב [Computer Chips] שיוצרו בהפרשים של שנתיים. מספר הטרנזיסטורים בשבב הראשון היה 2 מיליון, אחרי שנתיים היה שבב עם 4 מיליון ואחרי ארבע שנים שבב עם 8 מיליון. איזו מסקנה יכול ריזק להסיק?", "a": ["קצב הגידול של מספר הטרנזיסטורים תואם את התחזית של חוק מור", "מהירות הפעילות של שבבי המחשב תואמת את התחזית של פישר (2022)", "מספר הטרנזיסטורים היה גבוה מלכתחילה, ולא היה צורך להגדילו", "לפי ריי קורצוויל, בכל דור נדרשה לשבב אותה כמות חשמל בדיוק"], "e": "2 מיליון, אחר כך 4, אחר כך 8: הכפלה כל שנתיים. זו בדיוק התחזית של חוק מור על מספר הטרנזיסטורים בשבב.", "o": [3, 0, 2, 1]}, {"id": "exam-a10", "l": 3, "q": "בקבוצת הוואטסאפ שפתחה מואדה עם קבוצת סטודנטים לשיתוף סיכומי קורסים, רוב החברים מורידים סיכומים ואינם מעלים דבר, ומעט הסטודנטים שתורמים סיכומים בקבוצה מתחילים לעזוב. לפי הטיעון האבולוציוני שמציגים כריסטאקיס ופאולר (2011), מה צפוי לקרות לקבוצה?", "a": ["אם לא יתפתחו בקבוצה מנגנונים ליצירת אמון, השיתוף צפוי לקרוס", "הקבוצה תתייצב מעצמה, שכן יש לכל המשתתפים נטייה גנטית לשיתוף פעולה", "הטרמפיסטים שאינם תורמים יהפכו בהדרגה לתורמים", "כל חברי הקבוצה יאמצו בסופו של דבר אסטרטגיה חברתית זהה"], "e": "לפי הטיעון האבולוציוני, כשטרמפיסטים משתלטים ואין מנגנוני אמון, תגמול או ענישה, משתפי הפעולה עוזבים והשיתוף קורס. הנטייה הגנטית לשתף פעולה לא מספיקה לבדה.", "o": [3, 2, 1, 0]}, {"id": "exam-a11", "l": 3, "q": "בתוך חודש, שיר שאיש ברשת החברים של עיליי לא הכיר הופך ל״שיר של כולם״: כולם שומעים אותו, מצטטים אותו ומעלים אותו לסטורי. איזו טענה של כריסטאקיס ופאולר (2011) על ההומו-דיקטיוס, ״האדם הרשתי״, מתאימה לכך?", "a": ["הרצונות שלנו אינם עצמאיים לגמרי, ואנו רוצים את מה שחברינו רוצים", "אנשים בוחרים תמיד שירים באופן רציונלי ועצמאי, רק לפי הטעם האישי שלהם", "הצלחתו של שיר נקבעת בעיקר באלגוריתם, בלי קשר לרשת החברתית של האנשים", "אנשים מאמצים שירים כדי למקסם רווח אישי, כפי שמנבא גישת האדם הכלכלי"], "e": "כריסטאקיס ופאולר: הרצונות שלנו לא עצמאיים לגמרי, ואנחנו רוצים את מה שחברינו רוצים. זה \"הומו דיקטיוס\", איש הרשת, ולא \"האדם הכלכלי\" שבוחר לבד ורציונלית.", "o": [1, 2, 0, 3]}, {"id": "exam-a12", "l": 3, "q": "המרצה מציע נקודות בונוס לסטודנטים. בניסוי שמבוצע בכיתה אורי יכול לקבל 10 נקודות בונוס לציון רק אם עומר יסכים לאופן החלוקה שהוא מציע לו. אורי מציע 9 נקודות בונוס לעצמו ונקודה אחת לעומר. עומר מסרב לקבל רק נקודה אחת, ושניהם נשארים בלי כלום. מה מלמדת התנהגותו של עומר, ברוח ״משחק האולטימטום״?", "a": ["אנשים מוכנים לשלם מחיר אישי כדי להעניש חלוקה שנתפסת בעיניהם כלא הוגנת", "אנשים פועלים כ״אדם כלכלי״, ולכן מעדיפים בכל מצב סכום קטן על פני שום דבר", "אנשים דוחים את רוב ההצעות", "אנשים נוהגים בנדיבות רק כאשר לצד השני אין שום אפשרות להגיב"], "e": "זה משחק האולטימטום. אדם כלכלי היה מקבל נקודה אחת במקום אפס, אבל אנשים דוחים חלוקה לא הוגנת גם במחיר אישי, כדי להעניש אותה.", "o": [2, 3, 0, 1]}, {"id": "exam-a13", "l": 3, "q": "כששקד מתכננת את החתונה שלה היא מגלה שיש לה כ-15 אנשים שהיא סומכת עליהם לגמרי, כ-50 חברים קרובים, וכ-150 שהיא ״חייבת להזמין״. מעבר לזה יש רק מכרים ופנים מוכרות, שלא תזמין לחתונה. כיצד יתאר רובין דנבר את המצב הזה?", "a": ["מעגלי קשרים שגדלים ככל שהקרבה פוחתת, עד גבול קוגניטיבי-רגשי של כ-150 קשרים", "מעגלי קשרים שגודלם תלוי בזמן הפנוי, ולכן ברשתות החברתיות המקוונות הגבול של 150 נעלם", "מעגלי קשרים שווים בחשיבותם, שכן המוח מקדיש לכל אחד מ-150 המוזמנים קשב זהה", "מעגלי קשרים שהמשפחה קובעת, ולכן המספר 150 משתנה לגמרי מחתונה אחת לאחרת"], "e": "מספר דנבר: מעגלים של כ־15, כ־50 וכ־150, שגדלים ככל שהקרבה פוחתת, עד גבול קוגניטיבי־רגשי של כ־150 קשרים. הרשתות המקוונות לא מבטלות את הגבול הזה.", "o": [0, 2, 3, 1]}, {"id": "exam-a14", "l": 3, "q": "בתרשים שלפניכם כל עיגול מייצג אדם וכל קו מייצג קשר בין אנשים. אנשים 1, 2 ו-3 הם צוות אחד, ואנשים 4,5,6,7 הם צוות אחר. איזה קשר אפשר להסיר כך שהצוותים יתנתקו זה מזה לגמרי, אבל בתוך כל צוות עדיין תוכל הודעה להגיע מכל אדם לכל אדם אחר?", "a": ["הקשר בין 3 ל-4", "הקשר בין 4 ל-7", "הקשר בין 5 ל-6", "הקשר בין 1 ל-3"], "e": "הקשר בין 3 ל־4 הוא הגשר היחיד בין שני הצוותים, כמו קשר חלש שמחבר בין קבוצות. אם מסירים אותו, הצוותים מתנתקים, ובתוך כל צוות עדיין יש דרך מכל אדם לכל אדם. אם מסירים 4–7, אדם 7 נשאר מנותק.", "o": [0, 1, 3, 2], "img": "<svg viewBox=\"0 0 360 210\" width=\"100%\" style=\"max-width:360px;display:block;margin:4px auto 0;direction:ltr\" role=\"img\" aria-label=\"תרשים רשת: 1, 2 ו-3 במשולש, 3 מחובר ל-4, ו-4, 5 ו-6 במשולש, 4 מחובר גם ל-7\"><g stroke=\"currentColor\" stroke-width=\"2.5\"><line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"130\"/><line x1=\"40\" y1=\"40\" x2=\"110\" y2=\"85\"/><line x1=\"40\" y1=\"130\" x2=\"110\" y2=\"85\"/><line x1=\"110\" y1=\"85\" x2=\"230\" y2=\"85\"/><line x1=\"230\" y1=\"85\" x2=\"320\" y2=\"40\"/><line x1=\"230\" y1=\"85\" x2=\"320\" y2=\"130\"/><line x1=\"320\" y1=\"40\" x2=\"320\" y2=\"130\"/><line x1=\"230\" y1=\"85\" x2=\"230\" y2=\"175\"/></g><g font-family=\"Heebo,Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\"><circle cx=\"40\" cy=\"40\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"40\" y=\"46\" fill=\"currentColor\">1</text><circle cx=\"40\" cy=\"130\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"40\" y=\"136\" fill=\"currentColor\">2</text><circle cx=\"110\" cy=\"85\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"110\" y=\"91\" fill=\"currentColor\">3</text><circle cx=\"230\" cy=\"85\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"230\" y=\"91\" fill=\"currentColor\">4</text><circle cx=\"320\" cy=\"40\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"320\" y=\"46\" fill=\"currentColor\">5</text><circle cx=\"320\" cy=\"130\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"320\" y=\"136\" fill=\"currentColor\">6</text><circle cx=\"230\" cy=\"175\" r=\"17\" fill=\"var(--surface)\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"230\" y=\"181\" fill=\"currentColor\">7</text></g></svg>"}, {"id": "exam-a15", "l": 4, "q": "מיקה התכתבה במשך רבע שעה עם ״שירה הנציגה משירות הלקוחות״, סיפרה לה על הנכדים ואפילו איחלה לה חג שמח. רק בהודעת הסיום האוטומטית נכתב ש״שירה״ היא צ'אטבוט. מה נכון לומר על המקרה, לאור מבחן טיורינג?", "a": ["המכונה נתפסה כאדם, כפי שהמבחן בודק, אך לא ברור שהיא גם חושבת", "המכונה נכשלה במבחן, שכן הוא דורש שיחה קולית ולא התכתבות בטקסט", "המבחן אינו רלוונטי כאן, שכן הוא בודק מהירות חישוב ולא שיחה עם אדם", "המכונה עמדה במבחן, ומכאן שהוכח שיש לה תודעה ורגשות כמו לבני אדם"], "e": "מבחן טיורינג בודק אם אפשר להבדיל בשיחה בין אדם למכונה. מיקה לא הבחינה, אז המכונה \"עברה\". אבל לפי הביקורת, זה לא מוכיח שהיא חושבת או מרגישה, רק שהיא מחקה היטב.", "o": [2, 1, 0, 3]}, {"id": "exam-a16", "l": 4, "q": "בתערוכה שאצרה נועה מוצגים זה לצד זה מיתוס עתיק על יצור מלאכותי, מסמך מסדנת דארטמות' משנת 1956 ותיעוד ההשקה של צ'אטGPT לציבור הרחב בסוף 2022. מדוע וולש מייחס דווקא לסדנת דארטמות' מעמד מיוחד בהיסטוריה של הבינה המלאכותית?", "a": ["הסדנה סימנה את התארגנות המחקר בתחום סביב שם ותוכנית עבודה משותפים", "בסדנה הופיע לראשונה הרעיון שבני אדם יכולים ליצור דבר שיפעל בתבונה", "בסדנה הוצגה לראשונה מערכת שצרכנים יכלו לנהל איתה שיחה בשפה טבעית", "בסדנה הוכח שמערכת המיישמת כללים מסוגלת ללמוד כל משימה בכוחות עצמה"], "e": "לפי וולש, בדארטמות' התחום התארגן לראשונה סביב שם (\"בינה מלאכותית\") ותוכנית עבודה משותפת. הרעיון של יצור מלאכותי ישן הרבה יותר (מיתוסים), ושיחה בשפה טבעית לציבור הגיעה רק עם ChatGPT.", "o": [2, 1, 3, 0]}, {"id": "exam-a17", "l": 4, "q": "חיים צופה בסרטון אודות הניצחון של המחשב ווטסון על שני אלופים בשעשועון ״ג'פרדי!״ ואומר: ״אם הוא ענה נכון על כל כך הרבה שאלות, הוא בטח ממש מבין אותן״. איזו הסתייגות עלתה בשיעור כלפי מסקנה כזו?", "a": ["מענה נכון על שאלה אינו מוכיח שווטסון מבין לעומק את משמעותה", "ווטסון הבין את השאלות, אך לא ידע לנסח תשובות בשפה טבעית", "הבנה של ממש אפשרית רק במשחקי לוח כמו שחמט, ולא בשעשועונים", "ווטסון טעה ברוב השאלות, והניצחון נקבע בהחלטת השופטים"], "e": "ווטסון ענה נכון, אבל תשובה נכונה לא מוכיחה הבנה של משמעות. זה הוויכוח של \"תוכי סטטיסטי או הבנה\", ואותו רעיון כמו הביקורת על מבחן טיורינג.", "o": [0, 3, 1, 2]}, {"id": "exam-a18", "l": 4, "q": "אביחי בונה מסנן לדואר זבל/ספאם. בגרסה הראשונה הוא כותב בעצמו רשימת כללים, למשל ״אם מופיע הצירוף 'זכית במיליון דולר', סמן כזבל״. בגרסה השנייה הוא מציג למערכת אלפי הודעות שסומנו מראש, והיא מזהה את הדפוסים בעצמה. לפי וולש, מה מייצגות שתי הגרסאות?", "a": ["הראשונה מייצגת את עידן הסמלים, והשנייה את עידן הלמידה", "הראשונה מייצגת בינה מלאכותית צרה, והשנייה בינה כללית", "הראשונה מייצגת את ״חורף״ הבינה המלאכותית, והשנייה את תחייתה", "הראשונה מייצגת את מבחן טיורינג, והשנייה את אפקט אלייזה"], "e": "כללים שאדם כותב = עידן הסמלים (מערכות מומחה). מערכת שלומדת דפוסים לבד מאלפי דוגמאות מסומנות = עידן הלמידה (למידת מכונה).", "o": [1, 2, 0, 3]}, {"id": "exam-a19", "l": 4, "q": "הסטודנטית לי מקלידה למודל שפה [LLM] את תחילת המשפט ״הסטודנטית פתחה את ה...״, והמודל משלים: ״מחשב״. כיצד המודל ״יודע״ מה לכתוב?", "a": ["הוא חוזה את המילה הסבירה ביותר להמשך המשפט", "הוא מחפש את המשפט המלא באינטרנט ומעתיק את המילה החסרה", "הוא פועל לפי כללי דקדוק מפורשים שכתבו עבורו", "הוא מבין לעומק מה הסטודנטית עושה, כמו אדם שצופה בה בכיתה"], "e": "מודל שפה גדול לא מבין ולא מחפש באינטרנט. הוא מנחש סטטיסטית את המילה (הטוקן) הסבירה ביותר להמשך, לפי מה שלמד ממיליארדי משפטים.", "o": [1, 2, 3, 0]}, {"id": "exam-a20", "l": 4, "q": "תוכנה שמנצחת את אלופי העולם בשחמט מתבקשת על ידי אופק להמליץ על מסעדה טובה באזור עפולה, ולהפתעתו התוכנה לא מסוגלת אפילו להבין את השאלה. מה מלמד המקרה על סוג הבינה שלה?", "a": ["זו בינה מלאכותית צרה, שמצטיינת בתחום מוגדר אחד ואינה פועלת מחוצה לו", "זו בינה מלאכותית כללית, שעדיין לא קיבלה מספיק נתונים על מסעדות באזור עפולה", "זו בינה מלאכותית עילאית, שיודעת שאין מסעדות טובות באזור עפולה", "זו לא בינה מלאכותית כלל, שכן היא אינה עוברת את מבחן טיורינג"], "e": "מערכת שמצטיינת בתחום אחד בלבד ולא מתפקדת מחוצה לו היא בינה צרה (ANI). כל המערכות שניצחו עד היום, כמו מחשבי השחמט, הן בינה צרה.", "o": [2, 0, 3, 1]}, {"id": "exam-a21", "l": 5, "q": "בתחילת כל שיעור המרצה מקשיב לרעש שיוצרים הסטודנטים באודיטוריום 1221: כשהרעש עולה הוא מנמיך את קולו, כשהכיתה נרגעת הוא חוזר לדבר בקול חזק, וכשהרעש שוב עולה הוא שוב מנמיך את קולו ואפילו שותק. איזה מושג יכול לסייע לבחינת ויסות עוצמת הקול של המרצה בהתאם לרעש בכיתה?", "a": ["קיברנטיקה", "סייברפסיכולוגיה", "דטרמיניזם טכנולוגי", "אפקט אלייזה"], "e": "זה משוב (Feedback), הרעיון המרכזי של הקיברנטיקה של וינר: המערכת מודדת את התוצאה ומתקנת את עצמה, כמו תרמוסטט. כאן המרצה מווסת את הקול לפי הרעש.", "o": [0, 3, 1, 2]}, {"id": "exam-a22", "l": 5, "q": "עידו הוא נער ביישן ומופנם, אבל במשחק הרשת החדש GTA 6 הוא מגלם דמות של אדם נועז ומוחצן. כיצד הייתה מפרשת זאת שרי טרקל בשנות ה-90 של המאה ה-20?", "a": ["הרשת כמעבדה וירטואלית שבה משחקים בזהויות ומתנסים במצבים חשובים", "הרשת כמרחב של ״לבד ביחד״, שבו כולנו מחוברים אך בפועל מסתתרים זה מזה", "הרשת כאיום על השיחה, שכן ״לגימות״ דיגיטליות אינן מצטברות לשיחה", "הרשת כמענה לבדידות, שבו האחרים נעשים ״חלקי חילוף״ לעצמי השברירי שלנו"], "e": "בשנות ה־90 טרקל ראתה ברשת מעבדה לזהויות: מקום להתנסות בדמויות אחרות וללמוד על עצמנו. שאר התשובות שייכות לאזהרות המאוחרות שלה (2012).", "o": [3, 2, 0, 1]}, {"id": "exam-a23", "l": 5, "q": "בכל נסיעה קצרה באוטובוס עמוס אנשים מרגיש זרובבל חרדה וממהר לשלוח הודעות רבות בטלפון לחבריו ברשתות החברתיות - לא משום שיש לו מה לומר להם, אלא רק כדי להרגיע את עצמו. לפי ההבחנה של טרקל, מה מבטאת בפועל התנהגות כזו?", "a": ["בדידות (Loneliness)", "התבודדות (Solitude)", "אפקט זהבה (Goldilocks)", "משבר אמפתיה (Empathy Crisis)"], "e": "זרובבל לא יודע להיות לבד ופונה לאחרים רק כדי להרגיע את עצמו. זו בדידות לפי טרקל, ואנשים אחרים הופכים ל\"חלקי חילוף\". התבודדות היא היכולת להיות עם עצמך.", "o": [0, 3, 2, 1]}, {"id": "exam-a24", "l": 5, "q": "בבית אבות מקבלת אלמנה בת 85 רובוט בדמות גור כלב ים שמגיב למגע ולקולה, והיא מספרת שהוא ״כמו חבר שמבין אותה יותר מכולם״. מה הבעיה שמזהה טרקל במצבים כאלה?", "a": ["הרובוט מציג הזדהות אך אינו יודע מהו אובדן, וזו אשליה של חברות בלי דרישותיה", "הרובוט מגיב לרגשותיה באיטיות רבה מדי, ולכן כדאי לשפר את חיישני המגע והקול שלו", "הרובוט מחליש את המוטוריקה של הקשישים, ולכן יש להגביל מאוד את משך השימוש בו", "הרובוט עלול להתקלקל יום אחד, ואז היא תחווה אובדן שקשה להתאושש ממנו"], "e": "לפי טרקל, הרובוט מציג הזדהות אבל לא יודע מה זה חיים, אובדן או מוות. זו אשליה של חברות בלי הדרישות של חברות.", "o": [1, 0, 2, 3]}, {"id": "exam-a25", "l": 5, "q": "בארוחה חגיגית אצל סבתא, הטלפונים לא מונחים על השולחן אבל רוני מציצה בטלפון כדי לבדוק תוצאות של משחק כדורגל. בכל פעם שהיא חוזרת לשיחה היא שואלת ״רגע, מה?״, ומישהו אחר מעדכן אותה בשיחה. כיצד מכנה טרקל את הנורמה הזו?", "a": ["נימוסי שולחן 2.0", "מרחב מקודש לשיחה", "אני משתף, משמע אני קיים", "שלוש הפנטזיות של הטלפון"], "e": "\"נימוסי שולחן 2.0\": נורמה חברתית שמתירה להציץ בטלפון, לצאת ולחזור לשיחה, ולשאול \"חכה, מה?\". מרחב מקודש לשיחה הוא ההפך: מקום בלי טלפונים.", "o": [1, 0, 3, 2]}];
+</script>
