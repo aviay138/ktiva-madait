@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const BASE=process.env.BASE||'http://localhost:8765/';
 const C={ktiva:'כתיבה מדעית',mavo:'מבוא לתקשורת',digital:'תרבות דיגיטלית',psych:'פסיכולוגיה של התקשורת'};
-const TEXT=['ktiva/explained/','ktiva/slides/','ktiva/summary/','ktiva/videos/','ktiva/lessons/','mavo/summary/','mavo/summary-2/','digital/summary/','digital/glossary/','digital/luddites/','digital/lesson-8/','digital/lesson-9/','digital/extras/','psych/lesson-1/','psych/lesson-2/','psych/lesson-3/','psych/lesson-4/','psych/lesson-5/','psych/lesson-6/'];
+const TEXT=['ktiva/explained/','ktiva/slides/','ktiva/summary/','ktiva/videos/','ktiva/lessons/','mavo/summary/','mavo/summary-2/','digital/summary/','digital/glossary/','digital/luddites/','digital/lesson-8/','digital/lesson-9/','digital/margalit/','digital/extras/','psych/lesson-1/','psych/lesson-2/','psych/lesson-3/','psych/lesson-4/','psych/lesson-5/','psych/lesson-6/'];
 const QZ=[['ktiva/exam/','BANK','המבחן לדוגמה של אילת'],['ktiva/learn/','QB','מסע הלימוד'],['ktiva/learn/','LIFE','מסע הלימוד'],['mavo/learn/','QB','צעד אחר צעד'],['digital/learn/','QB','צעד אחר צעד'],['digital/exam-a/','BANK','מבחן האמצע מועד א׳'],['digital/exam-b/','BANK','מבחן האמצע מועד ב׳'],['digital/learn/','LIFE','צעד אחר צעד'],['mavo/learn/','LIFE','צעד אחר צעד']];
 const JQ=[['ktiva/quiz/','תרגול שאלות'],['mavo/quiz/','תרגול שאלות'],['digital/practice/','תרגול שאלות']]; // banks live in bank.json next to each page
 const strip=h=>String(h||'').replace(/[\u0591-\u05BD\u05BF-\u05C7]/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
