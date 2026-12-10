@@ -37,7 +37,7 @@ await p.evaluate((SUB)=>{
    .doc a{color:inherit!important;text-decoration:none!important}
    .doc h2{font-family:inherit!important;font-size:16pt!important;font-weight:700!important;border:0!important;border-bottom:1px solid #999!important;padding:0 0 2mm!important;margin:9mm 0 3mm!important;color:#111!important;break-after:avoid}
    .doc h3{font-size:13pt!important;font-weight:700!important;margin:6mm 0 2mm!important;border:0!important;padding:0!important}
-   .doc h4{font-size:11.5pt!important;font-weight:700!important;margin:4mm 0 1.5mm!important}
+   .doc h4{break-after:avoid;font-size:11.5pt!important;font-weight:700!important;margin:4mm 0 1.5mm!important}
    .doc p{margin:0 0 3mm!important}
    .doc .toc{border:1px solid #999!important;background:none!important;box-shadow:none!important;padding:4mm 6mm!important}
    .doc .toc .mono,.doc .toc span{font-family:inherit!important;font-size:12pt!important;font-weight:700!important;letter-spacing:0!important;color:#111!important}
