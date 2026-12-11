@@ -163,3 +163,8 @@ a{color:inherit}
 :root[data-theme="dark"] .themebtn,:root[data-theme="dark"] .sr-fab,:root[data-theme="dark"] .sr-panel,:root[data-theme="dark"] .tea,:root[data-theme="dark"] .homesearch:focus-within,:root[data-theme="dark"] .chead .homesearch{box-shadow:-4px 4px 0 rgba(0,0,0,.55)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}}
 :root[data-theme="dark"] .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}
+
+.doc figure.vid{margin:18px 0;padding:0}
+.doc figure.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:2px solid currentColor;background:#000}
+.doc figure.vid figcaption{font-size:14px;opacity:.8;margin-top:6px}
+@media print{.doc figure.vid{margin:0 0 3mm;break-inside:avoid}.doc figure.vid iframe{display:none}.doc figure.vid a{text-decoration:underline!important}}

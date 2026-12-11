@@ -103,6 +103,9 @@
 
 המצגת על שכנוע פותחת בשאלות שכל מי שמנסה לשכנע צריך לענות עליהן, למשל בקמפיין "לכו להתחסן": האם הפחדה יעילה? לפנות לרגש או להיגיון? אילו תכונות צריך המשכנע? מתי להעביר את המסר? מפורסם או אדם רגיל? להציג גם חסרונות? האם שינוי עמדה גורר שינוי בהתנהגות? האם צריך להגזים? ולמה אנשים מעבירים פרסומות?
 
+<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/ckaIkV6zzbg" title="לכו להתחסן" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>סרטון מהמצגת: לכו להתחסן · <a href="https://www.youtube.com/watch?v=ckaIkV6zzbg" target="_blank" rel="noopener">צפייה ביוטיוב ↗</a></figcaption></figure>
+<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/Jf9RFBI8E8o" title="לכו להיבדק" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>סרטון מהמצגת: לכו להיבדק · <a href="https://www.youtube.com/watch?v=Jf9RFBI8E8o" target="_blank" rel="noopener">צפייה ביוטיוב ↗</a></figcaption></figure>
+
 **שכנוע** הוא ניסיון לשנות את המחשבות, הרגשות או ההתנהגות של אדם אחר, כלומר את העמדה שלו, כך שהוא ירגיש שהעמדה החדשה היא באמת שלו. **כפייה היא לא שכנוע**: מי שכופים עליו אולי יתנהג בהתאם, אבל לא ישתכנע.
 
 ## מהי עמדה
