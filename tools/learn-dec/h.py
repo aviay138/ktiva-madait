@@ -5,7 +5,7 @@ def Q(l, s, q, a, e): return {"l": l, "s": s, "q": q, "a": a, "e": e}
 def L(l, s, a, e): return {"l": l, "s": s, "a": a, "e": e}
 def K(l, f, b, x=''): return {"l": l, "f": f, "b": b, "x": x}
 def tbl(head, *rows):
-    return '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{c}</th>' for c in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>'
+    return '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{c}</th>' for c in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td data-h="{h}">{c}</td>' for h, c in zip(head, r)) + '</tr>' for r in rows) + '</tbody></table></div>'
 class Page:
     def __init__(self, path): self.s = open(path).read()
     def span(self, name):
