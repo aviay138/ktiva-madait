@@ -169,6 +169,12 @@ MX = [
 from steps import mk
 CHS = mk(S, tbl, chap)
 assert [len(c['st']) for c in CHS] == [len(c['st']) for c in [MAP, C1, C2, C3, C4, C5, C6]], [len(c['st']) for c in CHS]
+import questions as qz
+_old = [(q['l'], q['s']) for q in QB]
+QB = [{"l": l, "s": s, "q": q, "a": a, "e": e} for l, lst in enumerate([qz.Q1, qz.Q2, qz.Q3, qz.Q4, qz.Q5, qz.Q6], 1) for s, q, a, e in lst]
+assert sorted(_old) == sorted((q['l'], q['s']) for q in QB)
+LIFE = [{"l": l, "s": q, "a": a, "e": e} for l, lst in qz.LIFE.items() for q, a, e in lst]
+assert all(len(set(q['a'])) == 4 for q in QB + LIFE)
 for n, v in [('LES', LES), ('GAMES', GAMES), ('LIFE', LIFE), ('ORDER', ORDER), ('MX', MX), ('CARDS', CARDS), ('CH', CHS), ('QB', QB)]:
     P.set(n, v)
 i = P.s.index('const DG={'); j = P.s.index('\n};', i) + 3
