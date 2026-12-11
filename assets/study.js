@@ -191,6 +191,8 @@
     panel.querySelector('.sr-vs').onchange=function(e){s('sr-voice',e.target.value);var v=heVoice();if(v&&gender(v))s('sr-gender',gender(v));fillVoices();if(reading)speakFrom(qi)};
     if(SS){fillVoices();SS.onvoiceschanged=fillVoices;setTimeout(fillVoices,700)}
     ui();place();addEventListener('resize',place);setTimeout(place,800);
+    /* the bottom bar of the study pages appears only after entering a lesson */
+    var nb=document.getElementById('bar');if(nb&&window.ResizeObserver)new ResizeObserver(place).observe(nb);
     /* resume remembered sound on the first tap of a new page (browsers need a gesture) */
     if(g('sr-playing','0')==='1'){var m=g('sr-sound','off');cur=null;var once=function(e){if(e.target.closest&&e.target.closest('.sr-dock [data-m]'))return;removeEventListener('pointerdown',once,true);removeEventListener('keydown',once,true);play(m)};addEventListener('pointerdown',once,true);addEventListener('keydown',once,true);fab.title='הצליל יחזור בלחיצה הראשונה בעמוד'}
   }
