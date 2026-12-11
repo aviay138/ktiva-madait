@@ -159,8 +159,8 @@
     else note.textContent='★ = הקול האיכותי ביותר במכשיר. בזמן ההקראה אפשר ללחוץ על כל פסקה כדי לקפוץ אליה.';
     ui()}
   function place(){var bot=18,th=document.querySelector('body > .themebtn');
-    var bar=document.getElementById('bar')||document.querySelector('body > .nav');
-    if(bar&&getComputedStyle(bar).position==='fixed'){var r=bar.getBoundingClientRect();if(r.height&&r.top>innerHeight/2)bot=Math.round(innerHeight-r.top)+12}
+    var bar=document.getElementById('bar')||document.querySelector('body > .nav')||document.querySelector('.navbar');
+    if(bar&&/fixed|sticky/.test(getComputedStyle(bar).position)){var r=bar.getBoundingClientRect();if(r.height&&r.top>innerHeight/2&&r.top<innerHeight)bot=Math.round(innerHeight-r.top)+12}
     if(th&&getComputedStyle(th).position==='fixed'&&getComputedStyle(th).display!=='none'){var tr=th.getBoundingClientRect();bot=Math.max(bot,Math.round(innerHeight-tr.top)+10)}
     dock.style.bottom='calc('+bot+'px + env(safe-area-inset-bottom))';
     requestAnimationFrame(function(){var sp=document.querySelector('.sr-spacer');if(!sp){sp=document.createElement('div');sp.className='sr-spacer';sp.setAttribute('aria-hidden','true');document.body.appendChild(sp)}
@@ -192,7 +192,9 @@
     if(SS){fillVoices();SS.onvoiceschanged=fillVoices;setTimeout(fillVoices,700)}
     ui();place();addEventListener('resize',place);setTimeout(place,800);
     /* the bottom bar of the study pages appears only after entering a lesson */
-    var nb=document.getElementById('bar');if(nb&&window.ResizeObserver)new ResizeObserver(place).observe(nb);
+    var nb=document.getElementById('bar')||document.querySelector('.navbar');if(nb&&window.ResizeObserver)new ResizeObserver(place).observe(nb);
+    /* שורת הניווט של התרגול נדבקת לתחתית וזזה עם הגלילה ועם אורך השאלה */
+    if(nb&&nb.classList.contains('navbar')){var tick=0,again=function(){if(!tick)tick=requestAnimationFrame(function(){tick=0;place()})};addEventListener('scroll',again,{passive:true});addEventListener('click',again)}
     /* resume remembered sound on the first tap of a new page (browsers need a gesture) */
     if(g('sr-playing','0')==='1'){var m=g('sr-sound','off');cur=null;var once=function(e){if(e.target.closest&&e.target.closest('.sr-dock [data-m]'))return;removeEventListener('pointerdown',once,true);removeEventListener('keydown',once,true);play(m)};addEventListener('pointerdown',once,true);addEventListener('keydown',once,true);fab.title='הצליל יחזור בלחיצה הראשונה בעמוד'}
   }

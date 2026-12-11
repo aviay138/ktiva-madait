@@ -150,7 +150,7 @@
     if(locked){const ok=it.ans===0;fb.hidden=false;fb.className='explain'+(ok?'':' wrong');fb.innerHTML='';
       const h=document.createElement('b');h.textContent=ok?'נכון!':'לא נכון. התשובה הנכונה: '+q.a[0];fb.appendChild(h);
       const w=document.createElement('span');w.className='why';w.textContent='הסבר';fb.appendChild(w);
-      const p=document.createElement('div');p.className='exptext';p.textContent=q.e;fb.appendChild(p)}
+      const p=document.createElement('div');p.className='exptext';p.textContent=q.e;fb.appendChild(p);if(!ok&&q.r)fb.appendChild(refLink(q.r))}
     else fb.hidden=true;
     $('flag').textContent=it.flag?'⚑ מסומנת לחזרה':'⚑ סמן לחזרה';
     $('prev').disabled=run.i===0;
@@ -202,6 +202,11 @@
     $('retry-rest').hidden=a===n;
     $('quiz').hidden=true;$('results').hidden=false;renderReview();window.scrollTo(0,0);
   }
+  // קישור לקטע בסיכום שעליו השאלה. נפתח בלשונית חדשה כדי שהתרגול לא יאבד.
+  function refLink(r){
+    const a=document.createElement('a');a.className='reflink';a.href=r.u;a.target='_blank';a.rel='noopener';
+    a.textContent='לחזור לחומר: '+r.t+' ←';return a;
+  }
   function renderReview(){
     const only=$('show-wrong').checked,box=$('review');box.innerHTML='';
     run.items.forEach((x,k)=>{
@@ -213,6 +218,7 @@
       d.querySelector('.you').textContent=skipped?'לא ענית על השאלה הזאת':(ok?'✓ ענית נכון: ':'✗ התשובה שלך: ')+(skipped?'':x.q.a[x.ans]);
       if(!ok)d.querySelector('.right').textContent='התשובה הנכונה: '+x.q.a[0];
       d.querySelector('.exp').textContent=x.q.e;
+      if(!ok&&x.q.r)d.appendChild(refLink(x.q.r));
       box.appendChild(d);
     });
     if(!box.children.length)box.innerHTML='<p class="note">אין טעויות. כל הכבוד!</p>';

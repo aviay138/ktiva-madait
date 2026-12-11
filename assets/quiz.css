@@ -94,3 +94,6 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 .ritem.skipped .you{color:var(--muted)}
 .lbl-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media (max-width:600px){.navbar{gap:8px}.navbar .spacer{display:none}.navbar button{flex:1 1 30%;padding-inline:10px}}
+
+/* קישור מהשאלה אל החומר */
+.reflink{display:inline-block;align-self:flex-start;margin-top:8px;padding:9px 12px;min-height:44px;border:2px solid currentColor;color:inherit;font-weight:700;text-decoration:none;line-height:1.4}
