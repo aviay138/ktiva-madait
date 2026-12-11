@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const BASE=process.env.BASE||'http://localhost:8765/';
 const C={ktiva:'כתיבה מדעית',mavo:'מבוא לתקשורת',digital:'תרבות דיגיטלית',psych:'פסיכולוגיה של התקשורת'};
 const TEXT=['ktiva/explained/','ktiva/slides/','ktiva/summary/','ktiva/videos/','ktiva/lessons/','mavo/summary/','mavo/summary-2/','mavo/lesson-9/','digital/summary/','digital/glossary/','digital/luddites/','digital/lesson-8/','digital/lesson-9/','digital/margalit/','digital/extras/','psych/lesson-1/','psych/lesson-2/','psych/lesson-3/','psych/lesson-4/','psych/lesson-5/','psych/lesson-6/'];
-const QZ=[['ktiva/exam/','BANK','המבחן לדוגמה של אילת'],['ktiva/learn/','QB','מסע הלימוד'],['ktiva/learn/','LIFE','מסע הלימוד'],['mavo/learn/','QB','צעד אחר צעד'],['digital/learn/','QB','צעד אחר צעד'],['digital/exam-a/','BANK','מבחן האמצע מועד א׳'],['digital/exam-b/','BANK','מבחן האמצע מועד ב׳'],['digital/learn/','LIFE','צעד אחר צעד'],['mavo/learn/','LIFE','צעד אחר צעד']];
+const QZ=[['ktiva/exam/','BANK','המבחן לדוגמה של אילת'],['ktiva/learn/','QB','מסע הלימוד'],['ktiva/learn/','LIFE','מסע הלימוד'],['mavo/learn/','QB','צעד אחר צעד'],['digital/learn/','QB','צעד אחר צעד'],['digital/exam-a/','BANK','מבחן האמצע מועד א׳'],['digital/exam-b/','BANK','מבחן האמצע מועד ב׳'],['digital/learn/','LIFE','צעד אחר צעד'],['mavo/learn/','LIFE','צעד אחר צעד'],['psych/learn/','QB','צעד אחר צעד'],['psych/learn/','LIFE','צעד אחר צעד']];
 const JQ=[['ktiva/quiz/','תרגול שאלות'],['mavo/quiz/','תרגול שאלות'],['digital/practice/','תרגול שאלות']]; // banks live in bank.json next to each page
 const strip=h=>String(h||'').replace(/[\u0591-\u05BD\u05BF-\u05C7]/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.route(/googleapis|gstatic/,r=>r.abort());
@@ -36,7 +36,7 @@ for(const [u,n,label] of QZ){await p.goto(BASE+u);await p.waitForTimeout(600);
     if(!qt)continue;const key=strip(qt);if(seenQ.has(key))continue;seenQ.add(key);
     out.push({k:"q",c,p:label,x:strip(qt),r:strip(ans),e:strip(ex).slice(0,420),u})}
 }
-for(const [u,n] of [['ktiva/learn/','CARDS'],['mavo/learn/','CARDS'],['digital/learn/','CARDS'],['digital/cards/','CARDS']]){await p.goto(BASE+u);await p.waitForTimeout(500);
+for(const [u,n] of [['ktiva/learn/','CARDS'],['mavo/learn/','CARDS'],['digital/learn/','CARDS'],['psych/learn/','CARDS'],['digital/cards/','CARDS']]){await p.goto(BASE+u);await p.waitForTimeout(500);
   const arr=await p.evaluate(n=>{try{return eval(n)}catch(e){return []}},n);const c=u.split('/')[0];
   for(const q of arr){const f=Array.isArray(q)?q[1]:q.f,bk=Array.isArray(q)?q[2]:q.b+(q.x?' '+q.x:'');out.push({k:'c',c,p:'כרטיסיות',h:strip(f),x:strip(bk),u:u+(u.includes('learn')?'#cards':'')})}
 }

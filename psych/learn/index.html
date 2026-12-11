@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>פסיכולוגיה של התקשורת, צעד אחר צעד</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f5efe4;--card:#fffaf1;--ink:#231d16;--mute:#6f655a;--line:#e2d7c5;--t1:#0b7a70;--t2:#2453b3;--t3:#167a5a;--t1s:#f6e1d6;--t2s:#dde6f8;--t3s:#d7efe5;--t4:#7a3fa0;--t5:#8a6400;--t6:#9a3b5e;--t7:#2f6f7a;--t8:#5a6b1f;--t9:#7a4b22;--t10:#3d4a8f;--ok:#167a5a;--bad:#0b7a70;--acc:#231d16;--accInk:#fffaf1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140f;--card:#221d17;--ink:#f1e9dc;--mute:#a99d8e;--line:#3a3228;--t1:#4fd0c2;--t2:#7fa4ef;--t3:#5fc79f;--t1s:#12332f;--t2s:#1d2840;--t3s:#173328;--t4:#c39be8;--t5:#e8c35f;--t6:#e889ad;--t7:#6fc3cf;--t8:#b6c96a;--t9:#e0a473;--t10:#97a5ef;--ok:#5fc79f;--bad:#4fd0c2;--acc:#f1e9dc;--accInk:#17140f}}
+:root[data-theme="dark"]{--bg:#17140f;--card:#221d17;--ink:#f1e9dc;--mute:#a99d8e;--line:#3a3228;--t1:#4fd0c2;--t2:#7fa4ef;--t3:#5fc79f;--t1s:#12332f;--t2s:#1d2840;--t3s:#173328;--t4:#c39be8;--t5:#e8c35f;--t6:#e889ad;--t7:#6fc3cf;--t8:#b6c96a;--t9:#e0a473;--t10:#97a5ef;--ok:#5fc79f;--bad:#4fd0c2;--acc:#f1e9dc;--accInk:#17140f}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:Heebo,system-ui,sans-serif;font-size:16px;line-height:1.55;direction:rtl}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 110px}
+h1,h2,h3,.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top .back{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px}
+.top .ttl{font-weight:700;font-size:17px;flex:1}
+.top .meta{font-size:13px;color:var(--mute)}
+.hero h1{font-size:40px;line-height:1.05;margin:8px 0 6px;font-weight:900}
+.hero p{color:var(--mute);margin:0 0 18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.trio div{border-radius:14px;padding:10px;font-size:13px;line-height:1.35}
+.trio b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:16px;margin-bottom:2px}
+.c1{background:var(--t1s);color:var(--ink)} .c1 b{color:var(--t1)}
+.c2{background:var(--t2s)} .c2 b{color:var(--t2)}
+.c3{background:var(--t3s)} .c3 b{color:var(--t3)}
+.stats{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.stats div{flex:1;min-width:70px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stats b{display:block;font-size:20px;font-family:"Frank Ruhl Libre",serif}
+.stats span{font-size:12px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.tile .k{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.tile .n{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:700;line-height:1.15}
+.tile .d{font-size:13px;color:var(--mute);line-height:1.4}
+.tile.wide{grid-column:1/-1;background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.tile.wide .k,.tile.wide .d{color:inherit;opacity:.75}
+.sec{font-size:13px;color:var(--mute);margin:22px 0 8px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.prompt{font-family:"Frank Ruhl Libre",serif;font-size:22px;font-weight:700;line-height:1.3;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:right;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.4}
+.opt.t1{border-inline-start:6px solid var(--t1)} .opt.t2{border-inline-start:6px solid var(--t2)} .opt.t3{border-inline-start:6px solid var(--t3)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));text-decoration:line-through;text-decoration-thickness:1px}
+.opt:disabled{cursor:default;opacity:1}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb b{display:block;margin-bottom:2px}
+.prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.streak{font-size:13px;color:var(--mute)}
+.streak b{color:var(--ink)}
+.bar{position:fixed;inset-inline:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.btn{flex:1;border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:12px;font-weight:700;font-size:16px}
+.btn.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.btn:disabled{opacity:.35;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flash{min-height:290px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;position:relative}
+.flash .f{font-family:"Frank Ruhl Libre",serif;font-size:27px;font-weight:700;line-height:1.25}
+.flash .hint{font-size:13px;color:var(--mute);margin-top:14px}
+.flash .b{font-size:17px;text-align:right;line-height:1.6}
+.flash .x{margin-top:14px;text-align:right;font-size:15px;border-top:1px dashed var(--line);padding-top:12px;color:var(--mute)}
+.flash .x b{color:var(--ink)}
+.flash .lsn{position:absolute;top:12px;inset-inline-start:14px;font-size:12px;color:var(--mute)}
+.flash.known::after{content:"✓ יודע";position:absolute;top:12px;inset-inline-end:14px;font-size:12px;color:var(--ok);font-weight:700}
+.scen{font-size:16px;margin:0 0 14px;color:var(--mute)}
+.lens{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.lens p{margin:0 0 10px;font-size:15px}
+.lens .pick{display:flex;gap:6px}
+.lens .pick button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 4px;font-size:13.5px;font-weight:700}
+.pick .s1.on{background:var(--t1);border-color:var(--t1);color:#fff}
+.pick .s2.on{background:var(--t2);border-color:var(--t2);color:#fff}
+.pick .s3.on{background:var(--t3);border-color:var(--t3);color:#fff}
+.lens.ok{border-color:var(--ok)} .lens.no{border-color:var(--bad)}
+.lens .res{font-size:13.5px;font-weight:700;margin-top:8px}
+.seq{display:flex;flex-direction:column;gap:6px;min-height:52px;border:1.5px dashed var(--line);border-radius:14px;padding:8px;margin-bottom:12px}
+.seq .it,.pool .it{display:flex;gap:10px;align-items:center;text-align:right;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;width:100%}
+.seq .it .no_{font-family:"Frank Ruhl Libre",serif;font-weight:900;min-width:20px}
+.seq .it.ok{border-color:var(--ok)} .seq .it.no{border-color:var(--bad)}
+.pool{display:flex;flex-direction:column;gap:6px}
+.empty{color:var(--mute);font-size:14px;text-align:center;padding:8px}
+.mx-row{margin-bottom:14px}
+.mx-row h3{font-size:16px;margin:0 0 6px}
+.mx-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cell{border-radius:10px;padding:8px;font-size:13.5px;line-height:1.35;min-height:54px;text-align:right;border:0}
+.cell.h{color:transparent;position:relative}
+.cell.h::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:18px}
+.mx-head{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;margin-bottom:6px}
+.mx-head div{font-weight:700;font-size:13px;text-align:center;border-radius:8px;padding:4px}
+.end{text-align:center;padding:30px 18px}
+.end .big{font-family:"Frank Ruhl Libre",serif;font-size:56px;font-weight:900;line-height:1}
+.end p{color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:18px 18px}
+.hand{font-family:"Amatic SC","Frank Ruhl Libre",serif;font-weight:700;letter-spacing:.01em}
+.big2{font-size:34px;margin:26px 0 4px;line-height:1}
+.trail{position:relative;display:flex;flex-direction:column;gap:10px;padding-inline-start:4px}
+.trail::before{content:"";position:absolute;top:18px;bottom:18px;inset-inline-start:23px;border-inline-start:2px dashed var(--line)}
+.stop{display:flex;gap:12px;align-items:center;text-align:right;background:none;border:0;padding:4px 0;position:relative}
+.stop .dot{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--tc);color:var(--tc);font-weight:700;font-family:"Frank Ruhl Libre",serif;font-size:17px;z-index:1}
+.stop.done .dot{background:var(--tc);color:var(--bg)}
+.stop .tx{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;line-height:1.3}
+.stop .tx small{color:var(--mute);font-size:12px}
+.stop .tx b{font-size:16.5px}
+.stop .tx em{font-style:normal;font-size:12.5px;color:var(--tc);font-weight:700;margin-top:3px}
+.stop.next .tx{border:2px solid var(--tc);box-shadow:3px 3px 0 color-mix(in srgb,var(--tc) 30%,transparent)}
+.topread{position:fixed;top:0;inset-inline:0;height:4px;z-index:9;background:transparent}
+.topread i{display:block;height:100%;width:0;background:var(--tc)}
+.ch-head{position:relative;background:var(--card);border-radius:6px;padding:26px 18px 16px;margin:6px 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.06);border-top:6px solid var(--tc)}
+.ch-head h1{font-size:46px;line-height:1;margin:0 0 12px;color:var(--tc)}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
+.st{position:relative;background:var(--card);border-radius:6px;padding:24px 18px 16px;margin:30px 0;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:16.5px;line-height:1.75}
+.st.r0{transform:rotate(-.35deg)} .st.r1{transform:rotate(.3deg)} .st.r2{transform:rotate(-.15deg)}
+.tape{position:absolute;top:-11px;left:50%;width:96px;height:22px;margin-left:-48px;background:color-mix(in srgb,var(--tc) 35%,transparent);transform:rotate(-3deg);opacity:.85}
+.st h2{font-size:32px;line-height:1.05;margin:0 0 10px;display:inline;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--tc) 28%,transparent) 58%)}
+.st h2+*{margin-top:14px}
+.st p{margin:0 0 12px}
+.st ul,.st ol{margin:0 0 12px;padding-inline-start:22px}
+.st li{margin-bottom:6px}
+.st b{color:var(--ink);background:color-mix(in srgb,var(--tc) 10%,transparent);padding:0 2px;border-radius:3px}
+.st blockquote{margin:0 0 12px;padding:12px 14px;border-inline-start:4px solid var(--tc);background:var(--bg);font-family:"Frank Ruhl Libre",serif;font-size:19px}
+.st.sum{background:#fff4b8;color:#2a2410}
+.st.sum b{color:#2a2410}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st.sum{background:#3a3418;color:var(--ink)}:root:not([data-theme="light"]) .st.sum b{color:var(--ink)}}
+:root[data-theme="dark"] .st.sum{background:#3a3418;color:var(--ink)}
+.tbl{overflow-x:auto;margin:0 0 12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+.tbl th{background:color-mix(in srgb,var(--tc) 16%,var(--card));text-align:right;padding:8px;border:1px solid var(--line)}
+.tbl td{padding:8px;border:1px solid var(--line);vertical-align:top}
+@media (max-width:600px){.tbl thead{display:none}.tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;background:var(--bg)}.tbl td{border:0;border-bottom:1px dashed var(--line);padding:7px 10px}.tbl td:last-child{border-bottom:0}.tbl td:first-child{background:color-mix(in srgb,var(--tc) 14%,var(--card));font-weight:700}.tbl td[data-h]:not(:first-child)::before{content:attr(data-h);display:block;font-size:12px;color:var(--mute);font-weight:700}}
+.diag{margin:14px 0 14px;color:var(--ink)}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.fb_{background:color-mix(in srgb,var(--tc) 12%,var(--bg));border:1.5px solid color-mix(in srgb,var(--tc) 55%,transparent);border-radius:12px;padding:8px 12px;text-align:center;line-height:1.35}
+.fb_ b{display:block;background:none;font-size:16px}
+.fb_ span{font-size:13.5px;color:var(--mute)}
+.arr{text-align:center;color:var(--tc);font-weight:700;line-height:1.1}
+.loop{font-size:13.5px;color:var(--mute);text-align:center;margin-top:8px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+.chain span{background:color-mix(in srgb,var(--tc) 12%,var(--bg));border:1.5px solid color-mix(in srgb,var(--tc) 55%,transparent);border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px}
+.chain i{font-style:normal;color:var(--tc)}
+.cyc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cyc span{background:color-mix(in srgb,var(--tc) 12%,var(--bg));border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.cyc em{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--tc);color:var(--bg);display:grid;place-items:center;font-size:12px;flex:none}
+.cyc .back_{grid-column:1/-1;text-align:center;font-size:13.5px;color:var(--mute)}
+.svg{width:100%;max-width:420px;display:block;margin:0 auto;color:var(--ink)}
+.chk{background:var(--bg);border:2px dashed var(--tc);border-radius:14px;padding:14px;margin:26px 0}
+.chk-h{font-family:"Amatic SC",serif;font-weight:700;font-size:26px;color:var(--tc);line-height:1;margin-bottom:6px}
+.chk p{font-weight:700;margin:0 0 10px;line-height:1.45}
+.chk .opt{background:var(--card)}
+.st .chk{margin:16px 0}
+.quizend{border-top:6px solid var(--tc)}
+.ch-end{text-align:center;margin:30px 0}
+.ch-end .btn{max-width:320px;width:100%}
+.segs{display:flex;gap:3px;margin:-4px 0 18px}
+.segs i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.segs i.on{background:var(--tc)} .segs i.cur{background:var(--tc);opacity:.55}
+.segs i.q{height:7px;margin-top:-1px;border-radius:50%;flex:0 0 7px}
+.bite{transform:none!important;margin-top:16px;min-height:52vh;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.part{position:absolute;top:10px;inset-inline-start:14px;font-size:12px;color:var(--mute)}
+.endc{text-align:center}.endc .big{font-size:52px}
+.chap>.chk{margin-top:16px;padding:18px;min-height:52vh;background:var(--card);animation:pop .25s ease}
+.btn.fin{background:var(--ok);border-color:var(--ok)}
+.bites{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.bites span{border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.tr4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tr4 div{background:color-mix(in srgb,var(--tc) 10%,var(--bg));border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.35}
+.tr4 b{display:block;background:none;font-size:14.5px}
+.tr4 i{font-style:normal;color:var(--tc);font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo div{border:1.5px solid color-mix(in srgb,var(--tc) 55%,transparent);border-radius:12px;padding:10px;text-align:center;font-size:13.5px;line-height:1.35}
+.duo b{display:block;background:none;font-size:16px;margin-bottom:4px}
+.mx2{display:flex;flex-direction:column;gap:8px}
+.mxr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mxr h3{margin:0 0 6px;font-size:16.5px}
+.mxr .cellb{display:block;width:100%;text-align:right;border:0;border-radius:8px;padding:6px 8px;margin-top:4px;background:var(--bg);font-size:14.5px;line-height:1.4;position:relative}
+.mxr .cellb small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.mxr .cellb.h span{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 9px);border-radius:4px}
+.opt.big{font-weight:700}
+.st code{font-family:Heebo,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+
+</style>
+<link rel="stylesheet" href="../../assets/app.css?v=4"><script src="../../assets/theme.js?v=54"></script>
+</head><body class="app app-learn c-psych">
+<header class="ahead slim"><div class="ahd"><div class="strip"><a href="../">→ פסיכולוגיה של התקשורת</a><span></span></div></div></header>
+<div class="wrap" id="app"></div>
+
+<div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+<script>
+const LES={"1": "השפעה חברתית ושימושים וסיפוקים", "2": "צרכים, מצב רוח, טיפוח ועמדות", "3": "שכנוע: מי ומה", "4": "שכנוע: מתי, איך ולמי", "5": "תחבולות, התנגדות ודיסוננס", "6": "ניבוי התנהגות ומדידת עמדות"};
+const GAMES=[{"id": "kelman", "l": 2, "t": "איזה תהליך?", "k": "קלמן", "d": "התרצות, הזדהות או הפנמה?", "cats": ["התרצות", "הזדהות", "הפנמה"], "items": [{"s": "נוסעים לאט רק ליד המצלמה.", "c": 0, "w": "תחת השגחה."}, {"s": "קונים נעליים כי השחקן האהוב נועל אותן.", "c": 1, "w": "הערצה."}, {"s": "ממחזרים גם כשאיש לא רואה, כי מאמינים בזה.", "c": 2, "w": "חלק מהערכים."}, {"s": "לובשים מדים כדי לא לקבל קנס.", "c": 0, "w": "שכר ועונש."}, {"s": "מפסיקים לעשן אחרי שרופא אמין שכנע שזה נכון.", "c": 2, "w": "אמינות ← הפנמה."}, {"s": "מדברים כמו המשפיענית האהובה.", "c": 1, "w": "רצון להידמות."}]}, {"id": "tricks", "l": 5, "t": "איזו תחבולה?", "k": "שיעור 5", "d": "רגל, דלת, כדור או הסחה?", "cats": ["רגל בדלת", "דלת בפרצוף", "כדור נמוך", "הסחה"], "items": [{"s": "תענה על שאלה אחת... ועכשיו על סקר של חצי שעה?", "c": 0, "w": "מקטן לגדול."}, {"s": "תתנדב כל השבוע? לא? אז שעה אחת.", "c": 1, "w": "מגדול לקטן."}, {"s": "המחיר נהדר! אה, בלי מע\"מ וביטוח.", "c": 2, "w": "אחרי ההסכמה."}, {"s": "זה רק 9,900 אגורות, ממש כלום.", "c": 3, "w": "עסוקים בחישוב."}, {"s": "תלוו לי 500? לא? אז 50?", "c": 1, "w": "ויתור שמזמין ויתור."}, {"s": "שים מדבקה קטנה, ואחר כך שלט ענק.", "c": 0, "w": "עקביות."}]}, {"id": "who", "l": 0, "t": "איזו תיאוריה?", "k": "כל השיעורים", "d": "מי מסביר את המקרה?", "cats": ["שימושים וסיפוקים", "ניהול מצב רוח", "טיפוח"], "items": [{"s": "קורא חדשות כדי להבין מה קרה.", "c": 0, "w": "צורך קוגניטיבי."}, {"s": "עצובה ובוחרת קומדיה כדי להתעודד.", "c": 1, "w": "ויסות רגשי."}, {"s": "שנים של חדשות פשע, והוא בטוח שהפשיעה בכל פינה.", "c": 2, "w": "השפעה מצטברת."}, {"s": "רואה סדרה כדי שיהיה על מה לדבר עם חברים.", "c": 0, "w": "צורך חברתי."}, {"s": "לחוץ ובוחר שידור טבע רגוע.", "c": 1, "w": "עוררות."}, {"s": "צופה כבדה בטלנובלות מאמינה שכך נראית זוגיות.", "c": 2, "w": "תמונת מציאות מהמסך."}]}];
+const LIFE=[{"l": 1, "s": "בקבוצת וואטסאפ כולם כתבו \"מגיע\", ונועה כתבה כך אף שלא רצתה.", "a": ["קונפורמיות", "ציות", "הפנמה", "פיזור אחריות"], "e": "איש לא הורה לה."}, {"l": 1, "s": "אחות מבצעת הוראה של רופא בכיר אף שיש לה ספק.", "a": ["ציות", "קונפורמיות", "טיפוח", "הזדהות"], "e": "הוראה מסמכות."}, {"l": 2, "s": "אחרי יום משעמם דנה בוחרת סרט אקשן.", "a": ["ניהול מצב רוח: פוטנציאל עוררות", "טיפוח", "קשר פארא-חברתי", "התרצות"], "e": "מעלה עוררות."}, {"l": 2, "s": "אדם חוגר חגורה כי הוא באמת מבין שהיא מצילה, גם כשאין שוטרים.", "a": ["הפנמה", "התרצות", "הזדהות", "ציות"], "e": "נשאר בלי פיקוח."}, {"l": 3, "s": "רוצים לעודד בדיקות מוקדמות בקרב קהל שלא מתעניין בנושא.", "a": ["סיפור אישי שמעורר רגש", "טבלאות מחקר ארוכות", "הפחדה קיצונית ביותר", "מסר בלי מקור"], "e": "קהל לא מעוניין מושפע מרגש."}, {"l": 3, "s": "מועמד לעבודה מזכיר בעצמו פער בקורות החיים ומסביר אותו.", "a": ["גניבת הרעם", "בומרנג", "הסחה", "טשטוש השפעה"], "e": "ממסגר ראשון."}, {"l": 4, "s": "מציגים אחרונים, וההחלטה מתקבלת מיד.", "a": ["לנצל את אפקט האחרונות", "לוותר על הסיום", "לדאוג לראשונות בלבד", "להרחיב את טווח הדחייה"], "e": "המסר טרי."}, {"l": 4, "s": "רוצים לשכנע קהל שמתנגד מאוד.", "a": ["להתחיל מעמדה בטווח שהוא מוכן לשקול", "לפתוח בדרישה הקיצונית", "להגיד שאין ברירה", "לשלוח רק טקסט ארוך"], "e": "כדי לא ליצור בומרנג."}, {"l": 5, "s": "בטלוויזיה: \"ועוד לא אמרנו, סט סכינים במתנה!\"", "a": ["זה עוד לא הכול", "רגל בדלת", "טפיל רעיל", "אזהרה מראש"], "e": "בונוסים לפני ההחלטה."}, {"l": 5, "s": "ההורים אסרו, והנער רוצה את זה עוד יותר.", "a": ["עכבה פסיכולוגית", "הפנמה", "הזדהות", "טשטוש השפעה"], "e": "איום על חופש הבחירה."}, {"l": 6, "s": "רוצים לבדוק הטיה שאנשים לא יודו בה בשאלון.", "a": ["מדד חבוי", "שאלון גלוי נוסף", "ראיון קבוצתי", "סקר טלפוני"], "e": "לא סומכים על הדיווח."}, {"l": 6, "s": "הרבה אנשים \"בעד\" ספורט אבל לא מתאמנים.", "a": ["לבדוק גם כוונה, נורמות ושליטה נתפסת", "להסיק שאין להם עמדה", "למדוד רק עמדה כללית", "להתעלם"], "e": "תיאוריית ההתנהגות המתוכננת."}];
+const ORDER=[{"h": "פירמידת מאסלו, מהבסיס", "i": ["פיזיולוגיים", "ביטחון", "שייכות ואהבה", "הערכה", "הגשמה עצמית"], "n": "קודם הבסיסיים."}, {"h": "שימושים וסיפוקים", "i": ["צרכים", "ציפיות מהמדיה", "בחירה וחשיפה", "סיפוק"], "n": "ולפעמים גם תוצאות לא מתוכננות."}, {"h": "מעומק שטחי לעמוק", "i": ["התרצות", "הזדהות", "הפנמה"], "n": "קלמן, 1961."}, {"h": "התנהגות מתוכננת", "i": ["עמדה, נורמות ושליטה נתפסת", "כוונה", "התנהגות"], "n": "הכוונה היא החוליה באמצע."}];
+const MX=[{"t": "ארבעה מחקרים", "l": 1, "h": ["חוקר", "מה בדק", "ממצא"], "r": [["אש", "קונפורמיות", "כ-75% לפחות פעם"], ["מילגרם", "ציות", "כ-65% עד הסוף"], ["זימברדו", "מצב ותפקיד", "הופסק אחרי 6 ימים"], ["לטנה ודרלי", "צופה מהצד", "85% מול 31%"]]}, {"t": "זוגות שמתבלבלים", "l": 0, "h": ["מושג", "מול", "ההבדל"], "r": [["קונפורמיות", "ציות", "קבוצה בלי הוראה מול הוראה מסמכות"], ["גניבת הרעם", "גניבת הברק", "חשיפה מול חשיפה ומסגור התוקף"], ["רגל בדלת", "דלת בפרצוף", "קטן ואז גדול מול גדול ואז קטן"], ["שימושים וסיפוקים", "טיפוח", "קהל בוחר מול קהל מושפע"], ["מדד גלוי", "מדד חבוי", "שואלים מול מודדים בלי לסמוך על הדיווח"]]}];
+const CARDS=[{"l": 1, "f": "קונפורמיות", "b": "שינוי דעה או התנהגות כדי להתאים לקבוצה.", "x": ""}, {"l": 1, "f": "ציות", "b": "ביצוע הוראה של דמות סמכות.", "x": ""}, {"l": 1, "f": "מצב סוכן", "b": "אני רק מבצע, האחריות על אחר.", "x": ""}, {"l": 1, "f": "פיזור אחריות", "b": "מישהו אחר יעזור.", "x": ""}, {"l": 1, "f": "בורות פלורליסטית", "b": "האחרים רגועים, אז אין חירום.", "x": ""}, {"l": 1, "f": "שימושים וסיפוקים", "b": "קהל פעיל שבוחר מדיה לפי צרכים.", "x": ""}, {"l": 2, "f": "קשר פארא-חברתי", "b": "קשר רגשי מדומה לדמות תקשורתית.", "x": ""}, {"l": 2, "f": "חשיפה סלקטיבית", "b": "בחירת התוכן שישפר את מצב הרוח.", "x": ""}, {"l": 2, "f": "טיפוח", "b": "חשיפה ממושכת מעצבת תמונת מציאות.", "x": ""}, {"l": 2, "f": "תסמונת העולם האכזרי", "b": "העולם נראה מסוכן יותר משהוא.", "x": ""}, {"l": 2, "f": "התרצות", "b": "שינוי שטחי בגלל שכר ועונש.", "x": ""}, {"l": 2, "f": "הזדהות", "b": "שינוי מתוך רצון להידמות.", "x": ""}, {"l": 2, "f": "הפנמה", "b": "העמדה הופכת לחלק מהערכים.", "x": ""}, {"l": 3, "f": "מומחיות נתפסת", "b": "הקהל חושב שהמקור מומחה.", "x": ""}, {"l": 3, "f": "טשטוש השפעה", "b": "שוכחים את המקור וזוכרים את המסר.", "x": ""}, {"l": 3, "f": "אפקט ההילה", "b": "יפה, אז כנראה גם טוב ואמין.", "x": ""}, {"l": 3, "f": "מסר דו צדדי", "b": "מציג גם טיעוני נגד ומפריך.", "x": ""}, {"l": 3, "f": "גניבת הרעם", "b": "לחשוף בעצמי מידע שלילי ראשון.", "x": ""}, {"l": 4, "f": "גניבת הברק", "b": "חשיפה עצמית ועוד מסגור התוקף.", "x": ""}, {"l": 4, "f": "אפקט הראשונות", "b": "הראשון ממסגר ונזכר.", "x": ""}, {"l": 4, "f": "אפקט האחרונות", "b": "האחרון טרי בזיכרון.", "x": ""}, {"l": 4, "f": "טווח דחייה", "b": "עמדות שנפסלות על הסף.", "x": ""}, {"l": 4, "f": "בומרנג", "b": "המסר מחזק את העמדה ההפוכה.", "x": ""}, {"l": 4, "f": "פער בין-דורי", "b": "התקופה המעצבת קובעת, לא הגיל.", "x": ""}, {"l": 5, "f": "רגל בדלת", "b": "בקשה קטנה ואז גדולה.", "x": ""}, {"l": 5, "f": "דלת בפרצוף", "b": "בקשה מוגזמת ואז סבירה.", "x": ""}, {"l": 5, "f": "כדור נמוך", "b": "עלויות מתגלות אחרי ההתחייבות.", "x": ""}, {"l": 5, "f": "טפיל רעיל", "b": "מסר נגד שנצמד למסר המקורי.", "x": ""}, {"l": 5, "f": "עכבה פסיכולוגית", "b": "התנגדות לאיום על חופש הבחירה.", "x": ""}, {"l": 5, "f": "דיסוננס קוגניטיבי", "b": "אי-נוחות מסתירה בין עמדה להתנהגות.", "x": ""}, {"l": 5, "f": "עמדה אמביוולנטית", "b": "המרכיבים מושכים לכיוונים שונים.", "x": ""}, {"l": 6, "f": "תיאוריית ההתנהגות המתוכננת", "b": "עמדה + נורמות + שליטה ← כוונה ← התנהגות.", "x": ""}, {"l": 6, "f": "מדדים חבויים", "b": "שרירי פנים, IAT, סקירות מוח.", "x": ""}, {"l": 6, "f": "IAT", "b": "מהירות חיבור קבוצה למילים טובות או רעות.", "x": ""}, {"l": 6, "f": "נוירומרקטינג", "b": "בדיקת תגובת המוח לפרסומות.", "x": ""}];
+const CH=[{"id": "map", "l": 0, "t": "לפני שיוצאים לדרך", "sub": "מפת הקורס", "intro": "", "st": [{"h": "שישה שיעורים, שלושה סיפורים", "d": "", "parts": ["<ol><li><b>איך אחרים משפיעים עלינו</b> (שיעור 1).</li><li><b>למה אנחנו פונים למדיה, ומה היא עושה לנו</b> (שיעורים 1–2).</li><li><b>שכנוע, עמדות והתנהגות</b> (שיעורים 2–6).</li></ol><p>בכל פרק הפתקים קצרים, באמצע יש שאלות קטנות ובסוף בדיקה. אחר כך מתאמנים בזירה.</p>"]}]}, {"id": "p1", "l": 1, "t": "מי משפיע עלינו?", "sub": "שיעור 1 · אש, מילגרם, זימברדו, לטנה ודרלי, שימושים וסיפוקים", "intro": "", "st": [{"h": "ארבעה סוגי השפעה", "d": "", "parts": ["<div class=\"tbl\"><table><thead><tr><th>מושג</th><th>במשפט</th><th>מחקר</th></tr></thead><tbody><tr><td>קונפורמיות</td><td>משנה כדי להתאים לקבוצה, בלי שביקשו</td><td>אש</td></tr><tr><td>ציות</td><td>מבצע הוראה של סמכות</td><td>מילגרם</td></tr><tr><td>המצב והתפקיד</td><td>הסביבה והתפקיד משנים התנהגות</td><td>זימברדו</td></tr><tr><td>הצופה מהצד</td><td>כשיש אחרים, פחות עוזרים</td><td>לטנה ודרלי</td></tr></tbody></table></div>"]}, {"h": "אש (1951)", "d": "", "parts": ["<p>נבדק אחד בין משתפי פעולה שעונים בכוונה תשובה שגויה על אורך קווים. <b>כ-75%</b> הלכו אחרי הקבוצה לפחות פעם אחת. ההשפעה עולה עד <b>שלושה</b> אנשים, ו<b>בעל ברית אחד</b> מוריד אותה בכ-80%.</p><p>למה נכנעו: <b>עיוות בתפיסה</b> (באמת ראו אחרת), <b>בשיפוט</b> (כנראה אני טועה), <b>בפעולה</b> (לא רוצה עימות, הסיבה הנפוצה ביותר).</p>"]}, {"h": "מילגרם (1961)", "d": "", "parts": ["<p>\"מורה\" נותן ל\"תלמיד\" מכות חשמל (לא אמיתיות) בעוצמה עולה. <b>כ-65%</b> הגיעו לעוצמה הגבוהה ביותר. <b>מצב סוכן</b>: אני רק מבצע, האחריות לא עליי.</p><p>הציות יורד כשהקורבן קרוב, כשהסמכות רחוקה (טלפון) או פחות רצינית, וכשעוד אדם מסרב.</p><p>ביקורת: לא אתי, ייתכן שלא כולם האמינו, והנסיין לחץ מעבר לתסריט. בשחזור חלקי (2009) הממצאים היו דומים.</p>"]}, {"h": "זימברדו (1971)", "d": "", "parts": ["<p>24 גברים יציבים חולקו באקראי לסוהרים ולאסירים בכלא מדומה בסטנפורד. ההתעללות החלה מהר, והניסוי הופסק אחרי <b>6 ימים</b> במקום שבועיים. מסקנתו: <b>המצב והתפקיד</b>, לא האופי.</p><p>ביקורת: אתיקה, זימברדו היה בעצמו \"מנהל הכלא\", הסוהרים קיבלו הכוונה, והשחזור של ה-BBC (2002) לא הצליח.</p>"]}, {"h": "אפקט הצופה מהצד (1968)", "d": "", "parts": ["<p>הרקע: רצח קיטי ג'נובזה. לטנה ודרלי מצאו שנוכחות אחרים <b>מפחיתה</b> עזרה:</p><div class=\"tbl\"><table><thead><tr><th>ניסוי</th><th>לבד</th><th>עם אחרים</th></tr></thead><tbody><tr><td>התקף אפילפטי</td><td>85%</td><td>31%</td></tr><tr><td>עשן בחדר</td><td>75%</td><td>38%</td></tr><tr><td>חוקרת נופלת</td><td>70%</td><td>40%</td></tr></tbody></table></div><p><b>פיזור אחריות</b>: מישהו אחר יעזור. <b>בורות פלורליסטית</b>: כולם רגועים, אז זה לא חירום.</p>"]}, {"h": "שימושים וסיפוקים", "d": "", "parts": ["<p>קאץ, בלומלר וגורביץ' (1974): לא \"מה המדיה עושה לאנשים\" אלא <b>\"מה אנשים עושים עם המדיה\"</b>. השרשרת: צרכים ← ציפיות ← בחירת מדיה ← סיפוק (ולפעמים תוצאות לא מתוכננות).</p><p>הנחות: קהל <b>פעיל</b> ורציונלי, מודע לצרכיו, המדיה <b>מתחרה</b> על הקשב, ו<b>אין שיפוט ערכי</b> של התוכן. ביקורת: הרבה צריכה היא מהרגל.</p>"]}, {"h": "חמשת הצרכים", "d": "", "parts": ["<p>ממחקר בישראל (קאץ, גורביץ' והאס, 1973):</p><div class=\"tbl\"><table><thead><tr><th>צורך</th><th>המשפט</th><th>דוגמה</th></tr></thead><tbody><tr><td>קוגניטיבי</td><td>אני רוצה להבין</td><td>חדשות, ויקיפדיה</td></tr><tr><td>רגשי-אסתטי</td><td>אני רוצה להרגיש</td><td>מוזיקה, דרמה</td></tr><tr><td>אינטגרטיבי-אישי</td><td>לחזק את עצמי</td><td>מודלים לחיקוי</td></tr><tr><td>אינטגרטיבי-חברתי</td><td>להשתייך</td><td>סדרה שכולם מדברים עליה</td></tr><tr><td>בריחה</td><td>להתנתק</td><td>בינג', גלילה</td></tr></tbody></table></div>"]}, {"h": "בקצרה", "d": "", "parts": ["<p>לחץ <b>מקבוצה</b> (אש) או <b>מסמכות</b> (מילגרם) מזיז אנשים; <b>מתנגד אחד</b> מחליש אותו; המצב משפיע (זימברדו, בזהירות); יותר צופים, פחות אחריות. ובתקשורת: <b>הקהל פעיל</b> ובוחר לפי צרכים.</p>"]}]}, {"id": "p2", "l": 2, "t": "צרכים, מצב רוח, טיפוח ועמדות", "sub": "שיעור 2 · מאסלו, צילמן, גרבנר, קלמן", "intro": "", "st": [{"h": "מאסלו והגישה ההומניסטית", "d": "maslow", "parts": ["<p>האדם מסוגל לבחור, לצמוח ולהגשים את עצמו (מאסלו ורוג'רס). קודם הצרכים הבסיסיים, אם כי הם יכולים לפעול גם במקביל. חוקרי שימושים וסיפוקים לקחו מכאן את מיון הצרכים.</p><p><b>קשר פארא-חברתי</b>: קשר רגשי מדומה לדמות שלא מכירה אותנו, למשל יוטיובר שמרגיש כמו חבר.</p>"]}, {"h": "מניעי חסך ומניעי גדילה", "d": "", "parts": ["<div class=\"tbl\"><table><thead><tr><th></th><th>חסך</th><th>גדילה</th></tr></thead><tbody><tr><td>מה הם</td><td>ממלאים משהו שחסר</td><td>מוסיפים משמעות</td></tr><tr><td>הסיפוק</td><td>בעיקר מבחוץ</td><td>מהאדם עצמו</td></tr><tr><td>בין אנשים</td><td>דומים אצל כולם</td><td>שונים</td></tr><tr><td>במדיה</td><td>חדשות כדי להרגיש בטוח</td><td>תיעודי מסקרנות</td></tr></tbody></table></div>"]}, {"h": "ניהול מצב הרוח", "d": "", "parts": ["<p>צילמן ובראיינט (1985): בוחרים מדיה כדי <b>לשפר או לשמר מצב רוח</b>. הבסיס: דיסוננס, הפער בין איך שאני מרגיש לאיך שאני רוצה להרגיש. <b>חשיפה סלקטיבית</b>: בוחרים את מה שיעשה לנו הכי טוב.</p><p>בניגוד לשימושים וסיפוקים, כאן יש <b>צורך אחד</b>. בשתיהן הקהל פעיל. ולא תמיד בוחרים את ההפך: אנשים עצובים צורכים גם תוכן עצוב.</p>"]}, {"h": "ארבעת הממדים", "d": "", "parts": ["<div class=\"tbl\"><table><thead><tr><th>ממד</th><th>השאלה</th><th>דוגמה</th></tr></thead><tbody><tr><td>פוטנציאל עוררות</td><td>מלהיב או מרגיע?</td><td>משועמם בוחר מותחן</td></tr><tr><td>ערכיות הדונית</td><td>נעים או לא?</td><td>ברוח רעה בוחרים קומדיה</td></tr><tr><td>קרבה סמנטית</td><td>דומה למה שמעיק?</td><td>אחרי פרידה נמנעים מסרט על פרידה</td></tr><tr><td>פוטנציאל קליטה</td><td>כמה סוחף?</td><td>תוכן סוחף עוצר טחינת מחשבות</td></tr></tbody></table></div>"]}, {"h": "טיפוח (גרבנר)", "d": "", "parts": ["<p>חשיפה ממושכת <b>מטפחת תפיסת עולם</b> שדומה למסך ולא למציאות, כמו מים על אבן. <b>צופים כבדים</b> מושפעים יותר. <b>תסמונת העולם האכזרי</b>: העולם נראה מסוכן יותר משהוא.</p><p>זה פועל דרך <b>היוריסטיקות</b>: מה שראינו הרבה <b>נגיש</b> ונראה נפוץ. וכאן, בניגוד לקודמות, הקהל <b>לא</b> בוחר אלא מושפע.</p>"]}, {"h": "מהו שכנוע ומהי עמדה", "d": "", "parts": ["<p><b>שכנוע</b>: ניסיון לשנות מחשבות, רגשות או התנהגות כך שהאדם ירגיש שהעמדה שלו. <b>כפייה אינה שכנוע</b>.</p><p><b>עמדה</b>: הערכה חיובית או שלילית. שלושה מרכיבים: <b>קוגניטיבי</b> (חושב), <b>רגשי</b> (מרגיש), <b>התנהגותי</b> (עושה), והם לא חייבים להתאים.</p><p>חמשת תפקידי העמדה: סדר וארגון, תועלת, הגנה על האגו, ביטוי ערכים וצורך חברתי.</p>"]}, {"h": "קלמן: שלוש דרגות שינוי", "d": "", "parts": ["<div class=\"tbl\"><table><thead><tr><th></th><th>התרצות</th><th>הזדהות</th><th>הפנמה</th></tr></thead><tbody><tr><td>כוח הסוכן</td><td>שכר ועונש</td><td>משיכה והערצה</td><td>אמינות ומומחיות</td></tr><tr><td>מתי תתבטא</td><td>תחת השגחה</td><td>כל עוד רוצים להידמות</td><td>בכל מצב רלוונטי</td></tr><tr><td>עומק</td><td>שטחי</td><td>בינוני</td><td>עמוק</td></tr><tr><td>דוגמה</td><td>מאט ליד מצלמה</td><td>טבעוני בגלל מפורסם</td><td>מאט כי זה מציל חיים</td></tr></tbody></table></div>"]}, {"h": "ארבעת מרכיבי השכנוע", "d": "four", "parts": ["<p><b>מי</b> (סוכן), <b>מה</b> (מסר), <b>איך</b> (ערוץ), <b>למי</b> (קהל).</p><p>כדי לשנות את המרכיב הקוגניטיבי משתמשים בטיעונים, ואת הרגשי בסיפורים ותמונות.</p>"]}, {"h": "בקצרה", "d": "", "parts": ["<p>מאסלו; חסך וגדילה; <b>ניהול מצב רוח</b> עם ארבעה ממדים; <b>טיפוח</b> והעולם האכזרי; עמדה בשלושה מרכיבים; <b>התרצות, הזדהות, הפנמה</b>; מי, מה, איך, למי.</p>"]}]}, {"id": "p3", "l": 3, "t": "שכנוע: מי משכנע ומה אומרים", "sub": "שיעור 3 · מקור המסר ותוכן המסר", "intro": "", "st": [{"h": "סומכים או מחבבים", "d": "", "parts": ["<p>את מקור המסר אנחנו שופטים יחד עם המסר. שתי דרכים: <b>אמינות ומומחיות</b> (סומכים) או <b>אטרקטיביות</b> (מחבבים).</p><p><b>מומחיות נתפסת</b>: מספיק שהקהל חושב שהוא מומחה. גם <b>סמכות</b> (אפילו חליפה) ו<b>סגנון דיבור</b> בטוח ושוטף משכנעים.</p>"]}, {"h": "כשנראה שאין לו אינטרס", "d": "", "parts": ["<p><b>ללא כוונת שכנוע</b>: לקוח אחר שמשבח את הסוכנות משכנע יותר מהמוכר. הסלפי מהאוסקר 2014 היה בעצם פרסומת.</p><p><b>עמדה נגד האינטרס האישי</b>: \"אל תקנה את היקר\" קונה אמון מיד.</p>"]}, {"h": "טשטוש השפעה", "d": "", "parts": ["<p><b>Sleeper effect</b>: עם הזמן שוכחים <b>מי אמר</b> וזוכרים רק <b>מה נאמר</b>, ואז גם מסר ממקור מפוקפק משפיע. יש ניתוק בין המסר למקור.</p>"]}, {"h": "אטרקטיביות", "d": "", "parts": ["<p><b>משיכה פיזית</b> יוצרת \"הילה\": מייחסים לאנשים יפים גם תכונות טובות אחרות. <b>דמיון</b>: \"אחד משלנו\" נתפס כמבין אותנו, ולכן פוליטיקאים הולכים לשוק.</p>"]}, {"h": "היגיון, רגש והפחדה", "d": "", "parts": ["<p>בדרך כלל <b>סיפור אישי</b> משכנע יותר מנתונים, אבל קהל מעוניין ומעמיק מגיב טוב לטיעונים.</p><p><b>הפחדה</b> (תשדיר החרצית, 1964) עובדת כשהנושא רלוונטי והאיום נתפס גדול. חזקה מדי: הקהל מסתכל הצידה.</p>"]}, {"h": "פער עמדות", "d": "", "parts": ["<p>קל יותר לשכנע כשהפער קטן. ליברמן וצ'יקן (1992): <b>מסר מתון</b> משכנע גם מהדיוט. <b>מסר קיצוני</b> מצליח רק כשהוא מגיע <b>ממומחה</b> <b>ולשומע יש עניין</b>.</p>"]}, {"h": "צד אחד או שניים", "d": "", "parts": ["<p>הובלנד (1949): למי שכבר מסכים מספיק מסר <b>חד-צדדי</b>. למתנגד עדיף <b>דו-צדדי</b>, שמראה ששמעת אותו ועונה לו.</p>"]}, {"h": "גניבת הרעם", "d": "", "parts": ["<p>לחשוף בעצמי מידע שלילי <b>לפני</b> היריב (עורך דין שמקדים את התביעה, וויליאמס 1993). זה עובד בגלל <b>מסגור</b>: מי שחושף ראשון קובע איך יבינו, יכול להקטין את הנזק ונתפס כישר.</p>"]}, {"h": "בקצרה", "d": "", "parts": ["<p>מקור: מומחה, סמכותי, בטוח, בלי אינטרס, או מושך ודומה. <b>טשטוש השפעה</b>. מסר: סיפור, הפחדה במידה, פער קטן (קיצוני רק ממומחה לקהל מעוניין), חד או דו צדדי לפי הקהל, <b>גניבת הרעם</b>.</p>"]}]}, {"id": "p4", "l": 4, "t": "מתי, איך ולמי משכנעים", "sub": "שיעור 4 · תזמון, ערוץ וקהל", "intro": "", "st": [{"h": "מי שחושף ראשון", "d": "", "parts": ["<p>הוא שולט ב<b>מסגור</b> ומקבע את הנרטיב, וגם נותן <b>חיסון</b>: כשהיריב יעלה את זה, אלה כבר \"חדשות ישנות\". זה כדאי רק כשברור שהצד השני עומד לחשוף.</p>"]}, {"h": "גניבת הברק", "d": "", "parts": ["<p>גניבת <b>הרעם</b>: חושפים את המידע. גניבת <b>הברק</b>: חושפים וגם <b>ממסגרים את התוקף</b> (\"הם תוקפים רק כדי להפיל אותי\").</p>"]}, {"h": "ראשונות מול אחרונות", "d": "", "parts": ["<p>\"יואב\" ו\"אורן\" מתוארים באותן תכונות בסדר הפוך. יואב, שמתחיל ב\"אינטליגנטי\", מחובב יותר: <b>אפקט הראשונות</b>.</p><p>מילר וקמפבל (1959):</p><div class=\"tbl\"><table><thead><tr><th>השאלה</th><th>עדיף ראשון</th><th>עדיף אחרון</th></tr></thead><tbody><tr><td>מרווח בין המסרים</td><td>קצר</td><td>ארוך</td></tr><tr><td>מתי מחליטים</td><td>רחוק מהמסרים</td><td>מיד אחרי האחרון</td></tr></tbody></table></div>"]}, {"h": "ערוץ ההעברה", "d": "", "parts": ["<ul><li><b>בעל פה</b> עדיף על כתב (שומעים ביטחון ורגש).</li><li><b>התנסות פעילה</b> עדיפה על קבלה סבילה.</li><li><b>השפעה אישית</b> חזקה מתקשורת המונים, וזה כוחו של פרסום ויראלי.</li></ul>"]}, {"h": "טווחי קבלה ודחייה", "d": "ranges", "parts": ["<p>שריף והובלנד (1961): העמדה הקיימת היא <b>עוגן</b>, וכל מסר נמדד לפיה. הוא נופל בטווח <b>הקבלה</b>, <b>אי-ההתחייבות</b> או <b>הדחייה</b>.</p>"]}, {"h": "בומרנג", "d": "", "parts": ["<p>מסר עמוק בטווח הדחייה לא רק נכשל אלא <b>מחזק את העמדה ההפוכה</b>. זה קורה גם כשמאיימים על חופש הבחירה: \"אין לך ברירה\".</p>"]}, {"h": "גיל", "d": "", "parts": ["<p><b>מחזור החיים</b>: עם הגיל הדעות שמרניות ונוקשות יותר. <b>פער בין-דורי</b>: מה שקובע הוא הסביבה בשנים המעצבות (20–30), לא הגיל עצמו.</p>"]}, {"h": "בקצרה", "d": "", "parts": ["<p>ראשון ממסגר ומחסן; תזמון לפי מרווח ומועד ההחלטה; בעל פה, פעיל, אישי; עוגן ושלושה טווחים; בומרנג; מחזור חיים או דור.</p>"]}]}, {"id": "p5", "l": 5, "t": "תחבולות, התנגדות ודיסוננס", "sub": "שיעור 5 · ועמדות מול התנהגות", "intro": "", "st": [{"h": "מי שנוטה לנתח", "d": "", "parts": ["<p>מי שנוטה לחשוב לעומק מקשיב <b>לטיעונים</b>; קשה לשכנע אותו, אבל השינוי <b>נשאר</b>. מי שפחות מנתח מושפע מ<b>דברים שוליים</b> (מראה, טון); קל לשכנע אותו, אבל זה לא מחזיק.</p>"]}, {"h": "חמש תחבולות", "d": "", "parts": ["<div class=\"tbl\"><table><thead><tr><th>תחבולה</th><th>איך זה עובד</th></tr></thead><tbody><tr><td>הסחה</td><td>\"300 סנט, כלומר 3 דולר, מציאה\": עסוקים בחישוב</td></tr><tr><td>רגל בדלת</td><td>בקשה קטנה ואז גדולה: רוצים להיות עקביים</td></tr><tr><td>דלת בפרצוף</td><td>בקשה מוגזמת ואז הסבירה</td></tr><tr><td>כדור נמוך</td><td>הצעה מפתה, ואחרי ההתחייבות מתגלות עלויות</td></tr><tr><td>זה עוד לא הכול</td><td>מוסיפים בונוסים לפני ההחלטה</td></tr></tbody></table></div>"]}, {"h": "איך מתנגדים", "d": "", "parts": ["<ul><li><b>קריאת תיגר על אמונות</b>: ניסיון לשכנע גורם לבנות טיעונים, והאמונה מתחזקת.</li><li><b>פסיכולוגיה הפוכה</b>: \"Don't vote\".</li><li><b>טפיל רעיל</b>: מצמידים למסר מסר נגד (איש המרלבורו גוסס).</li></ul>"]}, {"h": "עוד שלוש דרכים", "d": "", "parts": ["<ul><li><b>עכבה פסיכולוגית</b> (Reactance): איום על הבחירה מעורר התנגדות. \"אתה חופשי לסרב\" מוריד מגננות.</li><li><b>אזהרה מראש</b>: מכינים טיעוני נגד.</li><li><b>הימנעות סלקטיבית</b>: מעבירים ערוץ.</li></ul>"]}, {"h": "עמדה לא תמיד נהיית מעשה", "d": "", "parts": ["<p>מודל <b>ABC</b>: Affect (רגש), Behavior (התנהגות), Cognition (ידע). אפשר להיות נגד זיהום ולהמשיך לנהוג. כשהמחשבה והרגש מתנגשים, זו <b>עמדה אמביוולנטית</b>.</p>"]}, {"h": "דיסוננס קוגניטיבי", "d": "diss", "parts": ["<p>פסטינגר: פער בין מה שאני חושב למה שאני עושה מרגיש לא נעים, אז <b>משנים התנהגות</b> או <b>מוצאים הצדקה</b>.</p><p>פסטינגר וקרלסמית' (1959): שיקרו שמשימה משעממת מעניינת. מי שקיבל <b>20 דולר</b> נשאר בדעתו; מי שקיבל <b>דולר</b> שכנע את עצמו שהיה מעניין.</p>"]}, {"h": "בקצרה", "d": "", "parts": ["<p>מנתחים ושוליים; הסחה, רגל בדלת, דלת בפרצוף, כדור נמוך, עוד לא הכול; תיגר, הפוכה, טפיל, עכבה, אזהרה, הימנעות; ABC; <b>בלי הצדקה חיצונית משנים עמדה</b>.</p>"]}]}, {"id": "p6", "l": 6, "t": "מתי עמדות מנבאות התנהגות, ואיך מודדים", "sub": "שיעור 6 · ויקר, התנהגות מתוכננת, IAT, נוירומרקטינג", "intro": "", "st": [{"h": "ויקר (1969)", "d": "", "parts": ["<p>סקירת מחקרים רבים: עמדות מוצהרות <b>כמעט אינן מנבאות</b> התנהגות. לכן השאלה היא לא \"האם\" אלא <b>\"מתי\"</b>.</p>"]}, {"h": "שלושה תנאים", "d": "", "parts": ["<ol><li><b>השפעות אחרות קטנות</b>: בלי לחץ חברתי (טוקבק אנונימי, קלפי).</li><li><b>העמדה ספציפית</b>: לא \"איכות הסביבה\" אלא \"נסיעה באוטובוס\".</li><li><b>העמדה חזקה</b>: יציבה, עולה מהר ומבוססת על התנסות.</li></ol>"]}, {"h": "התנהגות מתוכננת", "d": "tpb", "parts": ["<p>Ajzen & Fishbein (1977 במצגת): בין עמדה להתנהגות יש <b>כוונה</b>, ושלושה דברים יוצרים אותה. גם אז ייתכן פער.</p>"]}, {"h": "גלויים וחבויים", "d": "", "parts": ["<p><b>מדדים גלויים</b>: שאלון וראיון. הבעיה: מסתירים עמדות לא מקובלות, או לא מודעים להן. <b>מדדים חבויים</b> לא סומכים על הדיווח.</p><p><b>שרירי פנים</b> (Petty & Cacioppo, 1981): חיישנים מראים כיוון ועוצמה. אובייקטיבי וקשה לזייף, אבל יקר וגס.</p>"]}, {"h": "IAT", "d": "", "parts": ["<p><b>מבחן האסוציאציות המרומזות</b> מודד כמה מהר מחברים קבוצה למילים חיוביות או שליליות, וחושף הטיות סמויות. חסרונות: <b>לא מנבא טוב התנהגות</b> ו<b>לא יציב</b>.</p>"]}, {"h": "נוירומרקטינג", "d": "", "parts": ["<p>בודקים תגובות מוח וגוף לפרסומת (מבט, רגש, מעורבות). הכלים <b>לא גורמים</b> לאהוב מוצר, רק בודקים תגובה. <b>הומור</b> עוזר לזכור.</p><p><b>קולה ופפסי</b>: בטעימה עיוורת רבים העדיפו פפסי, אבל כמותג העדיפו קולה. המותג משנה העדפה.</p>"]}, {"h": "בקצרה", "d": "", "parts": ["<p>ויקר; שלושה תנאים (<b>לחץ קטן, ספציפית, חזקה</b>); כוונה = עמדה + נורמות + שליטה נתפסת; גלויים מול חבויים: פנים, IAT, מוח.</p>"]}]}];
+const QB=[{"l": 1, "s": 0, "q": "סטודנט משנה את תשובתו כי כל הקבוצה ענתה אחרת, אף שאיש לא ביקש. מה זה?", "a": ["קונפורמיות", "ציות", "פיזור אחריות", "הפנמה"], "e": "ציות מחייב הוראה מסמכות."}, {"l": 1, "s": 1, "q": "בניסוי אש, מה הוריד את הקונפורמיות בכ-80%?", "a": ["אדם אחד שחושב כמו הנבדק", "תשלום", "קבוצה גדולה יותר", "קווים ברורים יותר"], "e": "בעל ברית אחד מספיק."}, {"l": 1, "s": 1, "q": "\"ידעתי שאני צודק, פשוט לא רציתי ריב.\" איזה עיוות?", "a": ["בפעולה", "בתפיסה", "בשיפוט", "בזיכרון"], "e": "זו הסיבה הנפוצה ביותר."}, {"l": 1, "s": 2, "q": "מה צפוי להוריד ציות בניסוי מילגרם?", "a": ["הוראות בטלפון", "נסיין רשמי יותר", "קורבן רחוק יותר", "מקום יוקרתי"], "e": "מרחק מהסמכות מחליש אותה."}, {"l": 1, "s": 3, "q": "איזו ביקורת נכונה על ניסוי הכלא?", "a": ["הסוהרים קיבלו הכוונה, והחוקר היה חלק מהניסוי", "לא היה שום תפקיד", "הנבדקים ידעו שאין כלא", "הוא שוחזר בהצלחה מלאה"], "e": "לכן קשה לטעון שההתנהגות הייתה ספונטנית."}, {"l": 1, "s": 4, "q": "ברחוב הומה אדם נופל וכולם ממשיכים, כל אחד בטוח שמישהו כבר התקשר. מה זה?", "a": ["פיזור אחריות", "ציות", "קונפורמיות מתוך הוראה", "הגנה על האגו"], "e": "ככל שיש יותר צופים, פחות אחריות אישית."}, {"l": 1, "s": 4, "q": "כולם מסתכלים זה על זה, רואים פרצופים רגועים ומסיקים שאין סכנה. מה זה?", "a": ["בורות פלורליסטית", "מצב סוכן", "טשטוש השפעה", "טיפוח"], "e": "קוראים את המצב דרך תגובות האחרים."}, {"l": 1, "s": 5, "q": "מה השאלה שמובילה את שימושים וסיפוקים?", "a": ["מה אנשים עושים עם המדיה", "מה המדיה עושה לאנשים", "מי הבעלים של המדיה", "איך אוסרים תוכן"], "e": "הקהל פעיל."}, {"l": 1, "s": 6, "q": "צופה בריאליטי כדי שיהיה על מה לדבר בעבודה. איזה צורך?", "a": ["אינטגרטיבי-חברתי", "קוגניטיבי", "אינטגרטיבי-אישי", "בריחה"], "e": "שייכות ונושאי שיחה."}, {"l": 1, "s": 6, "q": "גולל בלי מטרה כדי לשכוח את היום. איזה צורך?", "a": ["בריחה והפגת מתח", "קוגניטיבי", "רגשי-אסתטי", "אינטגרטיבי-חברתי"], "e": "התנתקות."}, {"l": 2, "s": 0, "q": "צופה מרגיש שמגישת פודקאסט היא חברה קרובה, אף שאינה מכירה אותו. מה זה?", "a": ["קשר פארא-חברתי", "הפנמה", "טיפוח", "חשיפה סלקטיבית"], "e": "קשר מדומה חד-צדדי."}, {"l": 2, "s": 1, "q": "מה מאפיין מניעי גדילה?", "a": ["מוסיפים משמעות ושונים מאדם לאדם", "חיוניים לקיום", "זהים אצל כולם", "מסופקים רק מבחוץ"], "e": "חסך ממלא מה שחסר."}, {"l": 2, "s": 2, "q": "במה ניהול מצב הרוח שונה משימושים וסיפוקים?", "a": ["הוא מתמקד בצורך אחד: ויסות רגשי", "בו הקהל פסיבי", "הוא מדבר רק על חדשות", "הוא של גרבנר"], "e": "בשתיהן הקהל פעיל."}, {"l": 2, "s": 3, "q": "אחרי פיטורים, אבי נמנע מסדרה על משרד שמפטרים בו. איזה ממד?", "a": ["קרבה סמנטית", "פוטנציאל עוררות", "פוטנציאל קליטה", "נגישות"], "e": "נמנעים ממה שמזכיר את הבעיה."}, {"l": 2, "s": 3, "q": "אישה לחוצה בוחרת מוזיקה שקטה. איזה ממד?", "a": ["פוטנציאל עוררות", "קרבה סמנטית", "ערכיות מוסרית", "פוטנציאל תקשורתי"], "e": "מחפשים איזון בעוררות."}, {"l": 2, "s": 4, "q": "צופה כבד בסדרות פשע בטוח שהרחוב מסוכן מאוד. איזו תיאוריה?", "a": ["טיפוח", "ניהול מצב רוח", "שימושים וסיפוקים", "התנהגות מתוכננת"], "e": "תסמונת העולם האכזרי."}, {"l": 2, "s": 5, "q": "מה אינו שכנוע?", "a": ["כפייה", "שינוי מחשבה", "שינוי רגש", "שינוי התנהגות מרצון"], "e": "בכפייה העמדה לא באמת משתנה."}, {"l": 2, "s": 6, "q": "עובד מגיע בזמן רק כשהמנהל נוכח. איזה תהליך?", "a": ["התרצות", "הזדהות", "הפנמה", "אמביוולנטיות"], "e": "מתקיים רק תחת השגחה."}, {"l": 2, "s": 6, "q": "נער מתחיל להתאמן כי הספורטאי שהוא מעריץ מתאמן.", "a": ["הזדהות", "התרצות", "הפנמה", "ציות"], "e": "רצון להידמות."}, {"l": 2, "s": 7, "q": "\"למי?\" הוא איזה מרכיב בשכנוע?", "a": ["קהל היעד", "סוכן ההשפעה", "ערוץ", "תוכן המסר"], "e": "מי, מה, איך, למי."}, {"l": 3, "s": 0, "q": "שחקן בחלוק לבן ממליץ על משחת שיניים. מה פועל?", "a": ["מומחיות נתפסת", "טשטוש השפעה", "דמיון", "מסר דו צדדי"], "e": "מספיק שנתפס כמומחה."}, {"l": 3, "s": 1, "q": "מוכר אומר: \"הזול מספיק לך\". למה הוא משכנע?", "a": ["הוא טוען נגד האינטרס שלו", "בגלל משיכה פיזית", "בגלל הפחדה", "בגלל חזרה"], "e": "נתפס כישר."}, {"l": 3, "s": 2, "q": "אחרי חודש זוכרים את השמועה ושוכחים שהגיעה מאתר מפוקפק.", "a": ["טשטוש השפעה", "גניבת הרעם", "בומרנג", "אפקט הראשונות"], "e": "המסר מתנתק מהמקור."}, {"l": 3, "s": 3, "q": "פוליטיקאי אוכל בשוק כדי להיראות \"אחד משלנו\".", "a": ["דמיון", "סמכות", "מומחיות", "הפחדה"], "e": "דומה לנו, אז מבין אותנו."}, {"l": 3, "s": 4, "q": "מתי הפחדה עלולה להיכשל?", "a": ["כשהיא חזקה מדי והקהל מסתכל הצידה", "כשהנושא רלוונטי", "כשהאיום נתפס ממשי", "תמיד היא מצליחה"], "e": "יש לה גבול."}, {"l": 3, "s": 5, "q": "מתי מסר קיצוני משכנע?", "a": ["ממומחה, לקהל שמעוניין בנושא", "מהדיוט לקהל אדיש", "תמיד", "רק בכתב"], "e": "ליברמן וצ'יקן."}, {"l": 3, "s": 6, "q": "מול קהל שמתנגד לעמדתך, מה עדיף?", "a": ["מסר דו צדדי", "מסר חד צדדי", "להתעלם מטענותיו", "\"אין לכם ברירה\""], "e": "מראה ששמעת ועונה."}, {"l": 3, "s": 7, "q": "חברה מפרסמת בעצמה תקלה לפני שעיתונאי יחשוף אותה.", "a": ["גניבת הרעם", "דלת בפרצוף", "טפיל רעיל", "הימנעות סלקטיבית"], "e": "מי שחושף ראשון ממסגר."}, {"l": 4, "s": 0, "q": "מתי לא כדאי לחשוף מידע שלילי מראש?", "a": ["כשהצד השני כלל לא התכוון לחשוף", "כשהוא עומד לחשוף", "כשרוצים למסגר", "כשרוצים לחסן"], "e": "אחרת חשפת את עצמך לחינם."}, {"l": 4, "s": 1, "q": "\"יפרסמו נגדי דבר, רק כדי להפיל אותי. וזה מה שקרה באמת.\"", "a": ["גניבת הברק", "גניבת הרעם בלבד", "כדור נמוך", "בומרנג"], "e": "חשיפה ועוד מסגור התוקף."}, {"l": 4, "s": 2, "q": "שני נאומים ברצף, ההצבעה בעוד שבוע. מתי עדיף לדבר?", "a": ["ראשון", "אחרון", "אין הבדל", "לא לדבר"], "e": "אפקט הראשונות."}, {"l": 4, "s": 2, "q": "בין הנאומים שבוע, ומצביעים מיד אחרי השני. מתי עדיף?", "a": ["אחרון", "ראשון", "אין הבדל", "באמצע"], "e": "המסר האחרון טרי."}, {"l": 4, "s": 3, "q": "מה בדרך כלל הכי משכנע?", "a": ["המלצה אישית של חבר", "שלט ברחוב", "מודעה כתובה", "פרסומת שרואים בסבילות"], "e": "השפעה אישית."}, {"l": 4, "s": 4, "q": "מהו העוגן לפי שריף והובלנד?", "a": ["העמדה שכבר יש לאדם", "הדובר", "הערוץ", "המסר האחרון"], "e": "כל מסר נמדד לפיה."}, {"l": 4, "s": 5, "q": "קמפיין אגרסיבי \"אתם חייבים!\" גרם לאנשים להתבצר.", "a": ["בומרנג", "טשטוש השפעה", "הפנמה", "רגל בדלת"], "e": "איום על החופש."}, {"l": 4, "s": 6, "q": "\"דור שגדל בשנות ה-60 חושב אחרת בגלל התקופה.\" איזה הסבר?", "a": ["פער בין-דורי", "מחזור החיים", "טיפוח", "צורך בקוגניציה"], "e": "התקופה המעצבת."}, {"l": 5, "s": 0, "q": "מה נכון לגבי מי שנוטה לנתח?", "a": ["קשה יותר לשכנע, אבל השינוי יציב", "קל לשכנע והשינוי יציב", "מושפע בעיקר ממראה", "לא ניתן לשכנע"], "e": "עיבוד עמוק נשאר."}, {"l": 5, "s": 1, "q": "קודם ביקשו לחתום על עצומה, אחר כך לתלות שלט גדול בחצר.", "a": ["רגל בדלת", "דלת בפרצוף", "כדור נמוך", "הסחה"], "e": "מקטן לגדול."}, {"l": 5, "s": 1, "q": "ביקש 1,000 ש\"ח, סורב, ואז ביקש 100.", "a": ["דלת בפרצוף", "רגל בדלת", "כדור נמוך", "זה עוד לא הכול"], "e": "מגדול לקטן."}, {"l": 5, "s": 1, "q": "סגרו על מחיר, ואז התברר שיש דמי טיפול והובלה.", "a": ["כדור נמוך", "הסחה", "דלת בפרצוף", "טפיל רעיל"], "e": "אחרי ההתחייבות קשה לסגת."}, {"l": 5, "s": 2, "q": "כרזה לוקחת את הדמות מפרסומת ומראה אותה סובלת מהמוצר.", "a": ["טפיל רעיל", "פסיכולוגיה הפוכה", "אזהרה מראש", "הסחה"], "e": "מסר נגד נצמד למסר."}, {"l": 5, "s": 3, "q": "איזה משפט מקטין עכבה פסיכולוגית?", "a": ["\"אבל אתה חופשי לסרב\"", "\"אין לך ברירה\"", "\"אתה חייב\"", "\"כולם כבר עשו, תעשה\""], "e": "מחזיר את תחושת הבחירה."}, {"l": 5, "s": 4, "q": "\"אני יודע שסוכר מזיק, אבל אוהב עוגה.\"", "a": ["עמדה אמביוולנטית", "הפנמה", "מדד חבוי", "טשטוש"], "e": "מחשבה מול רגש."}, {"l": 5, "s": 5, "q": "למה מי שקיבל דולר שינה את דעתו על המשימה?", "a": ["לא הייתה לו הצדקה חיצונית לשקר", "הדולר היה שכר גדול", "אמרו לו לשנות", "המשימה השתנתה"], "e": "דיסוננס קוגניטיבי."}, {"l": 6, "s": 0, "q": "מה מצא ויקר?", "a": ["עמדות מוצהרות כמעט אינן מנבאות התנהגות", "עמדות תמיד מנבאות", "אין דבר כזה עמדה", "רק ילדים לא עקביים"], "e": "לכן שואלים מתי."}, {"l": 6, "s": 1, "q": "איזו שאלה תנבא טוב יותר נסיעה באוטובוס?", "a": ["מה דעתך על נסיעה באוטובוס לעבודה?", "מה דעתך על הסביבה?", "אתה אדם טוב?", "מה דעתך על תחבורה בעולם?"], "e": "עמדה ספציפית."}, {"l": 6, "s": 2, "q": "\"כל החברים שלי רצים, וגם ממני מצפים.\" איזה רכיב?", "a": ["נורמות סובייקטיביות", "שליטה נתפסת", "עמדה כלפי ההתנהגות", "התנהגות"], "e": "הלחץ החברתי הנתפס."}, {"l": 6, "s": 2, "q": "\"אין לי זמן וכסף למכון.\" איזה רכיב?", "a": ["שליטה נתפסת", "נורמות סובייקטיביות", "עמדה", "מדד גלוי"], "e": "כמה קל או קשה לבצע."}, {"l": 6, "s": 3, "q": "מה החיסרון של מדידת שרירי פנים?", "a": ["ציוד יקר, ולא מבחינה בניואנסים", "קל לזייף", "תלויה בדיווח", "לא מראה כיוון"], "e": "גסה אבל קשה לזייף."}, {"l": 6, "s": 4, "q": "מה הבעיה ב-IAT?", "a": ["לא יציב ולא מנבא טוב התנהגות", "הוא שאלון גלוי", "דורש ניתוח", "מודד רק מצב רוח"], "e": "חושף הטיות, אך בזהירות."}, {"l": 6, "s": 5, "q": "מה מלמד ניסוי הקולה והפפסי?", "a": ["המותג משפיע על ההעדפה, לא רק הטעם", "כולם מזהים טעם", "פרסום לא משפיע", "שאלון מדויק יותר ממוח"], "e": "בטעימה עיוורת התוצאה שונה."}];
+const app=document.getElementById('app'),bar=document.getElementById('bar'),barIn=document.getElementById('barIn');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let stats=store.get('ps-stats',{ans:0,ok:0,best:0});
+let known=new Set(store.get('ps-known',[]));
+let done=new Set(store.get('ps-done',[]));
+let pos=store.get('ps-pos',{});
+const saveStats=()=>store.set('ps-stats',stats);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cardKey=c=>c.l+':'+c.f;
+function setBar(h){if(!h){bar.hidden=true;barIn.innerHTML='';return}bar.hidden=false;barIn.innerHTML=h}
+function topbar(title,meta){return `<div class="top"><button class="back" data-go="home">→ בית</button><div class="ttl">${title}</div><div class="meta">${meta||''}</div></div>`}
+function tally(ok){stats.ans++;if(ok)stats.ok++;saveStats()}
+const COL=l=>l?'t'+l:'ink';
+function chColor(c){return COL(c.l)}
+
+/* ---------- HOME ---------- */
+function home(){
+  setBar('');
+  const acc=stats.ans?Math.round(100*stats.ok/stats.ans)+'%':'–';
+  app.innerHTML=`<div class="hero"><div class="tag">פסיכולוגיה של התקשורת · שיעורים 1–6</div>
+  <h1>פסיכולוגיה של התקשורת,<br>צעד אחר צעד</h1>
+  <p>מאש ומילגרם ועד IAT, בפתקים קצרים עם שאלות בדרך. אחר כך מתאמנים עד שזה יושב.</p></div>
+  <div class="bites">${Object.keys(LES).map(l=>`<span style="--c:var(--t${l})">${l}. ${LES[l]}</span>`).join('')}</div>
+  <div class="stats"><div><b>${CH.filter(c=>done.has(c.id)).length}/${CH.length}</b><span>פרקים</span></div><div><b>${stats.ans}</b><span>תשובות</span></div><div><b>${acc}</b><span>דיוק</span></div><div><b>${stats.best}</b><span>רצף שיא</span></div></div>
+  <h2 class="hand big2">מסע הלימוד</h2>
+  <p class="note" style="margin-top:0">עוברים לפי הסדר. כל פתק הוא רעיון אחד, ובכל כמה פתקים יש שאלה קטנה.</p>
+  <div class="trail">${CH.map((c,i)=>{const d=done.has(c.id),nx=!d&&CH.findIndex(x=>!done.has(x.id))===i;return `<button class="stop ${d?'done':''} ${nx?'next':''}" data-go="learn/${c.id}" style="--tc:var(--${chColor(c)})"><span class="dot">${d?'✓':i}</span><span class="tx"><small>${c.sub}</small><b>${c.t}</b>${nx?`<em>${pos[c.id]?'המשך מאיפה שעצרת ←':'התחל כאן ←'}</em>`:''}</span></button>`}).join('')}</div>
+  <h2 class="hand big2">זירת האימון</h2>
+  <div class="tiles">
+   <button class="tile wide" data-go="play/exam"><span class="k">סימולציה</span><span class="n">סימולציה: 25 שאלות</span><span class="d">25 שאלות מכל ששת השיעורים, עם הסבר אחרי כל תשובה.</span></button>
+   <button class="tile" data-go="play/mix"><span class="k">אתגר</span><span class="n">מיקס מהיר</span><span class="d">12 שאלות סיווג ויישום. כמה ברצף?</span></button>
+   <button class="tile" data-go="cards"><span class="k">שינון</span><span class="n">כרטיסיות</span><span class="d">${CARDS.length} מושגים עם הסבר ודוגמה</span></button>
+   <button class="tile" data-go="matrix"><span class="k">טבלאות</span><span class="n">הסתר וגלה</span><span class="d">מחקרים וזוגות שמתבלבלים</span></button>
+   <button class="tile" data-go="play/life"><span class="k">יישום</span><span class="n">מהחיים</span><span class="d">מקרים קטנים: מה קורה כאן?</span></button>
+   <button class="tile" data-go="order"><span class="k">רצפים</span><span class="n">סדר נכון</span><span class="d">מאסלו, קלמן ועוד</span></button>
+   ${GAMES.map(g=>`<button class="tile" data-go="play/g-${g.id}" style="border-top:4px solid var(--${COL(g.l)})"><span class="k">סיווג · ${g.k}</span><span class="n">${g.t}</span><span class="d">${g.d}</span></button>`).join('')}
+  </div>
+  <p class="note">טיפ: בשאלת מקרה, זהו קודם את המילה המכרעת: הוראה, קבוצה, פיקוח, הערצה או הרגל.</p>`;
+}
+
+/* ---------- LEARN ---------- */
+const flowV=(items)=>`<div class="flow">${items.map((it,i)=>`${i?'<div class="arr">↓</div>':''}<div class="fb_"><b>${it[0]}</b>${it[1]?`<span>${it[1]}</span>`:''}</div>`).join('')}</div>`;
+const chain=(xs,note)=>`<div class="chain">${xs.map((x,i)=>`${i?'<i>←</i>':''}<span>${x}</span>`).join('')}</div>${note?`<div class="loop">${note}</div>`:''}`;
+const DG={
+ maslow:()=>flowV([['הגשמה עצמית',''],['הערכה',''],['שייכות ואהבה',''],['ביטחון',''],['פיזיולוגיים','']]),
+ four:()=>`<div class="tr4"><div><b>מי?</b>סוכן ההשפעה</div><div><b>מה?</b>תוכן המסר</div><div><b>איך?</b>ערוץ</div><div><b>למי?</b>קהל היעד</div></div>`,
+ ranges:()=>flowV([['טווח קבלה','קרוב לעמדה שלי'],['אי-התחייבות','לא בעד ולא נגד'],['טווח דחייה','נפסל על הסף']]),
+ diss:()=>chain(['מעשה שסותר עמדה','אי-נוחות','הצדקה או שינוי']),
+ tpb:()=>`<div class="tr4"><div><b>עמדה</b>אני בעד כושר</div><div><b>נורמות</b>השכנים רצים</div><div><b>שליטה נתפסת</b>אני יכול</div><div><b>←</b><i>כוונה ← התנהגות</i></div></div>`
+};
+function pinAll(a){return shuffle(a.map((t,i)=>({t,i})))}
+let usedQ=new Set();
+function pickQ(l,n,lo,hi){const ok=i=>QB[i].l===l&&!usedQ.has(i);let pool=QB.map((q,i)=>i).filter(i=>ok(i)&&(hi===undefined||(QB[i].s>lo&&QB[i].s<=hi)));if(hi!==undefined&&!pool.length)pool=QB.map((q,i)=>i).filter(i=>ok(i)&&QB[i].s<=hi);const r=shuffle(pool).slice(0,n);r.forEach(i=>usedQ.add(i));return r.map(i=>QB[i])}
+function checkHTML(q,label){const qi=QB.indexOf(q);return `<div class="chk" data-qi="${qi}"><div class="chk-h">${label||'עצור ובדוק'}</div><p>${esc(q.q)}</p><div class="opts">${pinAll(q.a).map(o=>`<button class="opt" data-ci="${o.i}">${esc(o.t)}</button>`).join('')}</div><div class="chk-fb"></div></div>`}
+let LS=null;
+function buildSteps(c){
+  usedQ=new Set();const S=[];let last=-1;
+  if(c.intro)S.push({k:'st',h:c.t,html:c.intro});
+  c.st.forEach((s,i)=>{
+    const sum=s.h==='בקצרה';
+    s.parts.forEach((p,j)=>S.push({k:'st',si:i,h:s.h,sum,html:(j===0&&s.d&&DG[s.d]?`<div class="diag">${DG[s.d]()}</div>`:'')+p,part:s.parts.length>1?`${j+1}/${s.parts.length}`:''}));
+    if(c.l&&i%2===1&&!sum&&i<c.st.length-1){const q=pickQ(c.l,1,last,i)[0];last=i;if(q)S.push({k:'chk',q,label:'עצור ובדוק'})}
+  });
+  if(c.l){pickQ(c.l,3).forEach((q,i)=>S.push({k:'chk',q,label:`בדוק את עצמך · ${i+1}/5`}));
+    shuffle(LIFE.filter(x=>x.l===c.l)).slice(0,2).forEach((x,i)=>{const q={q:x.s,a:x.a,e:x.e,l:-1};QB.push(q);S.push({k:'chk',q,label:`מהחיים · ${i+4}/5`})})}
+  S.push({k:'end'});return S;
+}
+function learn(id){
+  const ci=CH.findIndex(c=>c.id===id);if(ci<0)return home();
+  if(!LS||LS.id!==id){const c=CH[ci];LS={id,ci,c,steps:buildSteps(c),i:Math.min(pos[id]||0,999),right:0,tried:0};if(LS.i>=LS.steps.length-1)LS.i=0}
+  drawStep();
+}
+function drawStep(){
+  const {c,ci,steps,i}=LS,s=steps[i],tc=chColor(c),n=steps.length;
+  pos[c.id]=i;store.set('ps-pos',pos);
+  let body='';
+  if(s.k==='st')body=`<section class="st bite ${s.sum?'sum':''}"><div class="tape"></div>${s.part?`<span class="part">${s.part}</span>`:''}<h2 class="hand">${s.h}</h2>${s.html}</section>`;
+  else if(s.k==='chk')body=checkHTML(s.q,s.label);
+  else{const nx=CH[ci+1];body=`<section class="st bite endc"><div class="tape"></div><div class="big">🎉</div><h2 class="hand">סיימת את הפרק!</h2>${LS.tried?`<p>ענית נכון על <b>${LS.right}</b> מתוך <b>${LS.tried}</b> שאלות בפרק.</p>`:''}${nx?`<p class="note">הפרק הבא: <b>${nx.t}</b></p>`:'<p>עברת את כל המסע. עכשיו לסימולציה!</p>'}</section>`;
+    done.add(c.id);store.set('ps-done',[...done]);}
+  app.innerHTML=`<div class="chap" style="--tc:var(--${tc})">`+topbar(c.l?`שיעור ${c.l} · ${LES[c.l]}`:c.t,`${i+1}/${n}`)+
+   `<div class="segs">${steps.map((x,j)=>`<i class="${j<i?'on':j===i?'cur':''} ${x.k==='chk'?'q':''}"></i>`).join('')}</div>${body}</div>`;
+  const last=i===n-1,nx=CH[ci+1];
+  setBar(`<button class="btn" data-lprev="1" ${i===0?'disabled':''}>→ הקודם</button>`+(last?(nx?`<button class="btn pri" data-go="learn/${nx.id}">לפרק הבא ←</button>`:`<button class="btn pri" data-go="play/exam">לסימולציה ←</button>`):`<button class="btn pri" data-lnext2="1">${s.k==='chk'?'הבא ←':'המשך ←'}</button>`));
+  window.scrollTo(0,0);
+}
+
+/* ---------- MC ENGINE ---------- */
+function mkGame(g,o){return{tag:g.t+' · '+g.k,p:o.s,opts:g.cats.map((t,i)=>({k:i,txt:t})),ok:o.c,e:o.w,l:g.l}}
+function mkLife(o){return{tag:'מהחיים · שיעור '+o.l,p:o.s,opts:shuffle(o.a.map((t,i)=>({k:i,txt:t}))),ok:0,e:o.e,l:o.l}}
+function mkQB(o){return{tag:'שיעור '+o.l+' · '+LES[o.l],p:o.q,opts:shuffle(o.a.map((t,i)=>({k:i,txt:t}))),ok:0,e:o.e,l:o.l}}
+const KIND={mix:'מיקס מהיר',life:'מהחיים',exam:'סימולציה'};
+GAMES.forEach(g=>KIND['g-'+g.id]=g.t);
+function gen(k){
+  if(k.startsWith('g-')){const g=GAMES.find(x=>'g-'+x.id===k);return shuffle(g.items).slice(0,10).map(o=>mkGame(g,o))}
+  if(k==='life')return shuffle(LIFE).slice(0,10).map(mkLife);
+  if(k==='exam'){const base=QB.filter(q=>q.l>0);const per=Object.keys(LES).map(Number).flatMap(l=>shuffle(base.filter(q=>q.l===l)).slice(0,5));return shuffle(per).slice(0,25).map(mkQB)}
+  const pool=GAMES.flatMap(g=>g.items.map(o=>mkGame(g,o)));
+  return shuffle([...shuffle(pool).slice(0,8),...shuffle(LIFE).slice(0,4).map(mkLife)]);
+}
+let R=null;
+function play(k){R={k,qs:gen(k),i:0,score:0,streak:0,top:0,answered:false};drawQ()}
+function drawQ(){
+  if(R.i>=R.qs.length)return endRound();
+  const q=R.qs[R.i];R.answered=false;
+  app.innerHTML=`<div style="--tc:var(--${COL(q.l)})">`+topbar(KIND[R.k],`${R.i+1}/${R.qs.length}`)+
+   `<div class="prog"><i style="width:${100*R.i/R.qs.length}%"></i></div>
+   <div class="card" id="qc" style="border-top:4px solid var(--${COL(q.l)})"><span class="tag">${esc(q.tag)}</span><p class="prompt">${esc(q.p)}</p>
+   <div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o.txt)}</button>`).join('')}</div>
+   <div id="fb"></div></div>
+   <p class="streak">רצף: <b>${R.streak}</b> · ניקוד: <b>${R.score}</b></p></div>`;
+  setBar(`<button class="btn pri" id="nx" disabled>הבא ←</button>`);
+  window.scrollTo(0,0);
+}
+function answer(j){
+  if(R.answered)return;R.answered=true;
+  const q=R.qs[R.i],pick=q.opts[j],good=pick.k===q.ok;
+  document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(q.opts[x].k===q.ok)b.classList.add('ok');else if(x===j)b.classList.add('no')});
+  if(good){R.score++;R.streak++;R.top=Math.max(R.top,R.streak);if(R.streak>stats.best)stats.best=R.streak}else R.streak=0;
+  tally(good);
+  const right=q.opts.find(o=>o.k===q.ok).txt;
+  const msg=good?(R.streak>=5?`נכון! רצף של ${R.streak} 🔥`:'נכון!'):`לא נכון. התשובה הנכונה: ${right}`;
+  const fb=document.getElementById('fb');fb.innerHTML=`<div class="fb ${good?'ok':'no'}"><b>${esc(msg)}</b>${esc(q.e||'')}</div>`;
+  document.querySelector('.streak').innerHTML=`רצף: <b>${R.streak}</b> · ניקוד: <b>${R.score}</b>`;
+  const nx=document.getElementById('nx');nx.disabled=false;nx.textContent=R.i+1>=R.qs.length?'לתוצאות ←':'הבא ←';
+  requestAnimationFrame(()=>fb.scrollIntoView({block:'nearest',behavior:'smooth'}));
+}
+function endRound(){
+  const n=R.qs.length,p=Math.round(100*R.score/n);
+  const line=p>=90?'שולט בחומר. ככה נכנסים למבחן.':p>=70?'טוב מאוד. עוד סבב או שניים ואתה שם.':p>=50?'בדרך הנכונה. כדאי לחזור לכרטיסיות ולטבלאות.':'שווה לחזור לחלקים ולכרטיסיות, ואז לנסות שוב.';
+  const extra=R.k==='exam'?`<p>בציון של 100: <b>${R.score*4}</b>.</p>`:'';
+  app.innerHTML=topbar(KIND[R.k])+`<div class="card end"><div class="big">${R.score}/${n}</div><p>${line}</p>${extra}<p>הרצף הכי ארוך בסבב: <b>${R.top}</b> · שיא כללי: <b>${stats.best}</b></p></div>`;
+  setBar(`<button class="btn" data-go="home">לבית</button><button class="btn pri" data-again="1">סבב נוסף</button>`);
+  window.scrollTo(0,0);
+}
+
+/* ---------- CARDS ---------- */
+let C={les:0,onlyNew:false,deck:[],i:0,flip:false};
+function cardsInit(){C.deck=shuffle(CARDS.filter(c=>(!C.les||c.l===C.les)&&(!C.onlyNew||!known.has(cardKey(c)))));C.i=0;C.flip=false;drawCard()}
+function drawCard(){
+  const chips=`<div class="chips">${[0,...Object.keys(LES).map(Number)].map(l=>`<button class="chip ${C.les===l?'on':''}" data-les="${l}">${l?'שיעור '+l:'הכל'}</button>`).join('')}<button class="chip ${C.onlyNew?'on':''}" data-onlynew="1">רק מה שעוד לא יודע</button></div>`;
+  if(!C.deck.length||C.i>=C.deck.length){
+    app.innerHTML=topbar('כרטיסיות',`${known.size}/${CARDS.length} יודע`)+chips+`<div class="card end"><div class="big">✓</div><p>${C.deck.length?'סיימת את החפיסה.':'אין כרטיסים בסינון הזה. כל הכבוד!'}</p></div>`;
+    setBar(`<button class="btn" data-go="home">לבית</button><button class="btn pri" data-reshuffle="1">ערבב מחדש</button>`);return;
+  }
+  const c=C.deck[C.i],k=known.has(cardKey(c));
+  const body=C.flip?`<div class="b">${esc(c.b)}</div>${c.x?`<div class="x"><b>דוגמה:</b> ${esc(c.x)}</div>`:''}`:`<div class="f">${esc(c.f)}</div><div class="hint">נסה להסביר לעצמך בקול, ואז הקש להפוך</div>`;
+  app.innerHTML=topbar('כרטיסיות',`${C.i+1}/${C.deck.length}`)+chips+`<div class="card flash ${k?'known':''}" id="flash" style="border-top:4px solid var(--t${c.l})"><span class="lsn">שיעור ${c.l} · ${LES[c.l]}</span>${body}</div><p class="note">״יודע״ שומר את הכרטיס כמשונן. ״עוד פעם״ מחזיר אותו לסוף החפיסה.</p>`;
+  setBar(C.flip?`<button class="btn" data-again-card="1">עוד פעם ↺</button><button class="btn pri" data-know="1">יודע ✓</button>`:`<button class="btn pri" data-flip="1">הפוך כרטיס</button>`);
+}
+
+/* ---------- ORDER ---------- */
+let O={deck:[],i:0,ans:[],pool:[],checked:false};
+function orderInit(){O.deck=shuffle(ORDER);O.i=0;orderSet()}
+function orderSet(){const s=O.deck[O.i];O.ans=[];let p;do{p=shuffle(s.i.map((_,j)=>j))}while(s.i.length>1&&p.every((v,j)=>v===j));O.pool=p;O.checked=false;orderDraw()}
+function orderDraw(){
+  const s=O.deck[O.i],good=O.ans.every((j,n)=>j===n);
+  app.innerHTML=topbar('סדר נכון',`${O.i+1}/${O.deck.length}`)+`<div class="card"><span class="tag">הקש על הפריטים לפי הסדר</span><p class="prompt">${esc(s.h)}</p>
+  <div class="seq">${O.ans.length?O.ans.map((j,n)=>`<button class="it ${O.checked?(j===n?'ok':'no'):''}" data-un="${n}" ${O.checked?'disabled':''}><span class="no_">${n+1}</span>${esc(s.i[j])}</button>`).join(''):'<div class="empty">התשובה שלך תיבנה כאן</div>'}</div>
+  <div class="pool">${O.pool.map(j=>`<button class="it" data-in="${j}">${esc(s.i[j])}</button>`).join('')}</div>
+  ${O.checked?`<div class="fb ${good?'ok':'no'}"><b>${good?'מושלם!':'הסדר הנכון:'}</b>${good?'':s.i.map((t,n)=>`${n+1}. ${esc(t)}`).join('<br>')+'<br>'}${esc(s.n)}</div>`:''}</div>`;
+  setBar(O.checked?`<button class="btn" data-oretry="1">שוב</button><button class="btn pri" data-onext="1">הבא ←</button>`:`<button class="btn" data-oreset="1">איפוס</button><button class="btn pri" data-ocheck="1" ${O.pool.length?'disabled':''}>בדיקה</button>`);
+}
+
+/* ---------- TABLES ---------- */
+let M={t:0,hide:true,rev:new Set()};
+function matrixDraw(){
+  const T=MX[M.t];
+  app.innerHTML=`<div style="--tc:var(--t${T.l})">`+topbar('טבלאות לשינון',`${M.t+1}/${MX.length}`)+`<div class="chips">${MX.map((x,i)=>`<button class="chip ${M.t===i?'on':''}" data-mt="${i}">${x.t}</button>`).join('')}</div>
+  <div class="chips"><button class="chip ${M.hide?'on':''}" data-mh="1">מצב שינון</button><button class="chip ${!M.hide?'on':''}" data-mh="0">הכל גלוי</button></div>
+  <p class="note" style="margin-top:0">${M.hide?'נסה להיזכר בכל תא, ורק אז הקש עליו כדי לגלות.':'קרא שורה אחרי שורה.'}</p>
+  <div class="mx2">${T.r.map((r,i)=>`<div class="mxr" style="border-inline-start:4px solid var(--t${T.l})"><h3>${esc(r[0])}</h3>${r.slice(1).map((v,j)=>{const key=i+':'+j,h=M.hide&&!M.rev.has(key);return `<button class="cellb ${h?'h':''}" data-cell="${key}"><small>${esc(T.h[j+1])}</small><span>${esc(v)}</span></button>`}).join('')}</div>`).join('')}</div></div>`;
+  setBar(`<button class="btn" data-mreset="1">הסתר הכל</button><button class="btn pri" data-mnext="1">טבלה הבאה ←</button>`);
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  if(h.startsWith('play/'))play(h.slice(5));
+  else if(h.startsWith('learn/')){learn(h.split('/')[1]);return}
+  else if(h==='cards')cardsInit();
+  else if(h==='order')orderInit();
+  else if(h==='matrix')matrixDraw();
+  else home();
+  window.scrollTo(0,0);
+}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,#flash');if(!b)return;const d=b.dataset;
+  if(d.go)return go(d.go);
+  if(d.ci!==undefined){const box=b.closest('.chk');if(box.dataset.done)return;box.dataset.done=1;const q=QB[+box.dataset.qi],ok=+d.ci===0;
+    box.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.ci===0)o.classList.add('ok');else if(o===b)o.classList.add('no')});
+    if(LS){LS.tried++;if(ok)LS.right++}tally(ok);const f=box.querySelector('.chk-fb');f.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'נכון!':'לא נכון. התשובה הנכונה: '+esc(q.a[0])}</b>${esc(q.e)}</div>`;requestAnimationFrame(()=>f.scrollIntoView({block:'nearest',behavior:'smooth'}));return}
+  if(d.lprev){if(LS.i>0){LS.i--;drawStep()}return}
+  if(d.lnext2){if(LS.i<LS.steps.length-1){LS.i++;drawStep()}return}
+  if(d.again)return play(R.k);
+  if(d.o!==undefined)return answer(+d.o);
+  if(b.id==='nx'){R.i++;return drawQ()}
+  if(d.les!==undefined){C.les=+d.les;return cardsInit()}
+  if(d.onlynew){C.onlyNew=!C.onlyNew;return cardsInit()}
+  if(b.id==='flash'||d.flip){C.flip=!C.flip;return drawCard()}
+  if(d.know){known.add(cardKey(C.deck[C.i]));store.set('ps-known',[...known]);C.i++;C.flip=false;return drawCard()}
+  if(d.againCard){C.deck.push(C.deck[C.i]);C.i++;C.flip=false;return drawCard()}
+  if(d.reshuffle)return cardsInit();
+  if(d.in!==undefined){const j=+d.in;O.pool=O.pool.filter(x=>x!==j);O.ans.push(j);return orderDraw()}
+  if(d.un!==undefined){const j=O.ans.splice(+d.un,1)[0];O.pool.push(j);return orderDraw()}
+  if(d.oreset){O.pool=O.pool.concat(O.ans);O.ans=[];return orderDraw()}
+  if(d.ocheck){O.checked=true;tally(O.ans.every((j,n)=>j===n));return orderDraw()}
+  if(d.oretry)return orderSet();
+  if(d.onext){O.i=(O.i+1)%O.deck.length;orderSet();return window.scrollTo(0,0)}
+  if(d.mt!==undefined){M.t=+d.mt;M.rev.clear();return matrixDraw()}
+  if(d.mnext){M.t=(M.t+1)%MX.length;M.rev.clear();matrixDraw();return window.scrollTo(0,0)}
+  if(d.mh!==undefined){M.hide=d.mh==='1';M.rev.clear();return matrixDraw()}
+  if(d.cell){if(M.hide){M.rev.has(d.cell)?M.rev.delete(d.cell):M.rev.add(d.cell);b.classList.toggle('h',!M.rev.has(d.cell))}return}
+  if(d.mreset){M.hide=true;M.rev.clear();return matrixDraw()}
+});
+route();
+
+</script>
+
+</body></html>
