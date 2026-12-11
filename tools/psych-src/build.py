@@ -48,7 +48,7 @@ os.makedirs('psych/summary', exist_ok=True); open('psych/summary/index.html', 'w
 p = 'psych/index.html'; s = open(p).read()
 if 'href="summary/"' not in s:
     a = '<a class="card" href="lesson-1/">'; assert s.count(a) == 1
-    s = s.replace(a, '<a class="card" href="summary/"><span class="k"><span>★</span><b>לקרוא</b></span><h3>הסיכום המלא</h3><p><strong>כל הקורס ברצף</strong>, שיעורים 1 עד 6.</p><span class="arr">←</span></a>' + a)
+    s = s.replace(a, '<a class="card" href="summary/"><span class="k"><span>00</span><b>לקרוא</b></span><h3>הסיכום המלא</h3><p><strong>כל הקורס ברצף</strong>, שיעורים 1 עד 6.</p><span class="arr">←</span></a>' + a)
     a = '<a href="files/psych-lesson-1.pdf"'; assert s.count(a) == 1
     s = s.replace(a, '<a href="files/psych-summary.pdf" download="פסיכולוגיה של התקשורת - הסיכום המלא.pdf">הסיכום המלא: כל הקורס<span>PDF ↓</span></a>' + a)
     open(p, 'w').write(s)

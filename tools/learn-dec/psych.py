@@ -168,10 +168,11 @@ MX = [
 ]
 from steps import mk
 CHS = mk(S, tbl, chap)
-assert [len(c['st']) for c in CHS] == [len(c['st']) for c in [MAP, C1, C2, C3, C4, C5, C6]], [len(c['st']) for c in CHS]
+assert [len(c['st']) for c in CHS] == [len(c['st']) + (2 if c is C1 else 0) for c in [MAP, C1, C2, C3, C4, C5, C6]], [len(c['st']) for c in CHS]
 import questions as qz
 _old = [(q['l'], q['s']) for q in QB]
 QB = [{"l": l, "s": s, "q": q, "a": a, "e": e} for l, lst in enumerate([qz.Q1, qz.Q2, qz.Q3, qz.Q4, qz.Q5, qz.Q6], 1) for s, q, a, e in lst]
+_old = [(l, s + 2 if l == 1 else s) for l, s in _old] + [(1, 0), (1, 1), (1, 1)]  # two opening steps on definitions
 assert sorted(_old) == sorted((q['l'], q['s']) for q in QB)
 LIFE = [{"l": l, "s": q, "a": a, "e": e} for l, lst in qz.LIFE.items() for q, a, e in lst]
 assert all(len(set(q['a'])) == 4 for q in QB + LIFE)
