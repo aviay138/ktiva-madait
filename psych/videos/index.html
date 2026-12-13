@@ -34,6 +34,8 @@ button{font:inherit;color:inherit}
 @media(max-width:360px){.top{gap:7px}.arrows{gap:4px}.arrows button{min-width:34px}.back{padding:0 6px}}
 @media(max-height:460px) and (orientation:landscape){.reel{grid-template-columns:minmax(0,1fr) minmax(210px,34%);grid-template-rows:minmax(0,1fr)}.meta{display:grid;align-items:center;border-top:none;border-right:1px solid var(--line)}.kicker{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.zoomin,.zoomout,.sound{position:absolute;z-index:2;inset-inline-start:max(9px,env(safe-area-inset-right));display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #865d78;border-radius:9px;background:#241a26f2;color:#fbf3ec;font-size:21px;cursor:pointer}.zoomin,.zoomout{top:8px}.sound{top:60px}.sound[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}.zoomout{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top))}.fullfeed{grid-template-rows:minmax(0,1fr)}.fullfeed .head,.fullfeed .meta,.fullfeed .zoomin{display:none}.fullfeed .reel{grid-template: minmax(0,1fr) / minmax(0,1fr)}.fullfeed .sound{top:calc(60px + env(safe-area-inset-top))}.fullfeed .zoomout{display:grid}
+.precision[open]{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -44,58 +46,86 @@ button{font:inherit;color:inherit}
 </div></header>
 <main class="feed" id="feed" tabindex="0" aria-label="סרטוני הקורס לפי סדר השיעורים">
 <article class="reel" id="lesson-1" aria-labelledby="title-lesson-1">
-<div class="stage"><video aria-label="מבוא לפסיכולוגיה של התקשורת" controls playsinline preload="metadata"><source src="7-psych-inline-1.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: מבוא לפסיכולוגיה של התקשורת"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
+<div class="stage"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video aria-label="מבוא לפסיכולוגיה של התקשורת" controls controlslist="nofullscreen" playsinline muted loop preload="metadata"><source src="7-psych-inline-1.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: מבוא לפסיכולוגיה של התקשורת"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
 <div class="meta"><div class="info"><p class="kicker"><span>שיעור 1 · <bdi>1/4</bdi></span><span class="hint">גללו לסרטון הבא ↓</span></p><h2 id="title-lesson-1">מבוא לפסיכולוגיה של התקשורת</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>בניסוי מילגרם המשתתפים האמינו שהם נותנים מכות חשמל, אבל האדם בצד השני לא קיבל מכות. נוכחות אחרים יכולה להפחית את הסיכוי שכל אדם יעזור, אבל לא אומרת שאיש לא יתערב.</p></details><div class="links"><a href="../lesson-1/">לסיכום השיעור ←</a><a href="7-psych-inline-1.mp4">פתיחה בנפרד ↗</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-1-he.mp4">הורדה ↓</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
 </article>
 <article class="reel" id="lesson-2" aria-labelledby="title-lesson-2">
-<div class="stage"><video aria-label="פסיכולוגיה ותקשורת" controls playsinline preload="none"><source src="../../3-psych-inline-2.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: פסיכולוגיה ותקשורת"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
+<div class="stage"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video aria-label="פסיכולוגיה ותקשורת" controls controlslist="nofullscreen" playsinline muted loop preload="none"><source src="../../3-psych-inline-2.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: פסיכולוגיה ותקשורת"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
 <div class="meta"><div class="info"><p class="kicker"><span>שיעור 2 · <bdi>2/4</bdi></span><span class="hint">גללו לסרטון הבא ↓</span></p><h2 id="title-lesson-2">פסיכולוגיה ותקשורת</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>תיאוריית הטיפוח עוסקת בהשפעה אפשרית של חשיפה מצטברת לדפוסים חוזרים, לא בהשפעה ודאית של סרטון יחיד. במודל ABC המרכיב ההתנהגותי כולל גם נטייה לפעול, ולא בהכרח פעולה בפועל.</p></details><div class="links"><a href="../lesson-2/">לסיכום השיעור ←</a><a href="../../3-psych-inline-2.mp4">פתיחה בנפרד ↗</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-2-he.mp4">הורדה ↓</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
 </article>
 <article class="reel" id="lesson-6" aria-labelledby="title-lesson-6">
-<div class="stage"><video aria-label="מתי עמדות מנבאות התנהגות ואיך מודדים אותן" controls playsinline preload="none"><source src="../../5-psych-inline-6.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: מתי עמדות מנבאות התנהגות ואיך מודדים אותן"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
+<div class="stage"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video aria-label="מתי עמדות מנבאות התנהגות ואיך מודדים אותן" controls controlslist="nofullscreen" playsinline muted loop preload="none"><source src="../../5-psych-inline-6.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: מתי עמדות מנבאות התנהגות ואיך מודדים אותן"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
 <div class="meta"><div class="info"><p class="kicker"><span>שיעור 6 · <bdi>3/4</bdi></span><span class="hint">גללו לסרטון הבא ↓</span></p><h2 id="title-lesson-6">מתי עמדות מנבאות התנהגות ואיך מודדים אותן</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>שליטה נתפסת היא עד כמה האדם מאמין שהפעולה אפשרית מבחינתו. IAT מודד הבדלים בזמני תגובה, ואינו מודד ישירות עמדה של אדם או מנבא לבדו איך יתנהג.</p></details><div class="links"><a href="../lesson-6/">לסיכום השיעור ←</a><a href="../../5-psych-inline-6.mp4">פתיחה בנפרד ↗</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-6-he.mp4">הורדה ↓</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
 </article>
 <article class="reel" id="summary" aria-labelledby="title-summary">
-<div class="stage"><video aria-label="הקורס כולו בכמה דקות" controls playsinline preload="none"><source src="4-psych-inline-recap.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: הקורס כולו בכמה דקות"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
+<div class="stage"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video aria-label="הקורס כולו בכמה דקות" controls controlslist="nofullscreen" playsinline muted loop preload="none"><source src="4-psych-inline-recap.mp4" type="video/mp4">הדפדפן אינו תומך בניגון הסרטון.</video><button type="button" class="play" aria-label="הפעלת סרטון: הקורס כולו בכמה דקות"><span aria-hidden="true">▶</span> ניגון</button><p class="play-error" hidden>הניגון לא התחיל. אפשר לפתוח את הסרטון בנפרד באמצעות הקישור למטה.</p></div>
 <div class="meta"><div class="info"><p class="kicker"><span>חזרה · שיעורים 1–6 · <bdi>4/4</bdi></span><span class="hint">סוף הגלילה</span></p><h2 id="title-summary">הקורס כולו בכמה דקות</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>חשיפת חיסרון מראש עשויה לחזק אמינות, אבל אינה מבטיחה שכנוע. פער בין עמדה למעשה עשוי לעורר דיסוננס; שינוי עמדה הוא תגובה אפשרית אחת.</p></details><div class="links"><a href="../summary/">לסיכום המלא ←</a><a href="4-psych-inline-recap.mp4">פתיחה בנפרד ↗</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-course-recap-he.mp4">הורדה ↓</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
 </article>
 </main>
+<button type="button" class="zoomout" aria-label="יציאה ממסך מלא">✕</button>
 <script>
 (()=>{
-  const feed=document.getElementById('feed'),prev=document.getElementById('prev'),next=document.getElementById('next');
-  const reels=Array.from(feed.querySelectorAll('.reel'));if(!reels.length)return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');let active=-1,frame=0,first=true;
-  function update(){
-    frame=0;const y=feed.scrollTop;
-    const i=reels.reduce((best,r,n)=>Math.abs(r.offsetTop-feed.offsetTop-y)<Math.abs(reels[best].offsetTop-feed.offsetTop-y)?n:best,0);
-    if(i===active)return;
+  const feed=document.getElementById('feed'),prev=document.getElementById('prev'),next=document.getElementById('next'),exit=document.querySelector('.zoomout');
+  const reels=[...feed.querySelectorAll('.reel')];if(!reels.length)return;
+  const videos=reels.map(r=>r.querySelector('video'));
+  const sounds=reels.map(r=>r.querySelector('.sound'));
+  const plays=reels.map(r=>r.querySelector('.play'));
+  const errors=reels.map(r=>r.querySelector('.play-error'));
+  const zooms=reels.map(r=>r.querySelector('.zoomin'));
+  const observedMuted=videos.map(v=>v.muted);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=-1,frame=0,wantsSound=false,request=0;
+  function showSound(i){
+    const audible=!videos[i].muted&&videos[i].volume>0,b=sounds[i];
+    b.textContent=audible?'🔊':'🔇';b.setAttribute('aria-pressed',String(audible));b.setAttribute('aria-label',audible?'השתקת קול':'הפעלת קול');
+  }
+  function setMuted(i,muted){observedMuted[i]=videos[i].muted=muted;showSound(i)}
+  function start(i,withSound){
+    if(document.hidden||i!==active)return;
+    const seq=++request,v=videos[i];errors[i].hidden=true;setMuted(i,!withSound);
+    v.play().catch(error=>{
+      if(seq!==request||i!==active||document.hidden||error.name==='AbortError')return;
+      if(withSound){setMuted(i,true);return v.play().catch(e=>{if(seq===request&&i===active&&e.name!=='AbortError')plays[i].hidden=false})}
+      plays[i].hidden=false;
+    });
+  }
+  function select(i,force=false){
+    if(i===active&&!force)return;
     active=i;prev.disabled=i===0;next.disabled=i===reels.length-1;
-    for(const [n,r] of reels.entries()){
-      const v=r.querySelector('video');if(n!==i&&!v.paused)v.pause();
-      if(Math.abs(n-i)<=1&&v.preload==='none')v.preload='metadata';
-    }
-    if(!first||location.hash)history.replaceState(null,'','#'+reels[i].id);first=false;
+    videos.forEach((v,j)=>{if(i!==j&&!v.paused)v.pause();if(Math.abs(i-j)<=1&&v.preload==='none')v.preload='metadata'});
+    if(location.hash||i)history.replaceState(null,'','#'+reels[i].id);
+    start(i,wantsSound);
   }
+  function update(){frame=0;if(document.hidden)return;select(Math.max(0,Math.min(reels.length-1,Math.round(feed.scrollTop/(feed.clientHeight||1)))))}
   function schedule(){if(!frame)frame=requestAnimationFrame(update)}
-  function go(i,smooth=true){if(i<0||i>=reels.length)return;feed.scrollTo({top:reels[i].offsetTop-feed.offsetTop,behavior:smooth&&!reduce.matches?'smooth':'instant'});schedule()}
-  for(const r of reels){
-    const v=r.querySelector('video'), b=r.querySelector('.play'), err=r.querySelector('.play-error');
-    b.addEventListener('click',()=>{err.hidden=true;const promise=v.play();if(promise&&promise.catch)promise.catch(()=>{err.hidden=false})});
-    v.addEventListener('playing',()=>{b.hidden=true;err.hidden=true});
-    v.addEventListener('error',()=>{err.hidden=false});
-    v.addEventListener('ended',()=>{b.hidden=false});
+  function go(i,smooth=true){if(i<0||i>=reels.length)return;feed.scrollTo({top:reels[i].offsetTop-reels[0].offsetTop,behavior:smooth&&!reduce.matches?'smooth':'instant'});if(!smooth)select(i);else schedule()}
+  function full(on){
+    if(active<0)return;
+    const idx=active;document.body.classList.toggle('fullfeed',on);
+    go(idx,false);
+    (on?exit:zooms[idx]).focus({preventScroll:true});
   }
+  videos.forEach((v,i)=>{
+    sounds[i].addEventListener('click',()=>{if(i!==active)return;wantsSound=v.muted||v.volume===0;if(wantsSound&&v.volume===0)v.volume=1;start(i,wantsSound)});
+    zooms[i].addEventListener('click',()=>full(true));
+    plays[i].addEventListener('click',()=>{if(i!==active)return;start(i,wantsSound)});
+    v.addEventListener('volumechange',()=>{if(i===active&&v.muted!==observedMuted[i])wantsSound=!v.muted;observedMuted[i]=v.muted;showSound(i)});
+    v.addEventListener('playing',()=>{if(i!==active||document.hidden){v.pause();return}plays[i].hidden=true;errors[i].hidden=true});
+    v.addEventListener('error',()=>{plays[i].hidden=false;errors[i].hidden=false});
+  });
+  exit.addEventListener('click',()=>full(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fullfeed'))full(false)});
   prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);
   feed.addEventListener('scroll',schedule,{passive:true});
-  feed.addEventListener('play',e=>{for(const r of reels){const v=r.querySelector('video');if(v!==e.target&&!v.paused)v.pause()}},true);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const v of feed.querySelectorAll('video'))v.pause()});
   feed.addEventListener('keydown',e=>{
     if(e.target!==feed)return;
     if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(active+1)}
     if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(active-1)}
     if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:reels.length-1)}
   });
-  const openHash=()=>{const i=reels.findIndex(r=>'#'+r.id===location.hash);if(i>=0)go(i,false);else schedule()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){request++;videos.forEach(v=>v.pause())}else select(active<0?0:active,true)});
+  addEventListener('resize',()=>{if(active>=0)go(active,false)});
+  const openHash=()=>{const i=reels.findIndex(r=>'#'+r.id===location.hash);go(i>=0?i:0,false)};
   addEventListener('hashchange',openHash);openHash();
 })();
 </script>
