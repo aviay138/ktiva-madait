@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b151d">
+<title>סרטונים בגלילה · פסיכולוגיה של התקשורת · חדר הלימוד</title>
+<meta name="description" content="סרטוני הסבר קצרים בעברית לפי סיכומי הקורס פסיכולוגיה של התקשורת. גוללים משיעור לשיעור.">
+<link rel="stylesheet" href="../../assets/site.css?v=14">
+<link rel="icon" href="../../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<style>
+:root{color-scheme:dark}
+html,body{height:100%;overflow:hidden;background:#151117;color:#fbf3ec}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;--pink:#ff87b7;--line:#594052;--face:#231a25;line-height:1.35}
+button{font:inherit;color:inherit}
+.head{background:#241a26;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));z-index:2}
+.top{max-width:1130px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.back,.arrows button{display:grid;place-items:center;text-decoration:none;border:1px solid #865d78;border-radius:9px;background:transparent;min-height:44px;padding:0 9px;white-space:nowrap;cursor:pointer;font-size:.83rem}
+.arrows button{min-width:40px;padding:0;font-size:1.15rem}.arrows button:disabled{opacity:.34;cursor:default}
+.arrows{display:flex;gap:6px;direction:ltr}
+.head h1{margin:0;font:700 clamp(26px,5vw,42px)/.98 var(--display);color:var(--pink)}
+.course-line{margin:3px 0 0;font-size:.74rem;color:#e8c8da;line-height:1.2}
+.feed{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;outline-offset:-4px}
+.reel{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.stage{position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#372637 0,#151117 65%)}
+.stage video{height:100%;width:100%;min-height:0;min-width:0;max-width:min(100%,850px);object-fit:contain;display:block;background:#100d13}
+.meta{background:#241a26;border-top:1px solid var(--line);padding:9px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.info{margin:auto;max-width:765px}.kicker{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0;color:var(--pink);font-size:.76rem;font-weight:700}.kicker .hint{color:#dac1d1;font-weight:400;text-align:left}
+.info h2{font:700 clamp(24px,5vw,36px)/1.02 var(--display);margin:2px 0 4px}.links{display:flex;flex-wrap:wrap;gap:7px 15px;font-size:.85rem}.links a{display:inline-flex;align-items:center;min-height:32px;color:#ffe2ee;text-underline-offset:3px}.links span{align-self:center;color:#dac1d1;font-size:.74rem}
+ .precision{font-size:.78rem;color:#ffe2ee;margin:3px 0}.precision summary{cursor:pointer;min-height:28px;display:list-item;align-content:center;text-decoration:underline;text-underline-offset:3px}.precision p{margin:3px 0 7px}.precision[open]{max-height:min(155px,22dvh);overflow:auto}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}.feed:focus-visible{outline-offset:-3px}
+@media(max-width:360px){.top{gap:7px}.arrows{gap:4px}.arrows button{min-width:34px}.back{padding:0 6px}}
+@media(max-height:460px) and (orientation:landscape){.reel{grid-template-columns:minmax(0,1fr) minmax(210px,34%);grid-template-rows:minmax(0,1fr)}.meta{display:grid;align-items:center;border-top:none;border-right:1px solid var(--line)}.kicker{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="head"><div class="top">
+<a class="back" href="../">חזרה לקורס&nbsp; →</a>
+<div><h1>סרטונים בגלילה</h1><p class="course-line">פסיכולוגיה של התקשורת</p></div>
+<nav class="arrows" aria-label="מעבר בין סרטונים"><button type="button" id="prev" aria-label="לסרטון הקודם" disabled>↑</button><button type="button" id="next" aria-label="לסרטון הבא" disabled>↓</button></nav>
+</div></header>
+<main class="feed" id="feed" tabindex="0" aria-label="סרטוני הקורס לפי סדר השיעורים">
+<article class="reel" id="lesson-1" aria-labelledby="title-lesson-1">
+<div class="stage"><video src="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-1-he.mp4" aria-label="מבוא לפסיכולוגיה של התקשורת" controls playsinline preload="metadata">הדפדפן אינו תומך בניגון הסרטון.</video></div>
+<div class="meta"><div class="info"><p class="kicker"><span>שיעור 1 · <bdi>1/3</bdi></span><span class="hint">גללו לסרטון הבא ↓</span></p><h2 id="title-lesson-1">מבוא לפסיכולוגיה של התקשורת</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>בניסוי מילגרם המשתתפים האמינו שהם נותנים מכות חשמל, אבל האדם בצד השני לא קיבל מכות. נוכחות אחרים יכולה להפחית את הסיכוי שכל אדם יעזור, אבל לא אומרת שאיש לא יתערב.</p></details><div class="links"><a href="../lesson-1/">לסיכום השיעור ←</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-1-he.mp4">פתיחת הסרטון בנפרד ↗</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
+</article>
+<article class="reel" id="lesson-2" aria-labelledby="title-lesson-2">
+<div class="stage"><video src="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-2-he.mp4" aria-label="פסיכולוגיה ותקשורת" controls playsinline preload="none">הדפדפן אינו תומך בניגון הסרטון.</video></div>
+<div class="meta"><div class="info"><p class="kicker"><span>שיעור 2 · <bdi>2/3</bdi></span><span class="hint">גללו לסרטון הבא ↓</span></p><h2 id="title-lesson-2">פסיכולוגיה ותקשורת</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>תיאוריית הטיפוח עוסקת בהשפעה אפשרית של חשיפה מצטברת לדפוסים חוזרים, לא בהשפעה ודאית של סרטון יחיד. במודל ABC המרכיב ההתנהגותי כולל גם נטייה לפעול, ולא בהכרח פעולה בפועל.</p></details><div class="links"><a href="../lesson-2/">לסיכום השיעור ←</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-2-he.mp4">פתיחת הסרטון בנפרד ↗</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
+</article>
+<article class="reel" id="lesson-6" aria-labelledby="title-lesson-6">
+<div class="stage"><video src="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-6-he.mp4" aria-label="מתי עמדות מנבאות התנהגות ואיך מודדים אותן" controls playsinline preload="none">הדפדפן אינו תומך בניגון הסרטון.</video></div>
+<div class="meta"><div class="info"><p class="kicker"><span>שיעור 6 · <bdi>3/3</bdi></span><span class="hint">סוף הגלילה</span></p><h2 id="title-lesson-6">מתי עמדות מנבאות התנהגות ואיך מודדים אותן</h2><details class="precision" open><summary>דיוק חשוב לסרטון</summary><p>שליטה נתפסת היא עד כמה האדם מאמין שהפעולה אפשרית מבחינתו. IAT מודד הבדלים בזמני תגובה, ואינו מודד ישירות עמדה של אדם או מנבא לבדו איך יתנהג.</p></details><div class="links"><a href="../lesson-6/">לסיכום השיעור ←</a><a href="https://github.com/aviay138/ktiva-madait/releases/download/psych-video-overviews-2026-12-13/psych-lesson-6-he.mp4">פתיחת הסרטון בנפרד ↗</a><span>תקציר וידאו · אינו מחליף את הסיכום</span></div></div></div>
+</article>
+</main>
+<script>
+(()=>{
+  const feed=document.getElementById('feed'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  const reels=Array.from(feed.querySelectorAll('.reel'));if(!reels.length)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');let active=-1,frame=0,first=true;
+  function update(){
+    frame=0;const y=feed.scrollTop;
+    const i=reels.reduce((best,r,n)=>Math.abs(r.offsetTop-feed.offsetTop-y)<Math.abs(reels[best].offsetTop-feed.offsetTop-y)?n:best,0);
+    if(i===active)return;
+    active=i;prev.disabled=i===0;next.disabled=i===reels.length-1;
+    for(const [n,r] of reels.entries()){
+      const v=r.querySelector('video');if(n!==i&&!v.paused)v.pause();
+      if(Math.abs(n-i)<=1&&v.preload==='none')v.preload='metadata';
+    }
+    if(!first||location.hash)history.replaceState(null,'','#'+reels[i].id);first=false;
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  function go(i,smooth=true){if(i<0||i>=reels.length)return;feed.scrollTo({top:reels[i].offsetTop-feed.offsetTop,behavior:smooth&&!reduce.matches?'smooth':'instant'});schedule()}
+  prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);
+  feed.addEventListener('scroll',schedule,{passive:true});
+  feed.addEventListener('play',e=>{for(const r of reels){const v=r.querySelector('video');if(v!==e.target&&!v.paused)v.pause()}},true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const v of feed.querySelectorAll('video'))v.pause()});
+  feed.addEventListener('keydown',e=>{
+    if(e.target!==feed)return;
+    if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(active+1)}
+    if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(active-1)}
+    if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:reels.length-1)}
+  });
+  const openHash=()=>{const i=reels.findIndex(r=>'#'+r.id===location.hash);if(i>=0)go(i,false);else schedule()};
+  addEventListener('hashchange',openHash);openHash();
+})();
+</script>
+</body>
+</html>
