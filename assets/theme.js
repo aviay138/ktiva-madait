@@ -24,7 +24,8 @@
     ktiva:{n:'כתיבה מדעית',src:'לפי דף המיקוד ומצגות הקורס',items:[['explained/','הסיכום המוסבר'],['summary/','הסיכום המלא'],['lessons/','סיכום לפי שיעורים'],['videos/','המפגשים המקוונים'],['slides/','המצגות בלבד'],['learn/','צעד אחר צעד'],['quiz/','תרגול שאלות'],['exam/','המבחן לדוגמה']],learn:['sw-done',9]},
     mavo:{n:'מבוא לתקשורת',src:'לפי המצגות ודגשי המרצה',items:[['timeline/','ציר זמן'],['summary/','סיכום כל החומר'],['summary-2/','סיכום למבחן השני'],['lesson-9/','שיעור 9'],['learn/','צעד אחר צעד'],['quiz/','תרגול שאלות'],['memory/','זיכרון חוקרים']],learn:['study-done-v2',10]},
     digital:{n:'תרבות דיגיטלית',src:'לפי המצגות וקריאות החובה',items:[['summary/','סיכום זורם'],['glossary/','מילון מא׳ עד ת׳'],['extras/','פרטים שוליים'],['luddites/','הלודיטים'],['lesson-8/','שיעור 8: ויקיפדיה'],['learn/','צעד אחר צעד'],['practice/','תרגול שאלות'],['cards/','כרטיסיות']],learn:['dg-done',9]},
-    psych:{n:'פסיכולוגיה של התקשורת',src:'לפי סיכומי השיעורים',items:[['practice/','תרגול שאלות'],['timeline/','ציר זמן'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['lesson-6/','שיעור 6']]}
+    psych:{n:'פסיכולוגיה של התקשורת',src:'לפי סיכומי השיעורים',items:[['practice/','תרגול שאלות'],['timeline/','ציר זמן'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['lesson-6/','שיעור 6']]},
+    media:{n:'עיתונאות וכתיבה למדיה',src:'לפי ההקלטות והמצגות',items:[['tasks/','משימות וחשוב לדעת'],['lesson-0/','שיעור הכנה'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['meeting-1/','מפגש פרונטלי, 28.10.26'],['lesson-6/','שיעור 6'],['lesson-7/','שיעור 7'],['lesson-9/','שיעור 9'],['lesson-10/','שיעור 10'],['lesson-11/','שיעור 11']]}
   };
   /* Exam dates (YYYY-MM-DD). Add a date here and the countdown appears on the home page and the course page. */
   var EXAMS=[
@@ -186,7 +187,7 @@
   '.cal .r .dt small{display:block;font-size:11.5px;color:var(--mute)}.cal .r.l{--x:var(--soft)}.cal .r.l .nm{display:block}.cal .r.l .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.cal .r.l.k-event .nm{font-weight:500}.cal .r.l .tg b{font-weight:500;border:1.5px solid var(--ink);padding:2px 8px}.cal .r.l.k-off .tg b{background:var(--digital);color:#121212}.cal .r.l.k-exam .tg b{background:var(--ktiva);color:#121212}'+
   '.cal .full{display:inline-block;margin-top:12px;font-weight:700;font-size:15px}';
   CSS+='.themebtn.ico{padding:0!important;width:44px;height:44px;display:inline-grid;place-items:center;line-height:0}.themebtn.ico svg{display:block}';
-  var COL={ktiva:['#00b3a4','#121212'],mavo:['#2b3bff','#fff'],digital:['#c6f432','#121212'],psych:['#b5135f','#fff']};
+  var COL={ktiva:['#00b3a4','#121212'],mavo:['#2b3bff','#fff'],digital:['#c6f432','#121212'],psych:['#b5135f','#fff'],media:['#17803d','#fff']};
 
   function searchForm(placeholder,c){var f=document.createElement('form');f.className='homesearch';f.action=ROOT+'search/';f.setAttribute('role','search');
     f.innerHTML='<input name="q" type="search" enterkeyhint="search" placeholder="'+esc(placeholder)+'" aria-label="חיפוש באתר">'+(c?'<input type="hidden" name="c" value="'+c+'">':'')+'<button type="submit">חיפוש</button>';return f}
