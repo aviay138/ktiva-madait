@@ -1,0 +1,11 @@
+.reader-tools{display:none}
+@media(max-width:760px){
+  .reader-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-top:16px;padding-bottom:12px}
+  .reader-tools:empty{display:none}
+  .reader-tools .sr-dock{position:static;flex-direction:row;align-items:center;flex-wrap:wrap;z-index:auto}
+  .reader-tools .themebtn,.reader-tools .totop{position:static;z-index:auto}
+  .reader-tools .tm-panel,.reader-tools .sr-panel{position:fixed;inset:auto 16px 20px;width:auto;max-width:340px;margin-inline:auto;max-height:calc(100dvh - 40px);overflow:auto;z-index:80}
+  .reader-tools .totop{width:44px;height:44px}
+  body:has(.reader-tools) .sr-spacer{display:none}
+}
+@media print{.reader-tools{display:none!important}}
