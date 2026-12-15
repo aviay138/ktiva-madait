@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+<title>ניהול חברים · חדר הלימוד</title>
+<style>
+:root{--paper:#f2efe6;--ink:#111;--mute:#666;--ok:#1d6b3a;--bad:#a32121}
+@media (prefers-color-scheme:dark){:root{--paper:#16150f;--ink:#f2efe6;--mute:#a7a496;--ok:#6fcf8e;--bad:#ff8a8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:34px;line-height:1;margin:0 0 4px}.k{font:12px monospace;letter-spacing:.05em;color:var(--mute);margin:0 0 14px}
+input,button{font:inherit;color:inherit}
+input{width:100%;border:2px solid var(--ink);background:none;padding:10px 12px;margin:0 0 10px}
+input.l{direction:ltr;text-align:left}
+button{border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;padding:8px 14px;cursor:pointer}
+button.g{background:none;color:var(--ink);font-weight:500}button.s{padding:5px 10px;font-size:14px}button[disabled]{opacity:.5}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.tabs button{background:none;color:var(--ink)}.tabs button.on{background:var(--ink);color:var(--paper)}
+.card{border:2px solid var(--ink);padding:12px 14px;margin:0 0 10px}
+.card .e{font-weight:700;direction:ltr;text-align:right;word-break:break-all}.card .m{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.card .a{display:flex;gap:6px;flex-wrap:wrap}.card input{margin:6px 0 0;padding:6px 8px;font-size:14px}
+.msg{min-height:1.5em;font-size:15px}.err{color:var(--bad);font-weight:700}.okc{color:var(--ok)}
+details{border:2px solid var(--ink);padding:10px 14px;margin:0 0 14px}summary{cursor:pointer;font-weight:700}
+.n{display:inline-block;min-width:1.6em;text-align:center;border:1px solid currentColor;border-radius:99px;font-size:12px;margin-inline-start:4px}
+</style></head><body><div class="w">
+<p class="k">חדר הלימוד · ניהול</p><h1>חברים</h1>
+
+<div id="login">
+  <p>הכניסה לבעל האתר בלבד.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="סיסמת ניהול" aria-label="סיסמת ניהול">
+  <label><input id="rem" type="checkbox" style="width:auto;margin:0 6px 0 0"> זכור אותי במכשיר הזה</label><br><br>
+  <button id="go" type="button">כניסה</button>
+  <p class="msg err" id="lmsg" role="status" aria-live="polite"></p>
+</div>
+
+<div id="app" hidden>
+  <div class="bar tabs" id="tabs"></div>
+  <div class="bar"><input id="q" placeholder="חיפוש לפי אימייל או הערה" style="margin:0;flex:1;min-width:160px"><button class="g" id="refresh" type="button">רענון</button><button class="g" id="out" type="button">יציאה</button></div>
+  <details><summary>הוספת חבר ידנית (למשל בחינם)</summary><br>
+    <input id="ne" class="l" type="email" placeholder="name@example.com" aria-label="אימייל">
+    <input id="nn" placeholder="הערה (לא חובה), למשל: שילם בביט, או: חינם" aria-label="הערה">
+    <button id="add" type="button">הוספה כמאושר</button>
+  </details>
+  <p class="msg" id="amsg" role="status" aria-live="polite"></p>
+  <div id="list"></div>
+</div>
+
+<script>
+var SB_URL='https://ukbfkgmkqojkiuxfuyec.supabase.co',SB_KEY='sb_publishable_0MeOTYK7etuMPb20LPVknQ_2hDjj_6b';
+var PW='',ROWS=[],TAB='pending';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rpc(fn,body){body=Object.assign({p_pass:PW},body||{});
+  return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+   .then(function(r){return r.json().catch(function(){return null}).then(function(j){if(!r.ok)throw new Error((j&&j.message)||String(r.status));return j})})}
+function say(t,cls){var m=$('amsg');m.textContent=t||'';m.className='msg '+(cls||'')}
+function fmt(d){if(!d)return '';var x=new Date(d);return x.toLocaleDateString('he-IL')+' '+x.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
+
+function login(){
+  PW=$('pw').value;if(!PW)return;$('go').disabled=true;$('lmsg').textContent='בודק...';
+  load().then(function(){
+    try{if($('rem').checked)localStorage.setItem('sr-admin',PW);else sessionStorage.setItem('sr-admin',PW)}catch(e){}
+    $('login').hidden=true;$('app').hidden=false;
+  }).catch(function(e){$('lmsg').textContent=/denied/.test(e.message)?'סיסמה שגויה.':(/404|function/i.test(e.message)?'הלוח עוד לא הותקן ב-Supabase (tools/admin.sql).':'שגיאה: '+e.message)})
+  .then(function(){$('go').disabled=false});
+}
+function load(){return rpc('admin_list').then(function(r){ROWS=r||[];draw()})}
+function counts(){var c={pending:0,approved:0,blocked:0};ROWS.forEach(function(r){c[r.status]=(c[r.status]||0)+1});return c}
+var NAMES={pending:'ממתינים',approved:'מאושרים',blocked:'חסומים'};
+function draw(){
+  var c=counts();
+  $('tabs').innerHTML=['pending','approved','blocked'].map(function(t){return '<button type="button" data-t="'+t+'" class="'+(t===TAB?'on':'')+'">'+NAMES[t]+'<span class="n">'+(c[t]||0)+'</span></button>'}).join('');
+  var q=($('q').value||'').trim().toLowerCase();
+  var rows=ROWS.filter(function(r){return r.status===TAB&&(!q||(r.email+' '+(r.note||'')).toLowerCase().indexOf(q)>-1)});
+  $('list').innerHTML=rows.length?rows.map(card).join(''):'<p class="k">אין כאן אף אחד.</p>';
+}
+function card(r){
+  var a='';
+  if(r.status!=='approved')a+='<button class="s" data-a="approved" data-e="'+esc(r.email)+'">אשר</button>';
+  if(r.status!=='blocked')a+='<button class="s g" data-a="blocked" data-e="'+esc(r.email)+'">חסום</button>';
+  if(r.status==='approved')a+='<button class="s g" data-a="reset" data-e="'+esc(r.email)+'">אפס מכשירים</button>';
+  if(r.status!=='pending')a+='<button class="s g" data-a="pending" data-e="'+esc(r.email)+'">החזר לממתינים</button>';
+  a+='<button class="s g" data-a="del" data-e="'+esc(r.email)+'">מחק</button>';
+  return '<div class="card"><div class="e">'+esc(r.email)+'</div><div class="m">בקשה: '+fmt(r.requested_at)+(r.approved_at?' · אושר: '+fmt(r.approved_at):'')+(r.status==='approved'?' · מכשירים: '+(r.devices||0)+'/3':'')+'</div>'+
+    '<div class="a">'+a+'</div><input data-note="'+esc(r.email)+'" value="'+esc(r.note||'')+'" placeholder="הערה" aria-label="הערה ל-'+esc(r.email)+'"></div>';
+}
+function act(a,e){
+  var note=(document.querySelector('[data-note="'+e.replace(/"/g,'\\"')+'"]')||{}).value;
+  var p;
+  if(a==='reset')p=rpc('admin_reset',{p_email:e});
+  else if(a==='del'){if(!confirm('למחוק את '+e+' לגמרי?'))return;p=rpc('admin_delete',{p_email:e})}
+  else p=rpc('admin_set',{p_email:e,p_status:a,p_note:note||null});
+  say('שומר...');
+  p.then(load).then(function(){say('נשמר.','okc')}).catch(function(x){say('שגיאה: '+x.message,'err')});
+}
+$('go').onclick=login;$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+$('refresh').onclick=function(){say('מרענן...');load().then(function(){say('')}).catch(function(x){say('שגיאה: '+x.message,'err')})};
+$('out').onclick=function(){try{localStorage.removeItem('sr-admin');sessionStorage.removeItem('sr-admin')}catch(e){}PW='';location.reload()};
+$('q').oninput=draw;
+$('tabs').onclick=function(e){var t=e.target.closest('button');if(t){TAB=t.dataset.t;draw()}};
+$('list').onclick=function(e){var b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,b.dataset.e)};
+$('list').addEventListener('change',function(e){var i=e.target;if(i.dataset&&i.dataset.note){var r=ROWS.filter(function(x){return x.email===i.dataset.note})[0];if(r)rpc('admin_set',{p_email:r.email,p_status:r.status,p_note:i.value}).then(function(){r.note=i.value;say('ההערה נשמרה.','okc')}).catch(function(x){say('שגיאה: '+x.message,'err')})}});
+$('add').onclick=function(){
+  var e=($('ne').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say('כתבו אימייל תקין.','err');return}
+  rpc('admin_set',{p_email:e,p_status:'approved',p_note:($('nn').value||'').trim()||null}).then(function(){$('ne').value=$('nn').value='';TAB='approved';return load()}).then(function(){say('נוסף כמאושר.','okc')}).catch(function(x){say('שגיאה: '+x.message,'err')});
+};
+try{var s=localStorage.getItem('sr-admin')||sessionStorage.getItem('sr-admin');if(s){$('pw').value=s;login()}}catch(e){}
+</script></div></body></html>
