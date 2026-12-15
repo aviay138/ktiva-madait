@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>צילום ועריכה · חדר הלימוד</title><meta name="description" content="מושגי יסוד בצילום וקולנוע, המצלמה, תנועות מצלמה, קומפוזיציה וראיון, פוקוס ועומק שדה, משולש הזהב ואיזון לובן.">
+<link rel="stylesheet" href="../assets/site.css?v=15"><script src="../assets/theme.js?v=57"></script><style>
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 22px}
+@media(min-width:860px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat{position:relative;text-align:start;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:16px 16px 40px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .12s,box-shadow .12s}
+.cat:hover{transform:translate(3px,-3px);box-shadow:-6px 6px 0 var(--ink)}
+.cat b{font-family:var(--display);font-size:clamp(34px,6vw,46px);line-height:.9;font-weight:700}
+.cat .mono{font-size:11.5px;letter-spacing:.05em}
+.cat .s{font-size:14px;color:var(--mute)}
+.cat .arr{position:absolute;left:14px;bottom:10px;font-size:22px;transition:transform .15s}
+.cat[aria-expanded="true"]{background:var(--acc);color:var(--accInk)}
+.cat[aria-expanded="true"] .s{color:inherit;opacity:.85}
+.cat[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.catpanel{margin:0 0 30px}.catpanel .grid{margin-top:0}
+.sec.sub{margin-top:26px}
+</style></head>
+<body class="c-photo"><div class="chead"><div class="wrap"><div class="strip" style="border-color:currentColor"><a href="../">→ כל הקורסים</a><span>06 / 06</span></div><h1>סדנת צילום ועריכה</h1><p>מהשוט הראשון עד התוצר המוגמר: מושגי יסוד, המצלמה, תנועות, קומפוזיציה, פוקוס, חשיפה וצבע.</p><div class="meta"><span>סדנה · מתן אליגור</span><span>יום שלישי 14:15–16:30 · כיתה צילום 1923</span></div></div></div><main class="wrap"><div class="sec"><h2>מה יש כאן</h2><span class="mono">לבחור ולפתוח</span></div><div class="cats"><button type="button" class="cat" data-cat="summaries" aria-expanded="false" aria-controls="p-summaries"><span class="mono">לקרוא</span><b>סיכומים</b><span class="s">לפי שיעורים</span><span class="arr">↓</span></button></div><section class="catpanel" id="p-summaries" hidden aria-label="סיכומים"><div class="grid"><a class="card" href="lesson-1/"><span class="k"><span>01</span><b>לקרוא</b></span><h3>שיעור 1: מבוא ומושגי יסוד בצילום ובקולנוע</h3><p>על הסדנה והציון, פריים ושוט, גדלי שוטים וזוויות צילום.</p><span class="arr">←</span></a><a class="card" href="lesson-2/"><span class="k"><span>02</span><b>לקרוא</b></span><h3>שיעור 2: הכרות עם המצלמה וקצת טכני</h3><p>אור ופיקסלים, רזולוציות, אורך מוקד וזום, מבנה המצלמה והפעלה.</p><span class="arr">←</span></a><a class="card" href="lesson-3/"><span class="k"><span>03</span><b>לקרוא</b></span><h3>שיעור 3: תנועות והנעת המצלמה במרחב</h3><p>סטטי, פאן, טילט, דולי וקריין, ומתי בכלל להניע.</p><span class="arr">←</span></a><a class="card" href="lesson-4/"><span class="k"><span>04</span><b>לקרוא</b></span><h3>שיעור 4: קומפוזיציה והעמדת ראיון</h3><p>מה מושך את העין, חוק השלישים, ואיך מצלמים ראיון נכון.</p><span class="arr">←</span></a><a class="card" href="lesson-5/"><span class="k"><span>05</span><b>לקרוא</b></span><h3>שיעור 5: פוקוס ועומק שדה</h3><p>סוגי פוקוס, עומק שדה ובוקה, ושליטה ידנית במיקוד.</p><span class="arr">←</span></a><a class="card" href="lesson-6/"><span class="k"><span>06</span><b>לקרוא</b></span><h3>שיעור 6: משולש הזהב</h3><p>ISO, מהירות תריס וצמצם, חוק ה-180, זברה ופילטר ND.</p><span class="arr">←</span></a><a class="card" href="lesson-7/"><span class="k"><span>07</span><b>לקרוא</b></span><h3>שיעור 7: חשיפה, צבע ואיזון לובן</h3><p>רענון חשיפה ועומק שדה, גלגל הצבעים וסולם קלווין.</p><span class="arr">←</span></a></div></section></main><div class="wrap"><div class="foot mono" style="margin-top:40px"><span>סדנת צילום ועריכה</span><a href="../">כל הקורסים ←</a></div></div><script>
+(function(){var bs=[].slice.call(document.querySelectorAll('.cat'));
+function show(k,scroll){bs.forEach(function(b){var on=b.dataset.cat===k;b.setAttribute('aria-expanded',on?'true':'false');document.getElementById('p-'+b.dataset.cat).hidden=!on});
+ if(k){try{history.replaceState(null,'','#'+k)}catch(e){}if(scroll){var p=document.getElementById('p-'+k);if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
+ else{try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+bs.forEach(function(b){b.onclick=function(){show(b.getAttribute('aria-expanded')==='true'?null:b.dataset.cat,true)}});
+var h=location.hash.slice(1);if(h&&document.getElementById('p-'+h))show(h,false);else if(bs.length===1)show(bs[0].dataset.cat,false);})();
+</script></body></html>
