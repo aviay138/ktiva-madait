@@ -59,6 +59,7 @@
         '#sr-gate .w{max-width:560px;margin:0 auto;padding:clamp(24px,6vw,56px) 20px 48px}'+
         '#sr-gate .k{font-family:var(--mono,monospace);font-size:11.5px;letter-spacing:.05em;color:var(--mute,#666);margin:0 0 10px}'+
         '#sr-gate h1{font-family:var(--display,inherit);font-size:clamp(44px,12vw,72px);line-height:.9;margin:0 0 12px;font-weight:700}'+
+        '#sr-gate .cute{font-size:20px;font-weight:700;margin:0 0 16px}'+
         '#sr-gate p{font-size:16px;line-height:1.6;margin:0 0 14px}'+
         '#sr-gate .step{border:2px solid var(--ink,#111);padding:14px 16px;margin:0 0 14px}'+
         '#sr-gate .step b{display:block;margin:0 0 8px;font-size:17px}'+
@@ -93,6 +94,7 @@
       '<div class="w">'+
       '<p class="k">חדר הלימוד · כניסה לחברים</p>'+
       '<h1 id="sr-gate-h">חדר הלימוד</h1>'+
+      '<p class="cute">הקפה עליכם, הסיכומים עליי. ☕</p>'+
       '<p>סיכומים, מאגרי שאלות ולימוד צעד אחר צעד לחמישה קורסים: כתיבה מדעית, מבוא לתקשורת, תרבות דיגיטלית, פסיכולוגיה של התקשורת ועיתונאות וכתיבה למדיה.</p>'+
       '<div class="step"><b>1. תשלום בביט'+(CFG.PRICE?' · '+esc(CFG.PRICE):'')+'</b>'+pay+'</div>'+
       '<div class="step"><b>2. האימייל שלכם</b>'+
