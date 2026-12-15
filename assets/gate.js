@@ -46,6 +46,8 @@
     return;
   }
   lock();
+  /* בטיחות: כל עוד הפונקציות ב-Supabase לא הותקנו (tools/members.sql), האתר נשאר פתוח. אחרי ההתקנה הוא ננעל מעצמו */
+  rpc('check_access',{p_token:'-'}).catch(function(st){if(st===404)unlock()});
 
   /* ---------- נעילה ---------- */
   function lock(){
