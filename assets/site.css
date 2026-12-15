@@ -26,6 +26,7 @@
 .c-psych{--acc:var(--psych);--accInk:#fff}
 .c-media{--acc:var(--media);--accInk:#fff}
 .c-luz{--acc:#ffb81c;--accInk:#121212}
+.c-photo{--acc:#7048e8;--accInk:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
