@@ -50,7 +50,7 @@
       <p class="q" id="qtext" tabindex="-1"></p>
       <ol class="opts" id="opts"></ol>
       <div id="feedback" hidden></div>
-      <div class="row navbar"><button id="prev">הקודמת</button><span class="spacer"></span><button class="finish" id="finish">סיים וקבל ציון</button><button class="primary" id="next">הבאה</button></div>
+      <div class="row navbar"><button id="prev">הקודמת</button><span class="spacer"></span><button class="primary" id="next">הבאה</button><button class="finish" id="finish">סיים וקבל ציון</button></div>
       <div class="dots" id="dots"></div>
       <p class="note kbd">טיפ: אפשר לבחור תשובה במקשים 1–4 ולהתקדם ב-Enter. אפשר לסיים וקבל ציון בכל שלב, גם באמצע.</p>
     </section>

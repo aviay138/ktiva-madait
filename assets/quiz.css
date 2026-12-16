@@ -87,7 +87,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 .dot.ok{background:var(--good-soft);border-color:var(--good)}
 .dot.no{background:var(--bad-soft);border-color:var(--bad)}
 .dot.flag::after{content:"⚑";font-size:.6rem;margin-inline-start:1px}
-.navbar{flex-wrap:wrap}
+.navbar{flex-wrap:wrap}.navbar #finish{order:9;flex:1 1 100%;margin-top:4px}
 .navbar .finish{font-weight:700}
 .navbar .finish.warn{border-color:var(--bad);color:var(--bad)}
 .partial{margin:0;padding:10px 14px;border-inline-start:4px solid var(--accent);background:var(--accent-soft);border-radius:6px}

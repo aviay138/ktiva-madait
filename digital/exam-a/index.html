@@ -76,7 +76,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 .dot.cur{outline:2px solid var(--accent)}
 .note{font-size:.88rem;color:var(--muted)}
 .navbar{position:sticky;bottom:0;z-index:5;background:var(--surface);margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.navbar button{min-height:46px;padding-inline:22px}.navbar{flex-wrap:wrap}.finish{font-weight:700}.finish.warn{border-color:var(--bad);color:var(--bad)}
+.navbar button{min-height:46px;padding-inline:22px}.navbar{flex-wrap:wrap}.navbar #finish{order:9;flex:1 1 100%;margin-top:4px}.finish{font-weight:700}.finish.warn{border-color:var(--bad);color:var(--bad)}
 @media (max-width:600px){.kbd{display:none}.wrap{padding-block:16px 24px;gap:14px}.panel{padding:16px}.navbar{margin-inline:-16px;padding-inline:16px}.opt{padding:14px 12px;min-height:48px}.q{font-size:1.15rem}}
 @media (max-width:480px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -118,7 +118,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
     <div class="row navbar">
       <button id="prev">הקודמת</button>
       <span class="spacer"></span>
-      <button class="finish" id="finish">סיים וקבל ציון</button><button class="primary" id="next">הבאה</button>
+      <button class="primary" id="next">הבאה</button><button class="finish" id="finish">סיים וקבל ציון</button>
     </div>
     <div class="dots" id="dots" hidden></div>
     <p class="note kbd">טיפ: אפשר לבחור תשובה במקשים 1–4 ולהתקדם ב-Enter.</p>
