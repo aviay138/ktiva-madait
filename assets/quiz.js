@@ -75,7 +75,9 @@
     diff:+document.querySelector('[name=diff]:checked').value,count:+document.querySelector('[name=count]:checked').value,
     onlyWrong:$('only-wrong').checked,timer:$('timer-on').checked}}
   function pool(s){return BANK.filter(q=>s.parts.includes(String(q.l))&&(!s.kinds||s.kinds.includes(q.k))&&(!s.diff||q.d===s.diff)&&(!s.onlyWrong||wrongSet.has(q.id)))}
-  function updateAvail(){if(pick){const c=qa('#parts input:checked');pick.value=c.length===1?c[0].value:''}
+  function updateAvail(){if(pick){const c=qa('#parts input:checked').map(i=>i.value),all=c.length===partKeys.length;
+    pick.querySelector('summary').textContent=all?`כל ה${C.partsLabel}`:c.length===1?`${c[0]}. ${PARTS[c[0]]}`:`${c.length} ${C.partsLabel} נבחרו`;
+    pick.querySelectorAll('button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k?!all&&c.includes(b.dataset.k):all))}
     const s=settings(),n=pool(s).length,take=Math.min(n,s.count);
     $('avail').textContent=n?`${n} שאלות מתאימות · ${take} ייבחרו${wrongSet.size?` · ${wrongSet.size} מסומנות כטעויות`:''}`:'אין שאלות שמתאימות לבחירה. שנה את ההגדרות.';
     $('start').disabled=!n;
@@ -84,13 +86,16 @@
     store.set(SK,s);
   }
   $('setup').addEventListener('change',updateAvail);
-  // pick: במקום רשימה ארוכה, שדה בחירה אחד שברירת המחדל שלו היא כל הנושאים
+  // pick: רשימה סגורה שברירת המחדל שלה היא כל הנושאים, ואפשר לסמן בה כמה נושאים
   let pick=null;
   if(C.pick){const f=$('parts').closest('.field');
-    pick=document.createElement('select');pick.id='pick';pick.setAttribute('aria-label',PW);
-    pick.style.cssText='font:inherit;font-weight:700;width:100%;padding:13px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink)';
-    pick.innerHTML=`<option value="">כל ה${esc(C.partsLabel)}</option>`+partKeys.map(k=>`<option value="${k}">${k}. ${esc(PARTS[k])}</option>`).join('');
-    pick.onchange=()=>{qa('#parts input').forEach(i=>i.checked=!pick.value||i.value===pick.value);updateAvail()};
+    pick=document.createElement('details');pick.id='pick';
+    pick.innerHTML=`<style>#pick{border:2px solid var(--ink);background:var(--surface)}#pick summary{cursor:pointer;font-weight:700;padding:13px 12px}#pick[open] summary{border-bottom:2px solid var(--ink)}#pick button{display:flex;gap:10px;width:100%;font:inherit;text-align:right;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}#pick button::before{content:'☐'}#pick button[aria-pressed=true]{font-weight:700}#pick button[aria-pressed=true]::before{content:'☑'}#pick .done{justify-content:center;font-weight:700}#pick .done::before{content:none}</style><summary></summary><button type="button" data-k="">כל ה${esc(C.partsLabel)}</button>`+partKeys.map(k=>`<button type="button" data-k="${k}">${k}. ${esc(PARTS[k])}</button>`).join('')+'<button type="button" class="done">סיום בחירה ✓</button>';
+    pick.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,boxes=qa('#parts input');
+      const sel=new Set(boxes.every(i=>i.checked)?[]:boxes.filter(i=>i.checked).map(i=>i.value));
+      if(!k)sel.clear();else if(!sel.delete(k))sel.add(k);
+      boxes.forEach(i=>i.checked=!sel.size||sel.has(i.value));updateAvail()});
+    pick.querySelector('.done').onclick=()=>{pick.open=false};
     f.appendChild(pick);$('parts').hidden=$('parts-all').hidden=$('parts-none').hidden=true}
   $('parts-all').onclick=()=>{qa('#parts input').forEach(i=>i.checked=true);updateAvail()};
   $('parts-none').onclick=()=>{qa('#parts input').forEach(i=>i.checked=false);updateAvail()};
