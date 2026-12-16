@@ -36,7 +36,7 @@
         '<button type="button" class="later">אולי בהמשך</button>'+
         '<p class="s">בלי שום חובה. האתר נשאר פתוח לכולם, ותודה שאתם כאן.</p>'+
       '</div>'+
-      '<button type="button" class="pill" aria-expanded="false" aria-controls="sr-support-card">☕ תמיכה באתר</button>';
+      '<button type="button" class="pill" aria-expanded="false" aria-controls="sr-support-card">תמיכה באתר</button>';
     b.appendChild(w);
 
     var pill=w.querySelector('.pill'),later=w.querySelector('.later');
