@@ -6,7 +6,7 @@
   function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
   var CSS=
-  '.sr-dock{position:fixed;right:18px;z-index:70;font-family:var(--sans,system-ui);direction:rtl}'+
+  '.sr-dock[hidden]{display:none!important}.sr-dock{position:fixed;right:18px;z-index:70;font-family:var(--sans,system-ui);direction:rtl}'+
   '.sr-fab svg{display:block}.sr-fab{min-width:46px;min-height:46px;justify-content:center;border:2px solid var(--ink,#121212);background:var(--paper,#fff);color:var(--ink,#121212);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;cursor:pointer;box-shadow:-4px 4px 0 var(--ink,#121212);display:flex;align-items:center;gap:6px}'+
   '.sr-fab.on{background:var(--ink,#121212);color:var(--paper,#fff)}'+
   '.sr-fab .dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:srp 1.6s ease-in-out infinite}'+
@@ -165,6 +165,10 @@
     dock.style.bottom='calc('+bot+'px + env(safe-area-inset-bottom))';
     requestAnimationFrame(function(){var sp=document.querySelector('.sr-spacer');if(!sp){sp=document.createElement('div');sp.className='sr-spacer';sp.setAttribute('aria-hidden','true');document.body.appendChild(sp)}
       var r=dock.getBoundingClientRect();sp.style.height=r.height?Math.max(0,Math.round(innerHeight-r.top)+12)+'px':'0'})}
+  /* בנייד הכפתורים הצפים מסתירים טקסט: מוצגים רק בראש הדף, ובתרגול שאלות בכלל לא */
+  function away(){var phone=matchMedia('(max-width:700px)').matches,quiz=document.body.classList.contains('app-quiz');
+    var hide=phone&&!reading&&panel.hidden&&(quiz||scrollY>80);
+    if(dock.hidden!==hide){dock.hidden=hide;if(!hide)place()}}
   function init(){
     var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
     dock=document.createElement('div');dock.className='sr-dock';
@@ -191,6 +195,7 @@
     panel.querySelector('.sr-vs').onchange=function(e){s('sr-voice',e.target.value);var v=heVoice();if(v&&gender(v))s('sr-gender',gender(v));fillVoices();if(reading)speakFrom(qi)};
     if(SS){fillVoices();SS.onvoiceschanged=fillVoices;setTimeout(fillVoices,700)}
     ui();place();addEventListener('resize',place);setTimeout(place,800);
+    away();addEventListener('scroll',away,{passive:true});addEventListener('resize',away);
     /* the bottom bar of the study pages appears only after entering a lesson */
     var nb=document.getElementById('bar')||document.querySelector('.navbar');if(nb&&window.ResizeObserver)new ResizeObserver(place).observe(nb);
     /* שורת הניווט של התרגול נדבקת לתחתית וזזה עם הגלילה ועם אורך השאלה */
