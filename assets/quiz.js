@@ -68,24 +68,30 @@
   if(hasKinds){const kw=$('kinds');Object.keys(KINDS).forEach(k=>kw.insertAdjacentHTML('beforeend',`<label class="chip" title="${esc(KINDS[k].hint||'')}"><input type="checkbox" value="${k}" checked><span>${esc(KINDS[k].label)}</span></label>`))}
   const cw=$('counts');COUNTS.forEach((n,i)=>{const v=n==='all'?9999:n;const def=(C.defaultCount||20)===n;cw.insertAdjacentHTML('beforeend',`<label class="chip"><input type="radio" name="count" value="${v}"${def?' checked':''}><span>${n==='all'?'כל השאלות':n+(def&&C.countNote?' ('+esc(C.countNote)+')':'')}</span></label>`)});
 
+  if(C.pick)$('counts').closest('.field').insertAdjacentHTML('beforebegin',`<div class="field"><span class="label">אילו שאלות</span><div class="chips">${[['new','שלא עניתי'],['done','שכבר עניתי'],['all','הכל']].map(([v,t],i)=>`<label class="chip"><input type="radio" name="seen" value="${v}"${i?'':' checked'}><span data-t="${t}">${t}</span></label>`).join('')}</div></div>`);
+
   /* ---------- settings ---------- */
   const qa=sel=>[...document.querySelectorAll(sel)];
   function settings(){return{mode:document.querySelector('[name=mode]:checked').value,
     parts:qa('#parts input:checked').map(i=>i.value),kinds:hasKinds?qa('#kinds input:checked').map(i=>i.value):null,
     diff:+document.querySelector('[name=diff]:checked').value,count:+document.querySelector('[name=count]:checked').value,
-    onlyWrong:$('only-wrong').checked,timer:$('timer-on').checked}}
-  function pool(s){return BANK.filter(q=>s.parts.includes(String(q.l))&&(!s.kinds||s.kinds.includes(q.k))&&(!s.diff||q.d===s.diff)&&(!s.onlyWrong||wrongSet.has(q.id)))}
+    onlyWrong:$('only-wrong').checked,seen:C.pick?document.querySelector('[name=seen]:checked').value:'all',timer:$('timer-on').checked}}
+  const seenMap=()=>store.get(C.key+'-seen',{});
+  function pool(s){const m=seenMap();return BANK.filter(q=>(s.onlyWrong||s.seen==='all'||(q.id in m)===(s.seen==='done'))&&s.parts.includes(String(q.l))&&(!s.kinds||s.kinds.includes(q.k))&&(!s.diff||q.d===s.diff)&&(!s.onlyWrong||wrongSet.has(q.id)))}
   function updateAvail(){if(pick){const c=qa('#parts input:checked').map(i=>i.value),all=c.length===partKeys.length;
     pick.querySelector('summary').textContent=all?`כל ה${C.partsLabel}`:c.length===1?`${c[0]}. ${PARTS[c[0]]}`:`${c.length} ${C.partsLabel} נבחרו`;
     pick.querySelectorAll('button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k?!all&&c.includes(b.dataset.k):all))}
     const s=settings(),n=pool(s).length,take=Math.min(n,s.count);
-    $('avail').textContent=n?`${n} שאלות מתאימות · ${take} ייבחרו${wrongSet.size?` · ${wrongSet.size} מסומנות כטעויות`:''}`:'אין שאלות שמתאימות לבחירה. שנה את ההגדרות.';
+    if(C.pick)qa('[name=seen]').forEach(i=>{const x=i.nextElementSibling;x.textContent=BANK.length?`${x.dataset.t} (${pool({...s,seen:i.value,onlyWrong:false}).length})`:x.dataset.t});
+    $('avail').textContent=n?`${n} שאלות מתאימות · ${take} ייבחרו${wrongSet.size?` · ${wrongSet.size} מסומנות כטעויות`:''}`:(s.seen==='new'&&!s.onlyWrong&&pool({...s,seen:'all'}).length?'כבר ענית על כל השאלות כאן. אפשר לבחור "שכבר עניתי" או "הכל".':'אין שאלות שמתאימות לבחירה. שנה את ההגדרות.');
     $('start').disabled=!n;
     $('timer-chip').hidden=s.mode!=='exam';
     $('timer-label').textContent=`עם שעון: ${Math.max(1,Math.ceil(take*SEC/60))} דקות`;
     store.set(SK,s);
   }
   $('setup').addEventListener('change',updateAvail);
+  // אחרי חזרה מסבב, מעדכנים את המספרים
+  new MutationObserver(()=>{if(!$('setup').hidden&&BANK.length)updateAvail()}).observe($('setup'),{attributes:true,attributeFilter:['hidden']});
   // pick: רשימה סגורה שברירת המחדל שלה היא כל הנושאים, ואפשר לסמן בה כמה נושאים
   let pick=null;
   if(C.pick){const f=$('parts').closest('.field');
@@ -108,6 +114,7 @@
     if(hasKinds&&s.kinds&&s.kinds.length)qa('#kinds input').forEach(i=>i.checked=s.kinds.includes(i.value));
     set(`[name=diff][value="${s.diff}"]`,e=>e.checked=true);
     set(`[name=count][value="${s.count}"]`,e=>e.checked=true);
+    set(`[name=seen][value="${s.seen}"]`,e=>e.checked=true);
     $('only-wrong').checked=false;$('timer-on').checked=!!s.timer;
   }
   function applyHash(){
@@ -255,7 +262,10 @@
   fetch(C.bank,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     BANK=d;
     if(!BANK.some(q=>q.d))$('diff-field').hidden=true;
-    const auto=applyHash();updateAvail();
+    const auto=applyHash();
+    // כניסה מקישור ישיר: קודם שאלות שלא נענו, ואם אין כאלה אז הכל
+    if(auto&&C.pick){const set=v=>document.querySelector(`[name=seen][value=${v}]`).checked=true;set('new');if(!pool(settings()).length)set('all')}
+    updateAvail();
     if(auto&&!$('start').disabled)$('start').click();
   }).catch(()=>{$('avail').textContent='לא הצלחתי לטעון את השאלות. בדוק את החיבור ורענן.'});
 })();
