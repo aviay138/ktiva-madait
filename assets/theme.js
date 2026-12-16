@@ -308,3 +308,53 @@
     }
   });
 })();
+
+/* ---------- install banner (iPhone / Android) ---------- */
+(function(){
+  var KEY='studyroom-install-dismissed',deferred=null;
+  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+  function recently(){try{var t=+localStorage.getItem(KEY)||0;return Date.now()-t<14*864e5}catch(e){return false}}
+  var ua=navigator.userAgent||'';
+  var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/android/i.test(ua);
+  var iosOther=ios&&/crios|fxios|edgios|opios/i.test(ua);
+  var inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram/i.test(ua);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(android)show()});
+  window.addEventListener('appinstalled',function(){hide();try{localStorage.setItem(KEY,String(Date.now()+3650*864e5))}catch(e){}});
+  var box=null;
+  function root(){var s=document.querySelector('script[src*="assets/theme.js"]');return s?s.getAttribute('src').replace(/assets\/theme\.js.*$/,''):''}
+  function hide(){if(box){box.classList.remove('on');var b=box;setTimeout(function(){b.remove()},250);box=null}}
+  function build(){
+    var css=document.createElement('style');
+    css.textContent='.instbar{position:fixed;z-index:9999;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin-inline:auto;background:var(--paper,#f1eee6);color:var(--ink,#151515);border:2px solid var(--ink,#151515);box-shadow:-6px 6px 0 var(--ink,#151515);padding:14px 14px 14px 44px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;transform:translateY(140%);transition:transform .25s ease;font-size:15px;line-height:1.45}'+
+      '.instbar.on{transform:none}.instbar img{grid-row:span 2;width:46px;height:46px;border-radius:11px;border:1.5px solid var(--ink,#151515)}'+
+      '.instbar b.t{font-size:17px}.instbar .s{color:var(--mute,#555)}.instbar .how{grid-column:1/-1;margin:6px 0 0;padding:10px 12px;border:1.5px dashed var(--ink,#151515);font-size:15px}.instbar .how b{white-space:nowrap}'+
+      '.instbar .row{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.instbar .go{border:2px solid var(--ink,#151515);background:var(--ink,#151515);color:var(--paper,#f1eee6);font:inherit;font-weight:700;padding:8px 16px;cursor:pointer}'+
+      '.instbar .x{position:absolute;inset-inline-end:6px;top:6px;width:32px;height:32px;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}'+
+      '.instbar svg{vertical-align:-3px}@media print{.instbar{display:none}}';
+    document.head.appendChild(css);
+    box=document.createElement('div');box.className='instbar';box.setAttribute('role','dialog');box.setAttribute('aria-label','התקנת האתר כאפליקציה');
+    var share='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="שיתוף"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+    var how;
+    if(ios&&inApp) how='כדי להתקין, פתחו את הקישור ב<b>ספארי</b> (⋯ ← פתיחה בדפדפן), ואז <b>שיתוף</b> '+share+' ← <b>הוספה למסך הבית</b>.';
+    else if(ios) how='לוחצים על <b>שיתוף</b> '+share+' (בסרגל למטה, או דרך <b>⋯</b>), גוללים ובוחרים <b>הוספה למסך הבית</b>, ואז <b>הוסף</b>.'+(iosOther?' (אם האפשרות לא מופיעה, פתחו את האתר בספארי.)':'');
+    else if(android) how='בכרום: לוחצים על <b>⋮</b> למעלה ← <b>הוספה למסך הבית</b> (או <b>התקנת האפליקציה</b>) ← <b>התקנה</b>.';
+    else how='בכרום או באדג׳: לוחצים על סמל ההתקנה בשורת הכתובת, או בתפריט ← <b>התקנה</b>.';
+    box.innerHTML='<button class="x" type="button" aria-label="סגירה">×</button><img src="'+root()+'assets/icons/apple-touch-icon.png" alt=""><b class="t">חדר הלימוד כאפליקציה</b><span class="s">פותחים ישר ממסך הבית, במסך מלא, וגם בלי אינטרנט.</span>'+
+      (deferred?'<div class="row"><button class="go" type="button">התקנה</button></div>':'<div class="how">'+how+'</div>');
+    box.querySelector('.x').onclick=function(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}hide()};
+    var go=box.querySelector('.go');if(go)go.onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(c){deferred=null;if(c&&c.outcome==='accepted')hide();else{try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}hide()}})};
+    document.body.appendChild(box);requestAnimationFrame(function(){requestAnimationFrame(function(){box&&box.classList.add('on')})});
+  }
+  function show(){
+    if(standalone()||recently())return;
+    if(document.querySelector('#quiz:not([hidden]),#stage .qcard'))return;
+    if(box){hide()}
+    if(document.body)build();else document.addEventListener("DOMContentLoaded",build);
+  }
+  /* phones and tablets: show the how-to; Android Chrome shows a real install button when it can */
+  if((ios||android)&&!standalone()&&!recently()){
+    var start=function(){setTimeout(function(){if(!box&&!deferred)show()},2500)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  }
+})();
