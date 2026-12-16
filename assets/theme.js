@@ -208,11 +208,14 @@
     if(!isSearch){sl=document.createElement('a');sl.className='srchlink';sl.href=ROOT+'search/'+(course?'?c='+course:'');sl.textContent='⌕ חיפוש'}
     var al=null;if(isHome){al=document.createElement('a');al.className='srchlink';al.href=ROOT+'about/';al.textContent='אודות'}
     var ak=null;if(!isAsk){ak=document.createElement('a');ak.className='srchlink';ak.href=ROOT+'ask/'+(course?'?c='+course:'');ak.textContent='💬 שאלו את הסיכומים'}
+    var sp=document.createElement('a');sp.className='srchlink';sp.textContent='תמיכה באתר';sp.href='https://www.bitpay.co.il/app/share-info?i=luhru3Ad&j=true';
+    sp.onclick=function(e){if(window.SRSupport){e.preventDefault();SRSupport.open()}};
     if(body.classList.contains('app')&&strip){
       var holder=strip.lastElementChild&&strip.lastElementChild.tagName==='SPAN'?strip.lastElementChild:strip.appendChild(document.createElement('span'));
-      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(sl)holder.appendChild(sl);if(ak)holder.appendChild(ak);holder.appendChild(b);
+      holder.className='tb';holder.textContent='';if(al)holder.appendChild(al);if(sl)holder.appendChild(sl);if(ak)holder.appendChild(ak);holder.appendChild(sp);holder.appendChild(b);
     }else{
       body.appendChild(b);
+      if(strip){var lasts=strip.lastElementChild||strip;lasts.insertBefore(sp,lasts.firstChild)}
       if(ak&&strip){var lastk=strip.lastElementChild||strip;lastk.insertBefore(ak,lastk.firstChild)}
       if(sl&&strip){var last=strip.lastElementChild||strip;last.insertBefore(sl,last.firstChild)}
       if(al&&strip){var last2=strip.lastElementChild||strip;last2.insertBefore(al,last2.firstChild)}
