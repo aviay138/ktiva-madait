@@ -12,14 +12,14 @@
 /* חדר הלימוד — shared styles */
 :root{color-scheme:light dark;
   --paper:#f1eee6;--ink:#121212;--mute:#5e5a52;--rule:#121212;--soft:#e4e0d5;
-  --ktiva:#00b3a4;--mavo:#2b3bff;--digital:#c6f432;--psych:#b5135f;--media:#17803d;
+  --ktiva:#00b3a4;--mavo:#2b3bff;--digital:#b4c692;--psych:#b5135f;--media:#17803d;
   --acc:var(--ink);--accInk:#fff;
   --display:"Karantina","Rubik",system-ui,sans-serif;
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#bfe24f;--psych:#e0508f;--media:#4cc47a;--rule:#57534b}}
-:root[data-theme="dark"]{--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#bfe24f;--psych:#e0508f;--media:#4cc47a;--rule:#57534b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#97aa76;--psych:#e0508f;--media:#4cc47a;--rule:#57534b}}
+:root[data-theme="dark"]{--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#97aa76;--psych:#e0508f;--media:#4cc47a;--rule:#57534b}
 .c-ktiva{--acc:var(--ktiva);--accInk:#121212}
 .c-mavo{--acc:var(--mavo);--accInk:#fff}
 .c-digital{--acc:var(--digital);--accInk:#121212}

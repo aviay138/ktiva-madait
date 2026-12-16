@@ -187,7 +187,7 @@
   '.cal .r .dt small{display:block;font-size:11.5px;color:var(--mute)}.cal .r.l{--x:var(--soft)}.cal .r.l .nm{display:block}.cal .r.l .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.cal .r.l.k-event .nm{font-weight:500}.cal .r.l .tg b{font-weight:500;border:1.5px solid var(--ink);padding:2px 8px}.cal .r.l.k-off .tg b{background:var(--digital);color:#121212}.cal .r.l.k-exam .tg b{background:var(--ktiva);color:#121212}'+
   '.cal .full{display:inline-block;margin-top:12px;font-weight:700;font-size:15px}';
   CSS+='.themebtn.ico{padding:0!important;width:44px;height:44px;display:inline-grid;place-items:center;line-height:0}.themebtn.ico svg{display:block}';
-  var COL={ktiva:['#00b3a4','#121212'],mavo:['#2b3bff','#fff'],digital:['#c6f432','#121212'],psych:['#b5135f','#fff'],media:['#17803d','#fff']};
+  var COL={ktiva:['#00b3a4','#121212'],mavo:['#2b3bff','#fff'],digital:['#a9bd84','#121212'],psych:['#b5135f','#fff'],media:['#17803d','#fff']};
 
   function searchForm(placeholder,c){var f=document.createElement('form');f.className='homesearch';f.action=ROOT+'search/';f.setAttribute('role','search');
     f.innerHTML='<input name="q" type="search" enterkeyhint="search" placeholder="'+esc(placeholder)+'" aria-label="חיפוש באתר">'+(c?'<input type="hidden" name="c" value="'+c+'">':'')+'<button type="submit">חיפוש</button>';return f}
