@@ -399,7 +399,7 @@ const DRILL=[["מהי תקשורת", 10], ["המודל ההיסטורי", 9], ["
 function drillHTML(){const m=store.get('mavo-drill-seen',{});let tot=0,done_=0,all=0;
   const t=DRILL.map((d,i)=>{const l=i+1,n=d[1];let a=0,ok=0;for(let q=1;q<=n;q++){const v=m['dr'+l+'-'+q];if(v!==undefined){a++;ok+=v}}all+=n;done_+=a;
     return `<a class="tile dt" href="../drill/#p=${l}&n=all&mode=practice&go=1"><span class="k">נושא ${l}${a===n?' · ✓ עברת על הכל':''}</span><span class="n">${d[0]}</span><span class="d">${n} שאלות · ענית על ${a}${a?` · ${ok} נכונות`:''}</span><i style="--p:${Math.round(100*a/n)}%"></i></a>`}).join('');
-  return `<div class="tiles"><a class="tile wide" href="../drill/"><span class="k">${done_} מתוך ${all}</span><span class="n">כל ${all} השאלות</span><span class="d">לבחור כמה נושאים יחד, תרגול או מבחן</span></a>${t}</div>`}
+  return `<div class="tiles"><a class="tile wide" href="../drill/"><span class="k">${done_} מתוך ${all}</span><span class="n">כל ${all} השאלות</span><span class="d">כל הנושאים יחד, תרגול או מבחן</span></a>${t}</div>`}
 
 /* ---------- HOME ---------- */
 function home(){

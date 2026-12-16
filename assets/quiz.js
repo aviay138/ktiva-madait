@@ -75,7 +75,7 @@
     diff:+document.querySelector('[name=diff]:checked').value,count:+document.querySelector('[name=count]:checked').value,
     onlyWrong:$('only-wrong').checked,timer:$('timer-on').checked}}
   function pool(s){return BANK.filter(q=>s.parts.includes(String(q.l))&&(!s.kinds||s.kinds.includes(q.k))&&(!s.diff||q.d===s.diff)&&(!s.onlyWrong||wrongSet.has(q.id)))}
-  function updateAvail(){
+  function updateAvail(){if(pick){const c=qa('#parts input:checked');pick.value=c.length===1?c[0].value:''}
     const s=settings(),n=pool(s).length,take=Math.min(n,s.count);
     $('avail').textContent=n?`${n} שאלות מתאימות · ${take} ייבחרו${wrongSet.size?` · ${wrongSet.size} מסומנות כטעויות`:''}`:'אין שאלות שמתאימות לבחירה. שנה את ההגדרות.';
     $('start').disabled=!n;
@@ -84,6 +84,14 @@
     store.set(SK,s);
   }
   $('setup').addEventListener('change',updateAvail);
+  // pick: במקום רשימה ארוכה, שדה בחירה אחד שברירת המחדל שלו היא כל הנושאים
+  let pick=null;
+  if(C.pick){const f=$('parts').closest('.field');
+    pick=document.createElement('select');pick.id='pick';pick.setAttribute('aria-label',PW);
+    pick.style.cssText='font:inherit;font-weight:700;width:100%;padding:13px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink)';
+    pick.innerHTML=`<option value="">כל ה${esc(C.partsLabel)}</option>`+partKeys.map(k=>`<option value="${k}">${k}. ${esc(PARTS[k])}</option>`).join('');
+    pick.onchange=()=>{qa('#parts input').forEach(i=>i.checked=!pick.value||i.value===pick.value);updateAvail()};
+    f.appendChild(pick);$('parts').hidden=$('parts-all').hidden=$('parts-none').hidden=true}
   $('parts-all').onclick=()=>{qa('#parts input').forEach(i=>i.checked=true);updateAvail()};
   $('parts-none').onclick=()=>{qa('#parts input').forEach(i=>i.checked=false);updateAvail()};
   if(hasKinds)$('kinds-all').onclick=()=>{qa('#kinds input').forEach(i=>i.checked=true);updateAvail()};
@@ -91,7 +99,7 @@
     const s=store.get(SK,null);if(!s)return;
     const set=(sel,fn)=>{const e=document.querySelector(sel);if(e)fn(e)};
     set(`[name=mode][value="${s.mode}"]`,e=>e.checked=true);
-    if(s.parts&&s.parts.length)qa('#parts input').forEach(i=>i.checked=s.parts.includes(i.value));
+    if(!C.pick&&s.parts&&s.parts.length)qa('#parts input').forEach(i=>i.checked=s.parts.includes(i.value));
     if(hasKinds&&s.kinds&&s.kinds.length)qa('#kinds input').forEach(i=>i.checked=s.kinds.includes(i.value));
     set(`[name=diff][value="${s.diff}"]`,e=>e.checked=true);
     set(`[name=count][value="${s.count}"]`,e=>e.checked=true);
