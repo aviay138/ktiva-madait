@@ -13,6 +13,8 @@
   const SEC=C.secPerQ||120,BOARD_MIN=C.boardMin||5;
   let BANK=[],run=null,timer=0,deadline=0,wrongSet=new Set(store.get(WK,[]));
   const saveWrong=()=>store.set(WK,[...wrongSet]);
+  // אילו שאלות כבר נענו (1 נכון, 0 טעות), כדי להראות התקדמות לפי נושא
+  const seen=(list)=>{const k=C.key+'-seen',m=store.get(k,{});list.forEach(x=>{if(x.ans!==null)m[x.q.id]=x.ans===0?1:0});store.set(k,m)};
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const LAST=/^(כל התשובות|כל הטענות|כל האמור|אף אחת|אף אחד|שתי התשובות|שני הפריטים|תשובות [אב] ו)/;
   function order(q){const idx=q.a.map((_,i)=>i);const fixed=idx.filter(i=>LAST.test(q.a[i].trim()));const rest=shuffle(idx.filter(i=>!fixed.includes(i)));return rest.concat(fixed)}
@@ -164,7 +166,7 @@
   }
   function choose(oi){
     const it=run.items[run.i];resetConfirm();
-    if(run.mode==='practice'){if(it.ans!==null)return;it.ans=oi;if(oi===0)wrongSet.delete(it.q.id);else wrongSet.add(it.q.id);saveWrong()}
+    if(run.mode==='practice'){if(it.ans!==null)return;it.ans=oi;if(oi===0)wrongSet.delete(it.q.id);else wrongSet.add(it.q.id);saveWrong();seen([it])}
     else it.ans=oi;
     render();
     if(run.mode==='practice'){const fb=$('feedback');requestAnimationFrame(()=>{const r=fb.getBoundingClientRect(),nb=document.querySelector('.navbar').offsetHeight;if(r.bottom>innerHeight-nb)window.scrollBy({top:r.bottom-(innerHeight-nb)+12,behavior:'smooth'})})}
@@ -187,7 +189,7 @@
 
   function finish(timeUp){
     clearInterval(timer);deadline=0;resetConfirm();
-    if(run.mode==='exam'){run.items.forEach(x=>{if(x.ans===null)return;if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
+    if(run.mode==='exam'){seen(run.items);run.items.forEach(x=>{if(x.ans===null)return;if(x.ans===0)wrongSet.delete(x.q.id);else wrongSet.add(x.q.id)});saveWrong()}
     const n=run.items.length,a=answeredN(),c=run.items.filter(x=>x.ans===0).length;
     $('pct').textContent=a?pct(c,a):'—';
     $('scoreline').textContent=a?`${c} נכונות מתוך ${a} שנענו`:'לא נענו שאלות';

@@ -34,6 +34,7 @@ h1,h2,h3,.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
 .tile .k{font-size:12px;color:var(--mute);letter-spacing:.02em}
 .tile .n{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:700;line-height:1.15}
 .tile .d{font-size:13px;color:var(--mute);line-height:1.4}
+a.tile{text-decoration:none;color:inherit}a.tile.wide{color:var(--accInk)}.tile.dt i{display:block;height:5px;margin-top:auto;border-radius:3px;background:linear-gradient(to left,var(--acc) var(--p),var(--line) var(--p))}.oldf{margin:18px 0}.oldf summary{cursor:pointer;font-weight:700;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
 .tile.wide{grid-column:1/-1;background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .tile.wide .k,.tile.wide .d{color:inherit;opacity:.75}
 .sec{font-size:13px;color:var(--mute);margin:22px 0 8px;font-weight:700}
@@ -394,6 +395,12 @@ function setBar(html){if(!html){bar.hidden=true;barIn.innerHTML='';return}bar.hi
 function topbar(title,meta){return `<div class="top"><button class="back" data-go="home">→ בית</button><div class="ttl">${title}</div><div class="meta">${meta||''}</div></div>`}
 function tally(ok){stats.ans++;if(ok)stats.ok++;saveStats()}
 
+const DRILL=[["מהי תקשורת", 10], ["המודל ההיסטורי", 9], ["המסורת הראשונה", 10], ["מסורת ההשפעות המוגבלות", 10], ["זרימה דו-שלבית ומנהיגי דעה", 9], ["שימושים וסיפוקים", 10], ["הפצת חידושים: שלבים וערוצים", 10], ["הפצת חידושים: קצב האימוץ", 8], ["המסורת השלישית", 9], ["הבניית המציאות", 9], ["טיפוח ומסגור", 8], ["סדר יום וטיוב", 10], ["סוציאליזציה", 8], ["ספירלת השתיקה", 10], ["פער הידע", 9], ["הגישה הפונקציונלית", 10], ["תפקידי התקשורת", 9], ["מחקרי קהל", 10], ["שאלות משולבות", 9], ["דטרמיניזם ומקלוהן", 9], ["איניס: זמן ומרחב", 6], ["מאירוביץ", 6]];
+function drillHTML(){const m=store.get('mavo-drill-seen',{});let tot=0,done_=0,all=0;
+  const t=DRILL.map((d,i)=>{const l=i+1,n=d[1];let a=0,ok=0;for(let q=1;q<=n;q++){const v=m['dr'+l+'-'+q];if(v!==undefined){a++;ok+=v}}all+=n;done_+=a;
+    return `<a class="tile dt" href="../drill/#p=${l}&n=all&mode=practice&go=1"><span class="k">נושא ${l}${a===n?' · ✓ עברת על הכל':''}</span><span class="n">${d[0]}</span><span class="d">${n} שאלות · ענית על ${a}${a?` · ${ok} נכונות`:''}</span><i style="--p:${Math.round(100*a/n)}%"></i></a>`}).join('');
+  return `<div class="tiles"><a class="tile wide" href="../drill/"><span class="k">${done_} מתוך ${all}</span><span class="n">כל ${all} השאלות</span><span class="d">לבחור כמה נושאים יחד, תרגול או מבחן</span></a>${t}</div>`}
+
 /* ---------- HOME ---------- */
 function home(){
   setBar('');
@@ -407,6 +414,9 @@ function home(){
   <p class="note" style="margin-top:0">כל החומר, פרק אחרי פרק: הסברים מלאים, תרשימים, דוגמאות מהחיים ושאלות קטנות בדרך.</p>
   <div class="trail">${CH.map((c,i)=>{const d=done.has(c.id),nx=!d&&CH.findIndex(x=>!done.has(x.id))===i;return `<button class="stop ${d?'done':''} ${nx?'next':''}" data-go="learn/${c.id}" style="--tc:var(--${chColor(c)})"><span class="dot">${d?'✓':i+1}</span><span class="tx"><small>${c.sub}</small><b>${c.t}</b>${nx?`<em>${pos[c.id]?'המשך מאיפה שעצרת ←':'התחל כאן ←'}</em>`:''}</span></button>`}).join('')}</div>
   <h2 class="hand big2">זירת האימון</h2>
+  <p class="note" style="margin-top:0">שאלות לפי נושא. מתחת לכל נושא רואים כמה שאלות יש בו וכמה כבר עשית.</p>
+  ${drillHTML()}
+  <details class="oldf"><summary>📁 כל התרגולים הקודמים</summary>
   <div class="tiles">
    <button class="tile wide" data-go="play/exam"><span class="k">סימולציה</span><span class="n">מבחן מדומה: 26 שאלות</span><span class="d">שאלות אמריקאיות מכל השיעורים ומהחומר של המבחן השני, עם הסבר אחרי כל תשובה.</span></button>
    <button class="tile" data-go="play/exam2" style="border-top:4px solid var(--t3)"><span class="k">למבחן השני</span><span class="n">החומר החדש</span><span class="d">12 שאלות: ספירלה, פער ידע ושיעור 9</span></button>
@@ -419,7 +429,9 @@ function home(){
    <button class="tile" data-go="order"><span class="k">רצפים</span><span class="n">סדר נכון</span><span class="d">שלבים, מעגלים וציר הזמן</span></button>
    <button class="tile" data-go="play/who"><span class="k">אנשים</span><span class="n">מי אמר?</span><span class="d">חוקרים, מחקרים ודמויות</span></button>
    <button class="tile" data-go="play/matrix"><span class="k">השוואה</span><span class="n">בוחן טבלה</span><span class="d">שאלות מתוך טבלת ההשוואה</span></button>
+     <a class="tile" href="../quiz/"><span class="k">מאגר</span><span class="n">תרגול שאלות</span><span class="d">664 שאלות לפי שיעורים וסוגים</span></a><a class="tile" href="../quiz/#k=hard"><span class="k">מאגר</span><span class="n">קשות במיוחד</span><span class="d">149 שאלות ברמת מבחן</span></a><a class="tile" href="../memory/"><span class="k">משחק</span><span class="n">זיכרון חוקרים</span><span class="d">חוקר מול המחקר שלו</span></a>
   </div>
+  </details>
   <p class="note">טיפ למבחן: אם אתה בטוח ששתי תשובות נכונות, כנראה התשובה היא ״כל התשובות נכונות״. ובשאלות דיון על הרשתות, אין תשובה אחת נכונה: מנמקים עם המושגים.</p>`;
 }
 
@@ -610,6 +622,7 @@ function route(){
 }
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 window.addEventListener('hashchange',route);
+window.addEventListener('pageshow',e=>{if(e.persisted)route()});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,#flash');if(!b)return;const d=b.dataset;
   if(d.go)return go(d.go);
