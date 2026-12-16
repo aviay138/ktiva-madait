@@ -8,7 +8,7 @@
     ['lesson-10/','סיכום שיעור 10','גישות טכנולוגיות, עם מעבר בין סיכום מלא למקוצר.'],
     ['lesson-9/','סיכום שיעור 9','נכתב מחדש ובהיר יותר, גם כן במלא ובמקוצר.'],
     ['learn/','זירת האימון','התקדמות לפי נושא, והתרגולים הקודמים בתיקייה אחת.']];
-  var MORE=[['timeline/','ציר זמן','המסורות, החוקרים והאסכולות לפי הסדר'],['learn/','צעד אחר צעד','לימוד בשלבים'],['memory/','זיכרון חוקרים','משחק התאמה'],['summary/','סיכום כל החומר','שיעורים 1–7'],['summary-2/','סיכום למבחן השני','']];
+  var MORE=[['timeline/','ציר זמן','המסורות, החוקרים והאסכולות לפי הסדר'],['learn/','צעד אחר צעד','לימוד בשלבים'],['memory/','זיכרון חוקרים','משחק התאמה'],['summary/','סיכום כל החומר','שיעורים 1–7'],['summary-2/','שיעור 7','']];
   function li(x){return '<li><a href="'+M+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></a></li>'}
   var st=document.createElement('style');st.textContent=
     '.wn{direction:rtl;width:min(560px,calc(100vw - 24px));max-height:85vh;padding:0;border:2px solid var(--ink,#121212);background:var(--paper,#f1eee6);color:var(--ink,#121212);box-shadow:-6px 6px 0 var(--ink,#121212)}'+
