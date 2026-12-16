@@ -166,8 +166,9 @@
     requestAnimationFrame(function(){var sp=document.querySelector('.sr-spacer');if(!sp){sp=document.createElement('div');sp.className='sr-spacer';sp.setAttribute('aria-hidden','true');document.body.appendChild(sp)}
       var r=dock.getBoundingClientRect();sp.style.height=r.height?Math.max(0,Math.round(innerHeight-r.top)+12)+'px':'0'})}
   /* בנייד הכפתורים הצפים מסתירים טקסט: מוצגים רק בראש הדף, ובתרגול שאלות בכלל לא */
-  function away(){var phone=matchMedia('(max-width:700px)').matches,quiz=document.body.classList.contains('app-quiz');
+  function away(){var phone=matchMedia('(max-width:700px)').matches,quiz=document.body.matches('.app-quiz,.no-dock');
     var hide=phone&&!reading&&panel.hidden&&(quiz||scrollY>80);
+    var th=document.querySelector('body > .themebtn');if(th&&phone)th.style.display=(quiz||scrollY>80)?'none':'';
     if(dock.hidden!==hide){dock.hidden=hide;if(!hide)place()}}
   function init(){
     var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
