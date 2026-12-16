@@ -7,9 +7,6 @@ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],
 const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
 document.querySelectorAll('.tp').forEach(tp=>{const l=+tp.id.slice(1),b=el('button','עוד דוגמה קשה +');b.type='button';b.className='more';const box=el('div');tp.querySelector('.tip').before(box,b);let queue,total=0;
 b.onclick=async()=>{let all;try{all=await load()}catch(e){b.textContent='לא נטען. לנסות שוב';return}
- if(!queue){queue=mix(all.filter(q=>q.l===l));total=queue.length}const q=queue.shift();if(!q)return;
- const d=el('div');d.className='hq';d.append(el('p',q.q));const why=el('p',q.e);why.hidden=true;
- const opts=mix(q.a.map((t,i)=>({t,ok:i===0}))).map(o=>{const x=el('button',o.t);x.type='button';x.onclick=()=>{if(!why.hidden)return;why.hidden=false;opts.forEach(y=>{if(y.o.ok)y.x.className='ok'});if(!o.ok)x.className='no';why.textContent=(o.ok?'נכון. ':'לא. ')+q.e;
-   try{const m=JSON.parse(localStorage.getItem('mavo-drill-seen'))||{};m[q.id]=o.ok?1:0;localStorage.setItem('mavo-drill-seen',JSON.stringify(m))}catch(e){}};d.append(x);return{o,x}});
- d.append(why);box.append(d);
+ if(!queue){const skip='dr1-8 dr2-8 dr2-9 dr3-3 dr4-7 dr4-9 dr5-2 dr6-3 dr6-10 dr8-6 dr9-7 dr9-9 dr14-9 dr14-10 dr15-3 dr15-9 dr16-5 dr17-6 dr18-9 dr20-2 dr20-4 dr22-5'.split(' ');/* שאלות שאי אפשר להבין בלי ארבע התשובות */queue=mix(all.filter(q=>q.l===l&&!skip.includes(q.id)));total=queue.length}const q=queue.shift();if(!q)return;
+ const d=el('div');d.className='ex';const a=el('details'),ans=el('p',q.a[0]),why=el('p',q.e);a.append(el('summary','מה התשובה?'),ans,why);ans.style.fontWeight='700';d.append(el('p',q.q),a);box.append(d);
  if(queue.length)b.textContent=`עוד דוגמה קשה + (נשארו ${queue.length} מתוך ${total})`;else{b.textContent='עברת על כל הדוגמאות בנושא ✓';b.disabled=true}}})})()</script></main><a class="totop" href="#top" aria-label="למעלה">↑</a></body></html>
