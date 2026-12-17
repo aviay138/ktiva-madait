@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>החזרה שלי · מבוא לתקשורת</title><meta name="description" content="בוחרים נושאים, קוראים את הסיכומים שלהם ומתרגלים רק עליהם.">
+<link rel="stylesheet" href="../../assets/site.css?v=16"><script src="../../assets/theme.js?v=65"></script><script src="../../assets/review.js?v=1"></script>
+<style>
+main.doc{padding-top:22px}
+.pick details{border:2px solid var(--ink);background:var(--paper);margin:0 0 10px;padding:10px 14px}
+.pick summary{cursor:pointer;font-weight:700}
+.pick label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.pick input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.acts a,.acts button{font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:10px 16px;cursor:pointer;text-decoration:none}
+.acts a.main{background:var(--ink);color:var(--paper)}
+@media print{.pick,.acts,.strip,.dochead{display:none}}
+</style></head>
+<body class="c-mavo"><div class="wrap"><div class="strip"><span><a href="../">→ מבוא לתקשורת</a></span><span><a href="../../">כל הקורסים</a></span></div></div>
+<header class="dochead"><div class="wrap"><span class="mono">מבוא לתקשורת</span><div class="t">החזרה שלי</div></div></header>
+<main class="doc">
+<p>מסמנים את הנושאים שרוצים לחזור עליהם. הסיכומים שלהם מופיעים כאן ברצף, והתרגול הוא רק עליהם. הבחירה נשמרת בדפדפן של המכשיר הזה.</p>
+<div class="pick" id="pick">טוען נושאים…</div>
+<div class="acts" id="acts"></div>
+<div id="out"></div>
+</main>
+<script>
+(function(){
+  var R=window.REVIEW,docs={},pick=document.getElementById('pick'),out=document.getElementById('out'),acts=document.getElementById('acts');
+  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+  function node(k){var it=R.items[k],d=docs[it.page];return d&&d.getElementById(it.id)}
+  /* הכותרת וכל מה שתחתיה, עד הכותרת הבאה באותה רמה או גבוהה ממנה */
+  function section(k){var h=node(k),lvl=+h.tagName[1],res=[h],n=h.nextElementSibling;
+    while(n&&!(/^H[1-3]$/.test(n.tagName)&&+n.tagName[1]<=lvl)){if(n.tagName!=='SCRIPT')res.push(n);n=n.nextElementSibling}
+    if(lvl===3){var intro=[],p=h.previousElementSibling;while(p&&!/^H[23]$/.test(p.tagName)){intro.unshift(p);p=p.previousElementSibling}
+      if(p&&p.tagName==='H2')res=intro.concat(res)}
+    return res}
+  function chosen(){var a=R.list();return Object.keys(R.items).filter(function(k){return a.indexOf(k)>-1&&node(k)}).sort(order)}
+  var pages=Object.keys(R.pages);
+  function order(a,b){var x=R.items[a],y=R.items[b];if(x.page!==y.page)return pages.indexOf(x.page)-pages.indexOf(y.page);
+    return node(a).compareDocumentPosition(node(b))&4?-1:1}
+  function topics(keys){return keys.map(function(k){return R.items[k].topic}).filter(function(t,i,a){return a.indexOf(t)===i}).sort(function(a,b){return a-b})}
+  function link(text,href,cls){var a=el('a',text,cls);a.href=href;return a}
+  function render(){
+    var keys=chosen();out.textContent='';acts.textContent='';
+    var wrong=R.wrong().length;
+    if(keys.length)acts.appendChild(link('תרגול על מה שבחרתי ←','../drill/#p='+topics(keys).join(',')+'&go=1','main'));
+    if(wrong)acts.appendChild(link('תרגול הטעויות שלי ('+wrong+')','../drill/#w=1&n=all&go=1'));
+    if(keys.length){
+      var pr=el('button','הדפסה או PDF');pr.type='button';pr.onclick=function(){print()};acts.appendChild(pr);
+      var cl=el('button','ניקוי הבחירה');cl.type='button';cl.onclick=function(){if(confirm('לנקות את כל הנושאים שבחרת?')){R.save([]);pick.querySelectorAll('input').forEach(function(i){i.checked=false});render()}};acts.appendChild(cl);
+    }else out.appendChild(el('p','עוד לא בחרת נושאים.'));
+    var shown=new Set();
+    keys.forEach(function(k){section(k).forEach(function(n){if(shown.has(n))return;shown.add(n);
+      var c=n.cloneNode(true),base=new URL('../'+R.items[k].page+'/',location.href);
+      c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});
+      [c].concat([].slice.call(c.querySelectorAll('[src],[href],[poster]'))).forEach(function(x){['src','href','poster'].forEach(function(a){var v=x.getAttribute&&x.getAttribute(a);if(v)x.setAttribute(a,new URL(v,base).href)})});
+      out.appendChild(c)})});
+  }
+  Promise.all(pages.map(function(p){return fetch('../'+p+'/').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+      docs[p]=new DOMParser().parseFromString(t,'text/html');
+      docs[p].querySelectorAll('main style').forEach(function(s){document.head.appendChild(s.cloneNode(true))})
+    }).catch(function(){})})).then(function(){
+    pick.textContent='';var sel=R.list();
+    pages.forEach(function(p){
+      var keys=Object.keys(R.items).filter(function(k){return R.items[k].page===p&&node(k)}).sort(order);
+      if(!keys.length){pick.appendChild(el('p','לא הצלחתי לטעון את '+R.pages[p]+'.'));return}
+      var d=el('details');d.appendChild(el('summary',R.pages[p]));
+      keys.forEach(function(k){var l=el('label'),i=el('input');i.type='checkbox';i.checked=sel.indexOf(k)>-1;
+        i.onchange=function(){R.toggle(k,i.checked);render()};l.appendChild(i);l.appendChild(el('span',node(k).textContent));d.appendChild(l)});
+      pick.appendChild(d)});
+    render();
+  });
+  addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+})();
+</script></body></html>

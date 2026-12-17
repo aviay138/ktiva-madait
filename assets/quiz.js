@@ -124,6 +124,7 @@
     if(h.get('k')&&hasKinds){const ks=h.get('k').split(',');qa('#kinds input').forEach(i=>i.checked=ks.includes(i.value))}
     if(h.get('d')){const e=document.querySelector(`[name=diff][value="${h.get('d')}"]`);if(e)e.checked=true}
     if(h.get('n')){const e=document.querySelector(`[name=count][value="${h.get('n')==='all'?9999:h.get('n')}"]`);if(e)e.checked=true}
+    if(h.get('w'))$('only-wrong').checked=true;
     return h.get('go')==='1';
   }
 
