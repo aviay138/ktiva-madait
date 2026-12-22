@@ -3,12 +3,12 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const BASE=process.env.BASE||'http://localhost:8765/';
 const C={ktiva:'כתיבה מדעית',mavo:'מבוא לתקשורת',digital:'תרבות דיגיטלית',psych:'פסיכולוגיה של התקשורת',media:'עיתונאות וכתיבה למדיה'};
-const TEXT=['media/tasks/','media/lesson-0/','media/lesson-1/','media/lesson-2/','media/lesson-3/','media/lesson-4/','media/lesson-5/','media/meeting-1/','media/lesson-6/','media/lesson-7/','media/lesson-9/','media/lesson-10/','media/lesson-11/','ktiva/explained/','ktiva/slides/','ktiva/summary/','ktiva/videos/','ktiva/lessons/','mavo/summary/','mavo/summary-2/','mavo/lesson-9/','mavo/lesson-10/','mavo/examples/','digital/summary/','digital/glossary/','digital/luddites/','digital/lesson-8/','digital/lesson-9/','digital/margalit/','digital/lesson-10/','digital/lesson-10-short/','digital/extras/','psych/lesson-1/','psych/lesson-2/','psych/lesson-3/','psych/lesson-4/','psych/lesson-5/','psych/lesson-6/','psych/lesson-7/','psych/lesson-8/','psych/lesson-9/'];
+const TEXT=['media/tasks/','media/lesson-0/','media/lesson-1/','media/lesson-2/','media/lesson-3/','media/lesson-4/','media/lesson-5/','media/meeting-1/','media/lesson-6/','media/lesson-7/','media/lesson-9/','media/lesson-10/','media/lesson-11/','ktiva/explained/','ktiva/slides/','ktiva/summary/','ktiva/videos/','ktiva/lessons/','mavo/summary/','mavo/summary-2/','mavo/lesson-9/','mavo/lesson-10/','mavo/examples/','digital/summary/','digital/glossary/','digital/luddites/','digital/lesson-8/','digital/lesson-9/','digital/margalit/','digital/lesson-10/','digital/lesson-10-short/','digital/extras/','psych/lesson-1/','psych/lesson-2/','psych/lesson-3/','psych/lesson-4/','psych/lesson-5/','psych/lesson-6/','psych/lesson-7/','psych/lesson-8/','psych/lesson-9/','psych/summary/'];
 const QZ=[['ktiva/exam/','BANK','המבחן לדוגמה של אילת'],['ktiva/learn/','QB','מסע הלימוד'],['ktiva/learn/','LIFE','מסע הלימוד'],['mavo/learn/','QB','צעד אחר צעד'],['digital/learn/','QB','צעד אחר צעד'],['digital/exam-a/','BANK','מבחן האמצע מועד א׳'],['digital/exam-b/','BANK','מבחן האמצע מועד ב׳'],['digital/lecturer-exams/','BANK','מבחנים לדוגמה מהמרצה'],['digital/learn/','LIFE','צעד אחר צעד'],['mavo/learn/','LIFE','צעד אחר צעד'],['psych/learn/','QB','צעד אחר צעד'],['psych/learn/','LIFE','צעד אחר צעד']];
 const JQ=[['ktiva/quiz/','תרגול שאלות'],['mavo/quiz/','תרגול שאלות'],['mavo/drill/','שאלות לפי נושא'],['digital/practice/','תרגול שאלות'],['psych/practice/','תרגול שאלות']]; // banks live in bank.json next to each page
 const strip=h=>String(h||'').replace(/[\u0591-\u05BD\u05BF-\u05C7]/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.route(/googleapis|gstatic/,r=>r.abort());
-const out=[];const seenQ=new Set();
+const out=[];const seenQ=new Set();const seenT=new Set(); // the full summaries repeat the lesson pages: index each text once per course
 for(const u of TEXT){await p.goto(BASE+u);await p.waitForTimeout(150);
   const page=await p.evaluate(()=>{const t=document.title.split('·')[0].trim();const items=[];let h2=null,h3=null;
     const main=document.querySelector('main')||document.body;
@@ -22,7 +22,7 @@ for(const u of TEXT){await p.goto(BASE+u);await p.waitForTimeout(150);
       const h=h3||h2;items.push({a:h?h.id:'',h:[h2&&h2.t,h3&&h3.t].filter(Boolean).join(' › '),x:tx})});
     return {t,items}});
   const c=u.split('/')[0];
-  for(const it of page.items)out.push({k:'s',c,p:page.t,h:it.h,x:it.x,u:u+(it.a?'#'+encodeURIComponent(it.a):'')});
+  for(const it of page.items){const tk=c+it.x;if(seenT.has(tk))continue;seenT.add(tk);out.push({k:'s',c,p:page.t,h:it.h,x:it.x,u:u+(it.a?'#'+encodeURIComponent(it.a):'')})}
 }
 for(const [u,label] of JQ){await p.goto(BASE+u);await p.waitForTimeout(300);
   const arr=await p.evaluate(()=>fetch('bank.json').then(r=>r.json()));const c=u.split('/')[0];

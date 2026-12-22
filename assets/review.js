@@ -27,7 +27,7 @@
     var st=document.createElement('style');st.textContent='.rvbtn{display:block;margin:4px 0 12px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:4px 12px;cursor:pointer}.rvbtn[aria-pressed=true]{background:var(--ink);color:var(--paper)}.rvbar{position:fixed;inset-inline-start:14px;bottom:14px;z-index:30;background:var(--ink);color:var(--paper)!important;padding:9px 14px;font-size:14px;text-decoration:none!important}@media print{.rvbtn,.rvbar{display:none}}';document.head.appendChild(st);
     var bar=document.createElement('a');bar.className='rvbar';bar.href='../review/';document.body.appendChild(bar);
     function count(){var n=list().length;bar.textContent='החזרה שלי ('+n+') ←';bar.hidden=!n}
-    Object.keys(ITEMS).forEach(function(k){var it=ITEMS[k];if(it.page!==page)return;var h=document.getElementById(it.id);if(!h)return;
+    Object.keys(ITEMS).forEach(function(k){var it=ITEMS[k];if(it.page!==page&&page!=='summary')return;var h=document.getElementById(it.id);if(!h)return;
       var b=document.createElement('button');b.type='button';b.className='rvbtn';
       function paint(){var on=list().indexOf(k)>-1;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ בחזרה שלי':'+ הוסף לחזרה שלי'}
       b.onclick=function(){toggle(k,list().indexOf(k)<0);paint();count()};paint();h.insertAdjacentElement('afterend',b)});
