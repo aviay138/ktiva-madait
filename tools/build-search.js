@@ -14,6 +14,7 @@ for(const u of TEXT){await p.goto(BASE+u);await p.waitForTimeout(150);
     const main=document.querySelector('main')||document.body;
     main.querySelectorAll('h2,h3,p,li,dd,blockquote,tr').forEach(el=>{
       if(el.closest('nav,.toc,header,.foot,.tea'))return;
+      if(location.pathname.includes('/psych/')&&el.closest('#short'))return; // short version repeats the full one
       if(el.tagName==='H2'){h2={id:el.id,t:el.textContent.trim()};h3=null;return}
       if(el.tagName==='H3'){h3={id:el.id,t:el.textContent.trim()};return}
       if(el.tagName==='LI'&&el.querySelector('p,li'))return;
