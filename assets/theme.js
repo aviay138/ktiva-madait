@@ -150,6 +150,11 @@
   '.hdoor{display:inline-block;vertical-align:-5px;margin-inline-start:8px;color:var(--ink);animation:hdoor 1.2s ease both;transition:opacity 1s}.hdoor.fade{opacity:0}@keyframes hdoor{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}'+
   '.sitefoot{max-width:1080px;margin:0 auto;padding:14px 20px 120px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--mute)}.sitefoot.pad{padding-bottom:170px}.sitefoot a{color:var(--ink);font-weight:700}'+
   '.sitefoot .sr-wa{display:inline-block;margin-top:6px;border:2px solid currentColor;padding:3px 10px;font-weight:700;text-decoration:none;white-space:nowrap}'+
+  '.nextexam{padding-top:18px}.nextexam[hidden]{display:none}.nextexam .bx{border:2px solid var(--ink);padding:18px 16px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}'+
+  '.nextexam h2{margin:0;font-size:17px;font-weight:700;line-height:1.2}.nextexam .cs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}'+
+  '.nextexam a.c{background:var(--x);color:var(--xi);font-weight:700;font-size:18px;padding:5px 12px;text-decoration:none}'+
+  '.nextexam .n{font-family:var(--display);font-size:clamp(56px,16vw,104px);line-height:.95;font-weight:700}'+
+  '.nextexam .w{font-size:16px}.nextexam .af{font-size:15px;color:var(--mute)}.nextexam a.all{font-size:14px;color:inherit;padding:6px}'+
   '.nowbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:26px 0 8px}'+
   '.nowbar a{display:flex;flex-direction:column;gap:2px;border:2px solid var(--ink);padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--paper);transition:transform .12s,box-shadow .12s;position:relative}'+
   '.nowbar a:hover{transform:translate(3px,-3px);box-shadow:-6px 6px 0 var(--ink)}'+
@@ -284,6 +289,22 @@
       var hero=document.querySelector('.hero'),cards2=[];
       var L=get('studyroom-last',null);
       if(L&&L.u&&COURSES[L.c]){var lp2=/learn/.test(L.u)?learnProg(L.c):'';cards2.push('<a href="'+ROOT+L.u+'"><span class="k">להמשיך · '+esc(COURSES[L.c].n)+' · '+ago(L.ts)+'</span><b>'+esc(L.t)+'</b><span class="s">'+(lp2||'לחצו כדי לחזור למקום שבו עצרתם')+'</span><span class="go">←</span></a>')}
+      /* next exam: big centred countdown at the very top, recounted when the day changes */
+      if(hero){
+        var nx=document.createElement('section');nx.className='nextexam wrap';nx.setAttribute('aria-label','המבחנים הבאים');
+        var nxKey='';
+        var drawNext=function(){
+          var gs=[];upcoming().forEach(function(x){var g=gs[gs.length-1];if(g&&+g.d===+x.d)g.x.push(x);else gs.push({d:x.d,n:x.n,x:[x]})});
+          var key=gs.map(function(g){return +g.d+':'+g.n}).join();if(key===nxKey&&nx.innerHTML)return;nxKey=key;
+          nx.hidden=!gs.length;if(!gs.length)return;
+          var g=gs[0],r=gs[1],chip=function(x){return '<a class="c" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+x.c+'/">'+esc(COURSES[x.c].n)+'</a>'};
+          nx.innerHTML='<div class="bx"><h2>'+(g.x.length>1?'המבחנים הבאים':'המבחן הבא')+'</h2><div class="cs">'+g.x.map(chip).join('')+'</div>'+
+            '<b class="n">'+inDays(g.n)+'</b><span class="w">'+dstr(g.d)+' · סוף סמסטר, '+esc(g.x[0].t)+'</span>'+
+            (r?'<span class="af">אחר כך: <strong>'+r.x.map(function(x){return esc(COURSES[x.c].n)}).join(' + ')+'</strong>, '+inDays(r.n)+' ('+r.d.getDate()+'.'+(r.d.getMonth()+1)+')</span>':'')+
+            '<a class="all" href="'+ROOT+'luz/">לכל תאריכי המבחנים ←</a></div>'};
+        drawNext();hero.parentNode.insertBefore(nx,hero);
+        setInterval(drawNext,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)drawNext()});
+      }
       if(hero){hero.appendChild(searchForm('מה לחפש? מושג, חוקר, מודל, שאלה…'))}
       /* a quiet secret: tap the footer name three times, and a small door appears */
       (function(){var fn=document.querySelector('.wrap > .foot span');if(!fn)return;var n=0,t=0,shown=false;fn.style.cursor='default';
