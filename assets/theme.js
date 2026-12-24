@@ -29,9 +29,6 @@
   };
   /* Exam dates (YYYY-MM-DD). Add a date here and the countdown appears on the home page and the course page. */
   var EXAMS=[
-    {c:'digital',d:'2026-11-25',t:'מבחן אמצע',g:'mid'},
-    {c:'mavo',d:'2026-12-02',t:'מבחן אמצע',g:'mid'},
-    {c:'ktiva',d:'2026-12-08',t:'מבחן אמצע',g:'mid',h:13},
     {c:'digital',d:'2027-01-12',t:'מועד א׳',g:'a'},
     {c:'mavo',d:'2027-01-12',t:'מועד א׳',g:'a'},
     {c:'psych',d:'2027-01-20',t:'מועד א׳',g:'a'},
@@ -259,8 +256,8 @@
         var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,o:over(x),d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
         rows.sort(function(a,b){return a.d-b.d||(a.ev?1:0)-(b.ev?1:0)});
         var nextD=null;rows.forEach(function(r){if(!r.ev&&!r.o&&r.d>=today&&(!nextD||r.d<nextD))nextD=+r.d});
-        var G={mid:'מבחני אמצע הסמסטר',a:'מועדי א׳',b:'מועדי ב׳'},html='';
-        ['mid','a','b'].forEach(function(g){var rs=rows.filter(function(r){return r.g===g});if(!rs.length)return;html+='<h3>'+G[g]+'</h3>';
+        var G={a:'מבחני סוף סמסטר · מועדי א׳',b:'מועדי ב׳'},html='';
+        ['a','b'].forEach(function(g){var rs=rows.filter(function(r){return r.g===g});if(!rs.length)return;html+='<h3>'+G[g]+'</h3>';
           rs.forEach(function(r){var past=r.ev?r.d<today:r.o,n=Math.round((r.d-today)/864e5),isNext=!r.ev&&+r.d===nextD;
             var dt='<span class="dt"><b>'+r.d.getDate()+'.'+(r.d.getMonth()+1)+'</b>יום '+DAYS[r.d.getDay()]+'</span>';
             if(r.ev){html+='<div class="r ev'+(past?' past':'')+'">'+dt+'<span class="nm">'+esc(r.t)+'</span><span class="tg"></span></div>';return}

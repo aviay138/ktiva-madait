@@ -81,10 +81,10 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 @media (max-width:480px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../../assets/app.css?v=5"><script src="../../assets/theme.js?v=66"></script>
+<link rel="stylesheet" href="../../assets/app.css?v=5"><script src="../../assets/theme.js?v=67"></script>
 
 </head><body class="app app-quiz c-digital">
-<header class="ahead"><div class="ahd"><div class="strip"><a href="../#practice">→ תרבות דיגיטלית</a><span>4 מבחנים · 100 שאלות</span></div><h1>מבחנים לדוגמה מהמרצה</h1><p>כל המבחנים שהמרצה פרסם: שני מבחני הדוגמה מ-2025 ושני מבחני האמצע מ-2026. בוחרים מבחן אחד או את כל 100 השאלות יחד. סדר התשובות מעורבב מחדש בכל פעם, ויש הסבר לכל שאלה.</p></div></header>
+<header class="ahead"><div class="ahd"><div class="strip"><a href="../#practice">→ תרבות דיגיטלית</a><span>4 מבחנים · 100 שאלות</span></div><h1>מבחנים לדוגמה מהמרצה</h1><p>כל המבחנים שהמרצה פרסם: שני מבחני הדוגמה מ-2025 ושני מבחנים לתרגול מ-2026. בוחרים מבחן אחד או את כל 100 השאלות יחד. סדר התשובות מעורבב מחדש בכל פעם, ויש הסבר לכל שאלה.</p></div></header>
 <div class="wrap">
   
 
@@ -94,8 +94,8 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
       <div class="modes xpick">
         <label class="chip mode"><input type="radio" name="xam" value="1" checked><span><b>דוגמה 2025 · מועד א׳</b><small>מבחן לדוגמה מהשנה שעברה, 25 שאלות</small></span></label>
         <label class="chip mode"><input type="radio" name="xam" value="2"><span><b>דוגמה 2025 · מועד ב׳</b><small>מבחן לדוגמה מהשנה שעברה, 25 שאלות</small></span></label>
-        <label class="chip mode"><input type="radio" name="xam" value="3"><span><b>מבחן האמצע 2026 · מועד א׳</b><small>25.11.26, 25 שאלות</small></span></label>
-        <label class="chip mode"><input type="radio" name="xam" value="4"><span><b>מבחן האמצע 2026 · מועד ב׳</b><small>9.12.26, 25 שאלות</small></span></label>
+        <label class="chip mode"><input type="radio" name="xam" value="3"><span><b>מבחן לתרגול 2026 · א׳</b><small>25 שאלות</small></span></label>
+        <label class="chip mode"><input type="radio" name="xam" value="4"><span><b>מבחן לתרגול 2026 · ב׳</b><small>25 שאלות</small></span></label>
         <label class="chip mode"><input type="radio" name="xam" value="all"><span><b>כל השאלות</b><small>100 שאלות מארבעת המבחנים, בסדר אקראי</small></span></label>
       </div>
     </div>
@@ -148,7 +148,7 @@ th{font-size:.8rem;color:var(--muted);font-weight:700}
 </div>
 
 <script>
-const LESSONS={"1": "מבחן 1 · דוגמה 2025, מועד א׳", "2": "מבחן 2 · דוגמה 2025, מועד ב׳", "3": "מבחן 3 · מבחן האמצע 2026, מועד א׳", "4": "מבחן 4 · מבחן האמצע 2026, מועד ב׳"};
+const LESSONS={"1": "מבחן 1 · דוגמה 2025, מועד א׳", "2": "מבחן 2 · דוגמה 2025, מועד ב׳", "3": "מבחן 3 · מבחן לתרגול 2026, א׳", "4": "מבחן 4 · מבחן לתרגול 2026, ב׳"};
 const $=id=>document.getElementById(id);
 let BANK=[],run=null;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

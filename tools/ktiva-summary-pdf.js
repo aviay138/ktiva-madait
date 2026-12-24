@@ -30,7 +30,7 @@ await p.evaluate(()=>{
    .wrap>.strip,.dochead .mono,.dochead .pdf,.morenav,.themebtn,.srname,.srboard,.installbox,.ticker{display:none!important}
    .dochead{background:none!important;border:0!important;padding:0!important;margin:0 0 6mm!important}
    .dochead .t{font-family:inherit!important;font-size:22pt!important;font-weight:700!important;line-height:1.2!important;margin:0!important;color:#111!important}
-   .dochead .wrap:after{content:"כתיבה מדעית · לקראת מבחן האמצע";display:block;font-size:10.5pt;color:#555;margin-top:2mm}
+   .dochead .wrap:after{content:"כתיבה מדעית";display:block;font-size:10.5pt;color:#555;margin-top:2mm}
    .doc{font-size:11pt!important;color:#111!important}
    .doc strong,.doc b{background:none!important;font-weight:700!important;color:inherit!important}
    .doc a{color:inherit!important;text-decoration:none!important}
