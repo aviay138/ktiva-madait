@@ -4,6 +4,7 @@ Run from the repo root after adding or rebuilding pages:  python3 tools/seo.py  
 New page: add a line to PAGES. Pages in SKIP stay out of the sitemap."""
 import glob, html, json, re
 BASE = 'https://limud.avihaydigital.com/'
+SITE = 'חדר הלימוד של אביחי'  # the site's name everywhere
 C = {'mavo': 'מבוא לתקשורת', 'digital': 'תרבות דיגיטלית', 'psych': 'פסיכולוגיה של התקשורת',
      'ktiva': 'כתיבה מדעית', 'media': 'עיתונאות וכתיבה למדיה', 'photo': 'סדנת צילום ועריכה'}
 # redirects, site tools, private corner, and the lecturers' own material
@@ -11,7 +12,7 @@ SKIP = {'sheket/', 'search/', 'mavo/hai/', 'mavo/hard/', 'digital/set1/', 'digit
         'mavo/gemini-review.html', 'digital/lecturer-exams/', 'ktiva/exam/', 'ktiva/slides/', 'media/tasks/', 'media/prompt/', 'media/meeting-1/'}
 # path: (title without the course name, description or None to keep the current one)
 PAGES = {
- '': ('חדר הלימוד | סיכומים ותרגול לתואר בתקשורת', 'חדר הלימוד: סיכומים, מאגרי שאלות ולימוד צעד אחר צעד לתואר בתקשורת. מבוא לתקשורת, פסיכולוגיה של התקשורת, תרבות דיגיטלית, כתיבה מדעית ועוד.'),
+ '': (f'{SITE} | סיכומים ותרגול לתואר בתקשורת', 'חדר הלימוד: סיכומים, מאגרי שאלות ולימוד צעד אחר צעד לתואר בתקשורת. מבוא לתקשורת, פסיכולוגיה של התקשורת, תרבות דיגיטלית, כתיבה מדעית ועוד.'),
  'mavo/': ('מבוא לתקשורת: סיכומים, שאלות ותרגול', 'סיכומים ותרגול לקורס מבוא לתקשורת: שלוש המסורות, שימושים וסיפוקים, סדר יום, הבניית המציאות, ספירלת השתיקה ופער הידע.'),
  'digital/': ('תרבות דיגיטלית: סיכומים, קריאות ותרגול', 'סיכומים ותרגול לקורס תרבות דיגיטלית: תולדות הרשת, טכנולוגיה וחברה, ויקיפדיה, הזנב הארוך, בינה מלאכותית, טרקל וסייברפסיכולוגיה.'),
  'psych/': ('פסיכולוגיה של התקשורת: סיכומים ותרגול', 'סיכומים ותרגול לקורס פסיכולוגיה של התקשורת: קונפורמיות וציות, שימושים וסיפוקים, מאסלו, טיפוח, שכנוע, עמדות ודיסוננס קוגניטיבי.'),
@@ -119,10 +120,13 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     title, desc = one(r'<title>(.*?)</title>', s), one(r'<meta name="description" content="(.*?)"', s)
     if path in PAGES:
         t, d = PAGES[path]; desc = d or desc
-        title = t if path == '' else f'{t} · חדר הלימוד' if hub else f'{t} · {course}'
+        title = t if path == '' else f'{t} · {SITE}' if hub else f'{t} · {course}'
     elif path.startswith('digital/readings/') and 'סיכומי קריאה' in title:
         t = re.sub(r'^קריאת (חובה \d+|רשות): ', '', title.split(' · ')[0]); title = f'{t}: סיכום קריאה · {course}'
     elif path not in SKIP and not path.startswith(('about/', 'ask/', 'luz/', 'digital/readings/')): print('NOT IN PAGES', path)
+    title = re.sub(r'חדר הלימוד(?! של אביחי)', SITE, title)
+    # hand-written sharing tags on the home and course pages
+    s = re.sub(r'(<meta (?:property|name)="(?:og:site_name|og:title|twitter:title|og:image:alt|twitter:image:alt)" content=")([^"]*)', lambda m: m[1] + re.sub(r'חדר הלימוד(?! של אביחי)', SITE, m[2]), s)
     url = BASE + path
     # title and description
     s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(title, quote=False)}</title>', s, count=1, flags=re.S)
@@ -134,12 +138,12 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     b = []
     if 'rel="canonical"' not in s: b.append(f'<link rel="canonical" href="{url}">')
     if 'property="og:title"' not in s:
-        b += ['<meta property="og:type" content="article">', '<meta property="og:locale" content="he_IL">', '<meta property="og:site_name" content="חדר הלימוד">',
+        b += ['<meta property="og:type" content="article">', '<meta property="og:locale" content="he_IL">', f'<meta property="og:site_name" content="{SITE}">',
               f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{BASE}assets/og-image.png">', '<meta name="twitter:card" content="summary_large_image">']
         if desc: b.append(f'<meta property="og:description" content="{esc(desc)}">')
-    if path == '': ld = {'@type': 'WebSite', 'name': 'חדר הלימוד', 'url': BASE, 'inLanguage': 'he', 'description': desc}
+    if path == '': ld = {'@type': 'WebSite', 'name': SITE, 'url': BASE, 'inLanguage': 'he', 'description': desc}
     elif course:
-        items = [('חדר הלימוד', BASE), (course, BASE + path.split('/')[0] + '/')] + ([] if hub else [(title.split(' · ')[0], url)])
+        items = [(SITE, BASE), (course, BASE + path.split('/')[0] + '/')] + ([] if hub else [(title.split(' · ')[0], url)])
         ld = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': u} for i, (n, u) in enumerate(items, 1)]}
     else: ld = None
     if ld: b.append('<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', **ld}, ensure_ascii=False).replace('</', '<\\/') + '</script>')
