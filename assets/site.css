@@ -1,7 +1,3 @@
-@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC}
-@font-face{font-family:'Poster';font-style:normal;font-display:swap;font-weight:100 900;size-adjust:60%;src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'Poster';font-style:normal;font-display:swap;font-weight:100 900;size-adjust:60%;src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/karantina-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/karantina-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/karantina-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -177,13 +173,7 @@ a{color:inherit}
 @media print{.doc figure.vid{margin:0 0 3mm;break-inside:avoid}.doc figure.vid iframe{display:none}.doc figure.vid a{text-decoration:underline!important}}
 
 /* ---------- poster skin (Dec 2026) ---------- */
-:root{--display:"Poster","Karantina","Rubik",system-ui,sans-serif;--sans:"Heebo",system-ui,sans-serif;--mono:"Heebo",system-ui,sans-serif}
-h1,h2,h3,h4,b,strong{letter-spacing:-.01em}
-.chead h1,.dochead .t,.sec h2,.card h3,.cat b,.nowbar b,.cal h2,.cal .r .dt b{font-weight:900!important;letter-spacing:-.03em}
-.chead h1{line-height:.62;font-size:clamp(88px,23vw,200px);padding-top:148px;background:left top/132px 132px no-repeat}
-.dochead .t{line-height:.64;font-size:clamp(66px,17vw,130px);padding:4px 0 6px}
-.card h3,.cat b{line-height:.68}
-.doc h1{line-height:.64;font-weight:900;letter-spacing:-.03em;padding-top:24px}
+.chead h1{padding-top:136px;background:left top/126px 126px no-repeat}
 .dochead .wrap{position:relative}
 .dochead .wrap{padding-top:78px;background:left 20px top/96px 96px no-repeat}
 .c-mavo .chead h1,.c-mavo .dochead .wrap{background-image:url(art/mavo.svg)}
