@@ -3,6 +3,7 @@ breadcrumbs, related links, sitemap.xml and robots.txt.
 Run from the repo root after adding or rebuilding pages:  python3 tools/seo.py   (safe to run again)
 New page: add a line to PAGES. Pages in SKIP stay out of the sitemap."""
 import glob, html, json, re
+from concepts import CONCEPTS  # concept pages bring their own title and description
 BASE = 'https://limud.avihaydigital.com/'
 SITE = 'חדר הלימוד של אביחי'  # the site's name everywhere
 C = {'mavo': 'מבוא לתקשורת', 'digital': 'תרבות דיגיטלית', 'psych': 'פסיכולוגיה של התקשורת',
@@ -126,7 +127,7 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
         if path in BRAND: title = f'{t} · {SITE}' if course in t else f'{t} · {course} · {SITE}'
     elif path.startswith('digital/readings/') and 'סיכומי קריאה' in title:
         t = re.sub(r'^קריאת (חובה \d+|רשות): ', '', title.split(' · ')[0]); title = f'{t}: סיכום קריאה · {course}'
-    elif path not in SKIP and not path.startswith(('about/', 'ask/', 'luz/', 'digital/readings/')): print('NOT IN PAGES', path)
+    elif path not in SKIP and path.strip('/') not in CONCEPTS and not path.startswith(('about/', 'ask/', 'luz/', 'digital/readings/')): print('NOT IN PAGES', path)
     title = re.sub(r'חדר הלימוד(?! של אביחי)', SITE, title)
     # hand-written sharing tags on the home and course pages
     s = re.sub(r'(<meta (?:property|name)="(?:og:site_name|og:title|twitter:title|og:image:alt|twitter:image:alt)" content=")([^"]*)', lambda m: m[1] + re.sub(r'חדר הלימוד(?! של אביחי)', SITE, m[2]), s)

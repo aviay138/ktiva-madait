@@ -1,5 +1,6 @@
 // Builds assets/search-index.json for the site search page.
 // Run from the repo root while serving it:  python3 -m http.server 8765 & node tools/build-search.js
+// after this script, run python3 tools/concepts.py: it adds the concept pages to the index
 const {chromium}=require('playwright');const fs=require('fs');
 const BASE=process.env.BASE||'http://localhost:8765/';
 const C={ktiva:'כתיבה מדעית',mavo:'מבוא לתקשורת',digital:'תרבות דיגיטלית',psych:'פסיכולוגיה של התקשורת',media:'עיתונאות וכתיבה למדיה'};

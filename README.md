@@ -5,3 +5,5 @@
 https://aviay138.github.io/ktiva-madait/
 
 אחרי הוספה או בנייה מחדש של דפים: `python3 tools/seo.py` (כותרות, תיאורים, sitemap וקישורים בין נושאים).
+
+דפי מושגים: עורכים את `tools/concepts.py` ואז מריצים `python3 tools/concepts.py && python3 tools/seo.py`.
