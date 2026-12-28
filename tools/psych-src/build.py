@@ -31,7 +31,7 @@ for n, pairs in FIX.items():
 TITLES, parts = {}, []
 for n in range(1, 7):
     s = open(f'psych/lesson-{n}/index.html').read()
-    TITLES[n] = re.search(r'<div class="t">(.*?)</div>', s)[1]
+    TITLES[n] = re.search(r'<(?:div|h1) class="t">(.*?)</(?:div|h1)>', s)[1]
     body = s[s.index('</nav>', s.index('<nav class="toc">')) + 6: s.index('<nav class="lnav">')]
     body = re.sub(r'<p class="mono".*?</p>', '', body, flags=re.S)
     body = re.sub(r'<h3([^>]*)>(.*?)</h3>', r'<h4\1>\2</h4>', body)
@@ -42,7 +42,7 @@ tmpl = open('psych/lesson-1/index.html').read()
 head = tmpl[:tmpl.index('<nav class="toc">')]
 head = head.replace('<title>שיעור 1 · פסיכולוגיה של התקשורת</title>', '<title>הסיכום המלא · פסיכולוגיה של התקשורת</title>')
 head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="הסיכום המלא של הקורס פסיכולוגיה של התקשורת, שיעורים 1 עד 6">', head)
-head = re.sub(r'(<header class="dochead" id="top"><div class="wrap"><span class="mono">).*?(</span><div class="t">).*?(</div>).*?(</div></header>)', r'\1 04 · פסיכולוגיה של התקשורת · כל הקורס\2הסיכום המלא\3<a class="pdf" href="../files/psych-summary.pdf" download="פסיכולוגיה של התקשורת - הסיכום המלא.pdf">הורדה כ-PDF ↓</a>\4', head, flags=re.S)
+head = re.sub(r'(<header class="dochead" id="top"><div class="wrap"><span class="mono">).*?(</span><(?:div|h1) class="t">).*?(</(?:div|h1)>).*?(</div></header>)', r'\1 04 · פסיכולוגיה של התקשורת · כל הקורס\2הסיכום המלא\3<a class="pdf" href="../files/psych-summary.pdf" download="פסיכולוגיה של התקשורת - הסיכום המלא.pdf">הורדה כ-PDF ↓</a>\4', head, flags=re.S)
 full = head + '<nav class="toc"><span class="mono">תוכן העניינים</span><ol>' + ''.join(f'<li><a href="#lesson-{n}">{t}</a></li>' for n, t in TITLES.items()) + '</ol></nav>' + ''.join(parts) + '\n</main><a class="totop" href="#top" aria-label="למעלה">↑</a></body></html>\n'
 os.makedirs('psych/summary', exist_ok=True); open('psych/summary/index.html', 'w').write(full)
 p = 'psych/index.html'; s = open(p).read()
