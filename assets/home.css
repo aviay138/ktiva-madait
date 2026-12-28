@@ -2,14 +2,7 @@
 .home .examline{background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;font-size:15px;line-height:1.35}
 .home .examline[hidden]{display:none}
 .home .examline a{color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:4px 0}.home .examline a:hover{text-decoration:underline}
-.home .examline i{font-style:normal}.home .examline b{color:#c8f135;font-family:var(--display);font-weight:700;white-space:nowrap;font-size:30px;line-height:.9}
-.home .hero{position:relative;overflow:hidden;padding:0;max-width:none;height:102vw;--lime:#c8f135;--yel:#ffc400;--pink:#ff7fb2}
-.home .hero i{position:absolute;display:block}
-.home .s1{width:58vw;height:58vw;border-radius:50%;background:var(--lime);left:-7vw;top:5vw}
-.home .s2{width:39vw;height:39vw;border-radius:0 100% 0 0;transform:scaleX(-1);background:var(--yel);right:0;bottom:0}
-.home .s3{width:29vw;height:29vw;background:var(--pink);left:0;bottom:0}
-.home .hero h1{position:absolute;top:5.5vw;right:4.6vw;margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:.64;font-size:82vw}
-.home .hero h1 span{display:block}.home .hero h1 span+span{font-size:47vw;margin-top:4.5vw;line-height:.66}
+.home .examline i{font-style:normal}.home .examline b{color:#ffd92e;font-family:var(--display);font-weight:700;white-space:nowrap;font-size:30px;line-height:.9}
 .home .intro{padding-top:22px;padding-bottom:24px}.home .intro p{margin:0;font-size:18px;line-height:1.5;max-width:560px}
 .home .homesearch{border:0;border-bottom:3px solid var(--ink)!important;margin:14px 0 0;box-shadow:none!important;background:none;max-width:560px}
 .home .homesearch input{padding:13px 0}.home .homesearch button{margin:6px 0}
@@ -35,10 +28,6 @@
 .poster:focus-visible{outline:4px solid var(--pi);outline-offset:-9px}
 .home .foot{border-top:0;padding-bottom:8px}
 @media (min-width:860px){
- .home .hero{height:27vw;max-height:520px}
- .home .hero h1{display:flex;gap:.24em;top:50%;transform:translateY(-52%);right:3vw;font-size:29vw}
- .home .hero h1 span+span{font-size:inherit;margin:0}
- .home .s1{width:25vw;height:25vw;left:34vw;top:1vw}.home .s2{width:17vw;height:17vw}.home .s3{width:13vw;height:13vw}
  .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
  .poster{min-height:330px;padding:24px}.poster img{width:170px;height:170px}.poster h2{font-size:clamp(44px,4.6vw,70px)}
  .poster.big{grid-column:span 2;min-height:420px;padding:28px}.poster.big img{width:320px;height:320px}
@@ -46,6 +35,14 @@
  .poster.big h2{font-size:clamp(80px,9.4vw,150px)}
 }
 @media (prefers-reduced-motion:reduce){.poster img{transition:none}.poster:hover img{transform:none}}
-:root[data-theme="dark"] .home .hero{--lime:#4f6400;--yel:#7a5c00;--pink:#8a2f58}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .home .hero{--lime:#4f6400;--yel:#7a5c00;--pink:#8a2f58}}
 @media (min-width:860px){.poster.c-luz h2 br{display:none}}
+
+/* title: a doorway of light */
+.home .hero{background:#141414;padding:0;max-width:none;overflow:hidden;position:relative}
+.home .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.door{display:block;width:100%;height:auto}
+.door .let{fill:#f4f2ec}.door .lit{fill:#ffd92e}.door .dark{fill:#141414}.door .leaf{fill:#3a3a38}
+@media (min-width:860px){
+ .home .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;background:#141414}
+ .home .top .hero{max-height:none}.home .top .intro{background:var(--paper);display:flex;flex-direction:column;justify-content:center;width:100%;max-width:none;padding:40px 48px;margin:0}
+}

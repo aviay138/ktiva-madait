@@ -291,6 +291,7 @@
         var drawNext=function(){
           var gs=[];upcoming().forEach(function(x){var g=gs[gs.length-1];if(g&&+g.d===+x.d)g.x.push(x);else gs.push({d:x.d,n:x.n,x:[x]})});
           var key=gs.map(function(g){return +g.d+':'+g.n}).join();if(key===nxKey&&nx.innerHTML)return;nxKey=key;
+          if(window.srDoor)srDoor(gs.length?gs[0].n:null);
           nx.hidden=!gs.length;if(!gs.length)return;
           var g0=gs[0];
           nx.innerHTML='<span class="q">המבחן הבא '+g0.d.getDate()+'.'+(g0.d.getMonth()+1)+': '+g0.x.map(function(x){return '<a href="'+ROOT+x.c+'/">'+esc(COURSES[x.c].n)+'</a>'}).join(' <i>+</i> ')+'</span><b>'+inDays(g0.n)+'</b>';
@@ -305,7 +306,7 @@
           box.querySelectorAll('.big').forEach(function(p){p.classList.remove('big')});
           order.slice(0,2).reverse().forEach(function(c){var p=box.querySelector('.c-'+c);if(p){p.classList.add('big');box.insertBefore(p,box.firstChild)}});
         };
-        drawNext();hero.parentNode.insertBefore(nx,hero);
+        drawNext();(function(t){t.parentNode.insertBefore(nx,t)})(document.querySelector('.top')||hero);
         setInterval(drawNext,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)drawNext()});
       }
       if(hero){var hs=document.querySelector('.hometools');if(hs)hs.parentNode.insertBefore(searchForm('מושג, חוקר, מודל'),hs)}
