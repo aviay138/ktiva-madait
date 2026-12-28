@@ -1,3 +1,7 @@
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC}
+@font-face{font-family:'Poster';font-style:normal;font-display:swap;font-weight:100 900;size-adjust:60%;src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Poster';font-style:normal;font-display:swap;font-weight:100 900;size-adjust:60%;src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/karantina-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/karantina-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/karantina-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -11,22 +15,22 @@
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 /* חדר הלימוד — shared styles */
 :root{color-scheme:light dark;
-  --paper:#f1eee6;--ink:#121212;--mute:#5e5a52;--rule:#121212;--soft:#e4e0d5;
-  --ktiva:#00b3a4;--mavo:#2b3bff;--digital:#b4c692;--psych:#b5135f;--media:#17803d;
+  --paper:#fafafa;--ink:#121212;--mute:#5e5a52;--rule:#121212;--soft:#ececec;
+  --ktiva:#00b39b;--mavo:#2b3bff;--digital:#c8f135;--psych:#ff7fb2;--media:#111111;
   --acc:var(--ink);--accInk:#fff;
   --display:"Karantina","Rubik",system-ui,sans-serif;
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#97aa76;--psych:#e0508f;--media:#4cc47a;--rule:#57534b}}
-:root[data-theme="dark"]{--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#97aa76;--psych:#e0508f;--media:#4cc47a;--rule:#57534b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#97aa76;--psych:#e0508f;--media:#3d3d3d;--rule:#57534b}}
+:root[data-theme="dark"]{--paper:#1b1a17;--ink:#e4e0d6;--mute:#aaa497;--soft:#25241f;--edge:#57534b;--ktiva:#3cc4b8;--mavo:#8a93ff;--digital:#97aa76;--psych:#e0508f;--media:#3d3d3d;--rule:#57534b}
 .c-ktiva{--acc:var(--ktiva);--accInk:#121212}
 .c-mavo{--acc:var(--mavo);--accInk:#fff}
 .c-digital{--acc:var(--digital);--accInk:#121212}
-.c-psych{--acc:var(--psych);--accInk:#fff}
+.c-psych{--acc:var(--psych);--accInk:#121212}
 .c-media{--acc:var(--media);--accInk:#fff}
-.c-luz{--acc:#ffb81c;--accInk:#121212}
-.c-photo{--acc:#7048e8;--accInk:#fff}
+.c-luz{--acc:#ffc400;--accInk:#121212}
+.c-photo{--acc:#6334e3;--accInk:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
@@ -171,3 +175,24 @@ a{color:inherit}
 .doc figure.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:2px solid currentColor;background:#000}
 .doc figure.vid figcaption{font-size:14px;opacity:.8;margin-top:6px}
 @media print{.doc figure.vid{margin:0 0 3mm;break-inside:avoid}.doc figure.vid iframe{display:none}.doc figure.vid a{text-decoration:underline!important}}
+
+/* ---------- poster skin (Dec 2026) ---------- */
+:root{--display:"Poster","Karantina","Rubik",system-ui,sans-serif;--sans:"Heebo",system-ui,sans-serif;--mono:"Heebo",system-ui,sans-serif}
+h1,h2,h3,h4,b,strong{letter-spacing:-.01em}
+.chead h1,.dochead .t,.sec h2,.card h3,.cat b,.nowbar b,.cal h2,.cal .r .dt b{font-weight:900!important;letter-spacing:-.03em}
+.chead h1{line-height:.62;font-size:clamp(88px,23vw,200px);padding-top:148px;background:left top/132px 132px no-repeat}
+.dochead .t{line-height:.64;font-size:clamp(66px,17vw,130px);padding:4px 0 6px}
+.card h3,.cat b{line-height:.68}
+.doc h1{line-height:.64;font-weight:900;letter-spacing:-.03em;padding-top:24px}
+.dochead .wrap{position:relative}
+.dochead .wrap{padding-top:78px;background:left 20px top/96px 96px no-repeat}
+.c-mavo .chead h1,.c-mavo .dochead .wrap{background-image:url(art/mavo.svg)}
+.c-digital .chead h1,.c-digital .dochead .wrap{background-image:url(art/digital.svg)}
+.c-psych .chead h1,.c-psych .dochead .wrap{background-image:url(art/psych.svg)}
+.c-ktiva .chead h1,.c-ktiva .dochead .wrap{background-image:url(art/ktiva.svg)}
+.c-media .chead h1,.c-media .dochead .wrap{background-image:url(art/media.svg)}
+.c-photo .chead h1,.c-photo .dochead .wrap{background-image:url(art/photo.svg)}
+.c-luz .chead h1,.c-luz .dochead .wrap{background-image:url(art/luz.svg)}
+@media (min-width:900px){.chead h1{padding-top:0;min-height:210px;display:flex;align-items:center;background-size:200px 200px;padding-left:220px}.dochead .wrap{padding-top:20px;padding-left:130px;min-height:110px}}
+@media print{.chead h1,.dochead .wrap{background-image:none!important;padding-top:0!important}}
+@media (max-width:640px){.doc :not(.tw)>table,.doc>table{display:block;overflow-x:auto}}

@@ -11,7 +11,7 @@
   var MORE=[['timeline/','ציר זמן','המסורות, החוקרים והאסכולות לפי הסדר'],['learn/','צעד אחר צעד','לימוד בשלבים'],['memory/','זיכרון חוקרים','משחק התאמה'],['summary/','סיכום כל החומר','שיעורים 1–11'],['summary-2/','שיעור 7','']];
   function li(x){return '<li><a href="'+M+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></a></li>'}
   var st=document.createElement('style');st.textContent=
-    '.wn{direction:rtl;width:min(560px,calc(100vw - 24px));max-height:85vh;padding:0;border:2px solid var(--ink,#121212);background:var(--paper,#f1eee6);color:var(--ink,#121212);box-shadow:-6px 6px 0 var(--ink,#121212)}'+
+    '.wn{direction:rtl;width:min(560px,calc(100vw - 24px));max-height:85vh;padding:0;border:2px solid var(--ink,#121212);background:var(--paper,#fafafa);color:var(--ink,#121212);box-shadow:-6px 6px 0 var(--ink,#121212)}'+
     '.wn::backdrop{background:rgba(0,0,0,.55)}.wn .in{padding:18px}.wn h2{margin:0 0 4px;font-size:30px}.wn h3{margin:20px 0 6px;font-size:18px}.wn ul{list-style:none;margin:0;padding:0}'+
     '.wn li a{display:block;padding:10px 0;border-bottom:1px solid currentColor;color:inherit;text-decoration:none}.wn li b{display:block;font-size:17px}.wn li span{display:block;font-size:14px;opacity:.8}'+
     '.wn .ok{font:inherit;font-weight:700;padding:11px 16px;border:2px solid var(--ink,#121212);cursor:pointer}.wn .ok{width:100%;margin-top:18px;background:var(--ink,#121212);color:var(--paper,#fff)}.wn .tm{position:sticky;top:0;height:5px;background:currentColor;animation:wnt 8s linear forwards;transform-origin:right}@keyframes wnt{to{transform:scaleX(0)}}';

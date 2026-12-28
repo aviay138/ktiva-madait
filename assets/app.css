@@ -1,3 +1,7 @@
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC}
+@font-face{font-family:'Poster';font-style:normal;font-display:swap;font-weight:100 900;size-adjust:60%;src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Poster';font-style:normal;font-display:swap;font-weight:100 900;size-adjust:60%;src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/karantina-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/karantina-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 @font-face{font-family:'Karantina';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/karantina-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -11,7 +15,7 @@
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-2199}
 /* app.css: skin for the interactive study pages (quiz bank, learning journey), loaded after each page's own styles */
 :root{color-scheme:light dark;
-  --paper:#f1eee6;--ink:#121212;--mute:#5e5a52;--soft:#e4e0d5;--hair:#c9c4b6;
+  --paper:#fafafa;--ink:#121212;--mute:#5e5a52;--soft:#ececec;--hair:#c9c4b6;
   --okc:#1f9d55;--okbg:#d9f5e3;--okfg:#0e3b22;--noc:#e0442a;--nobg:#fde0da;--nofg:#5a140b;
   --display:"Karantina","Rubik",system-ui,sans-serif;
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
@@ -23,8 +27,8 @@
 .c-mavo{--crs:#2b3bff;--crsInk:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-mavo{--crs:#8a93ff}}
 :root[data-theme="dark"] .c-mavo{--crs:#8a93ff}
-.c-digital{--crs:var(--digital,#b4c692);--crsInk:#121212}
-.c-psych{--crs:#b5135f;--crsInk:#fff}
+.c-digital{--crs:var(--digital,#c8f135);--crsInk:#121212}
+.c-psych{--crs:#ff7fb2;--crsInk:#121212}
 
 html{background:var(--paper)!important;-webkit-text-size-adjust:100%}
 body.app{background:var(--paper)!important;background-image:none!important;color:var(--ink);font-family:var(--sans);margin:0}
@@ -249,3 +253,7 @@ body.app-mem{--bg:var(--paper);--card:var(--paper);--line:var(--ink);--back:var(
 :root[data-theme="dark"] .themebtn,:root[data-theme="dark"] .sr-fab,:root[data-theme="dark"] .sr-panel,:root[data-theme="dark"] .tea,:root[data-theme="dark"] .homesearch:focus-within,:root[data-theme="dark"] .chead .homesearch{box-shadow:-4px 4px 0 rgba(0,0,0,.55)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}}
 :root[data-theme="dark"] .themebtn:hover{box-shadow:-6px 6px 0 rgba(0,0,0,.6)!important}
+
+/* ---------- poster skin (Dec 2026) ---------- */
+:root{--display:"Poster","Karantina","Rubik",system-ui,sans-serif;--sans:"Heebo",system-ui,sans-serif;--mono:"Heebo",system-ui,sans-serif}
+.ahead h1{font-weight:900;letter-spacing:-.03em;line-height:.66;font-size:clamp(70px,17vw,130px)}
