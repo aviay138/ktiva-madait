@@ -10,6 +10,7 @@ C = {'mavo': 'מבוא לתקשורת', 'digital': 'תרבות דיגיטלית'
 # redirects, site tools, private corner, and the lecturers' own material
 SKIP = {'sheket/', 'search/', 'mavo/hai/', 'mavo/hard/', 'digital/set1/', 'digital/set2/', 'mavo/review/', 'mavo/quiz/',
         'mavo/gemini-review.html', 'digital/lecturer-exams/', 'ktiva/exam/', 'ktiva/slides/', 'media/tasks/', 'media/prompt/', 'media/meeting-1/'}
+BRAND = {'mavo/summary/', 'mavo/summary-2/', 'psych/summary/', 'digital/summary/', 'mavo/lesson-10/'}
 # path: (title without the course name, description or None to keep the current one)
 PAGES = {
  '': (f'{SITE} | סיכומים ותרגול לתואר בתקשורת', 'חדר הלימוד: סיכומים, מאגרי שאלות ולימוד צעד אחר צעד לתואר בתקשורת. מבוא לתקשורת, פסיכולוגיה של התקשורת, תרבות דיגיטלית, כתיבה מדעית ועוד.'),
@@ -121,6 +122,8 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     if path in PAGES:
         t, d = PAGES[path]; desc = d or desc
         title = t if path == '' else f'{t} · {SITE}' if hub else f'{t} · {course}'
+        # pages that carry the site name too; full summaries already name the course
+        if path in BRAND: title = f'{t} · {SITE}' if course in t else f'{t} · {course} · {SITE}'
     elif path.startswith('digital/readings/') and 'סיכומי קריאה' in title:
         t = re.sub(r'^קריאת (חובה \d+|רשות): ', '', title.split(' · ')[0]); title = f'{t}: סיכום קריאה · {course}'
     elif path not in SKIP and not path.startswith(('about/', 'ask/', 'luz/', 'digital/readings/')): print('NOT IN PAGES', path)
