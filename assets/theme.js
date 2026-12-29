@@ -27,11 +27,11 @@
     psych:{n:'פסיכולוגיה של התקשורת',src:'לפי סיכומי השיעורים',items:[['practice/','תרגול שאלות'],['timeline/','ציר זמן'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['lesson-6/','שיעור 6'],['lesson-7/','שיעור 7'],['lesson-8/','שיעור 8'],['lesson-9/','שיעור 9']]},
     media:{n:'עיתונאות וכתיבה למדיה',src:'לפי ההקלטות והמצגות',items:[['tasks/','משימות וחשוב לדעת'],['lesson-0/','שיעור הכנה'],['lesson-1/','שיעור 1'],['lesson-2/','שיעור 2'],['lesson-3/','שיעור 3'],['lesson-4/','שיעור 4'],['lesson-5/','שיעור 5'],['meeting-1/','מפגש פרונטלי, 28.10.26'],['lesson-6/','שיעור 6'],['lesson-7/','שיעור 7'],['lesson-8/','שיעור 8'],['lesson-9/','שיעור 9'],['lesson-9/','שיעור 9'],['lesson-10/','שיעור 10'],['lesson-11/','שיעור 11']]}
   };
-  /* Exam dates (YYYY-MM-DD). Add a date here and the countdown appears on the home page and the course page. */
+  /* Exam dates (YYYY-MM-DD), at = start time. Add a date here and the countdown appears on the home page and the course page. */
   var EXAMS=[
-    {c:'digital',d:'2027-01-12',t:'מועד א׳',g:'a'},
-    {c:'mavo',d:'2027-01-12',t:'מועד א׳',g:'a'},
-    {c:'psych',d:'2027-01-20',t:'מועד א׳',g:'a'},
+    {c:'mavo',d:'2027-01-12',at:'13:00',t:'מועד א׳',g:'a'},
+    {c:'digital',d:'2027-01-18',at:'09:00',t:'מועד א׳',g:'a'},
+    {c:'psych',d:'2027-01-20',at:'09:00',t:'מועד א׳',g:'a'},
     {c:'digital',d:'2027-02-09',t:'מועד ב׳',g:'b'},
     {c:'mavo',d:'2027-02-09',t:'מועד ב׳',g:'b'},
     {c:'psych',d:'2027-02-17',t:'מועד ב׳',g:'b'}
@@ -126,7 +126,7 @@
 
   function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return 'עכשיו';if(m<60)return 'לפני '+m+' דקות';var h=Math.round(m/60);if(h<24)return h===1?'לפני שעה':h===2?'לפני שעתיים':'לפני '+h+' שעות';var d=Math.round(h/24);return d===1?'אתמול':d===2?'שלשום':'לפני '+d+' ימים'}
   var DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
-  function upcoming(c){var now=new Date();now.setHours(0,0,0,0);return EXAMS.filter(function(x){return !c||x.c===c}).filter(function(x){return !over(x)}).map(function(x){var d=new Date(x.d+'T00:00:00');return {c:x.c,t:x.t,d:d,n:Math.round((d-now)/864e5)}}).filter(function(x){return x.n>=0&&x.n<=120}).sort(function(a,b){return a.n-b.n})}
+  function upcoming(c){var now=new Date();now.setHours(0,0,0,0);return EXAMS.filter(function(x){return !c||x.c===c}).filter(function(x){return !over(x)}).map(function(x){var d=new Date(x.d+'T00:00:00');return {c:x.c,t:x.t,at:x.at,d:d,n:Math.round((d-now)/864e5)}}).filter(function(x){return x.n>=0&&x.n<=120}).sort(function(a,b){return a.n-b.n})}
   /* an exam is over after its day, or on its day after hour h (default 18) */
   function over(x){var e=new Date(x.d+'T00:00:00');e.setHours(x.h||18);return new Date()>=e}
   function inDays(n){return n===0?'היום':n===1?'מחר':n===2?'מחרתיים':'בעוד '+n+' ימים'}
@@ -162,7 +162,7 @@
   '.cal h2{font-family:var(--display);font-size:clamp(40px,9vw,64px);line-height:.9;margin:0 0 6px}'+
   '.cal .lead{color:var(--mute);margin:0 0 16px;font-size:15px}'+
   '.cal .bring{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:2px solid var(--ink);padding:12px 14px;margin:0 0 22px;font-size:15px}.cal .bring>b{font-family:var(--mono);font-size:12px;letter-spacing:.05em;font-weight:500;color:var(--mute);margin-inline-end:4px}'+
-  '.cal .bring .chk{margin:0;padding:0}'+
+  '.cal .bring .chk{margin:0;padding:0}.cal .r .nm .at{display:block;font-weight:500;font-size:14px;margin-top:2px}'+
   '.cal h3{font-family:var(--mono);font-size:12px;letter-spacing:.06em;font-weight:500;color:var(--mute);margin:22px 0 6px;border-bottom:2px solid var(--ink);padding-bottom:6px}'+
   '.cal .r{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);text-decoration:none;color:inherit}'+
   '.cal .r .dt{font-family:var(--mono);font-size:13px;line-height:1.35}.cal .r .dt b{display:block;font-family:var(--display);font-size:26px;font-weight:700;line-height:1}'+
@@ -239,7 +239,7 @@
     if(course&&!sub){
       var main=document.querySelector('main'),sec=main&&main.querySelector('.sec');
       var cards=[];
-      upcoming(course).forEach(function(x){cards.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+course+'/'+(COURSES[course].items.filter(function(i){return /quiz|practice|drill/.test(i[0])})[0]||['',''])[0]+'"><span class="k">'+esc(x.t)+' · '+dstr(x.d)+'</span><b>'+inDays(x.n)+'</b><span class="s">לתרגל עכשיו</span>'+(x.n<=7?checklist():'')+'<span class="go">←</span></a>')});
+      upcoming(course).forEach(function(x){cards.push('<a class="ex" style="--x:'+COL[x.c][0]+';--xi:'+COL[x.c][1]+'" href="'+ROOT+course+'/'+(COURSES[course].items.filter(function(i){return /quiz|practice|drill/.test(i[0])})[0]||['',''])[0]+'"><span class="k">'+esc(x.t)+' · '+dstr(x.d)+(x.at?' · '+x.at:'')+'</span><b>'+inDays(x.n)+'</b><span class="s">לתרגל עכשיו</span>'+(x.n<=7?checklist():'')+'<span class="go">←</span></a>')});
       var last=get('studyroom-last-'+course,null);
       if(last&&last.u){var lp=/learn/.test(last.u)?learnProg(course):'';cards.push('<a href="'+ROOT+last.u+'"><span class="k">להמשיך מאיפה שעצרת · '+ago(last.ts)+'</span><b>'+esc(last.t)+'</b><span class="s">'+(lp||'לחצו כדי לחזור')+'</span><span class="go">←</span></a>')}
       if(cards.length&&main){var nb=document.createElement('div');nb.className='nowbar';nb.innerHTML=cards.join('');main.insertBefore(nb,main.firstChild)}
@@ -251,16 +251,16 @@
     if(parts[0]==='luz'){
       (function(){
         var today=new Date();today.setHours(0,0,0,0);
-        var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,g:x.g,o:over(x),d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
+        var rows=EXAMS.map(function(x){return {c:x.c,t:x.t,at:x.at,g:x.g,o:over(x),d:new Date(x.d+'T00:00:00')}}).concat(EVENTS.map(function(e){return {ev:1,t:e.t,g:e.g,d:new Date(e.d+'T00:00:00')}}));
         rows.sort(function(a,b){return a.d-b.d||(a.ev?1:0)-(b.ev?1:0)});
         var nextD=null;rows.forEach(function(r){if(!r.ev&&!r.o&&r.d>=today&&(!nextD||r.d<nextD))nextD=+r.d});
-        var G={a:'מבחני סוף סמסטר · מועדי א׳',b:'מועדי ב׳'},html='';
+        var G={a:'מבחני סוף סמסטר · מועדי א׳',b:'מועדי ב׳'},html='<div class="bring"><b>להביא לכל מבחן</b><span class="chk"><span>'+IC_ID+'תעודת זהות</span></span></div>';
         ['a','b'].forEach(function(g){var rs=rows.filter(function(r){return r.g===g});if(!rs.length)return;html+='<h3>'+G[g]+'</h3>';
           rs.forEach(function(r){var past=r.ev?r.d<today:r.o,n=Math.round((r.d-today)/864e5),isNext=!r.ev&&+r.d===nextD;
             var dt='<span class="dt"><b>'+r.d.getDate()+'.'+(r.d.getMonth()+1)+'</b>יום '+DAYS[r.d.getDay()]+'</span>';
             if(r.ev){html+='<div class="r ev'+(past?' past':'')+'">'+dt+'<span class="nm">'+esc(r.t)+'</span><span class="tg"></span></div>';return}
             var tag=past?'עבר':isNext?inDays(n):'בעוד '+n+' ימים';
-            html+='<a class="r'+(past?' past':'')+(isNext?' next':'')+'" style="--x:'+COL[r.c][0]+';--xi:'+COL[r.c][1]+'" href="'+ROOT+r.c+'/">'+dt+'<span class="nm"><i></i>'+esc(COURSES[r.c].n)+'</span><span class="tg">'+tag+'</span></a>'})});
+            html+='<a class="r'+(past?' past':'')+(isNext?' next':'')+'" style="--x:'+COL[r.c][0]+';--xi:'+COL[r.c][1]+'" href="'+ROOT+r.c+'/">'+dt+'<span class="nm"><i></i><span>'+esc(COURSES[r.c].n)+(r.at?'<small class="at">בשעה '+r.at+'</small>':'')+'</span></span><span class="tg">'+tag+'</span></a>'})});
         var KIND={off:'חופש',exam:'בחינות',event:'אירוע',start:''};
         function day(s){return new Date(s+'T00:00:00')}
         function dm(d){return d.getDate()+'.'+(d.getMonth()+1)}
@@ -294,7 +294,7 @@
           if(window.srDoor)srDoor(gs.length?gs[0].n:null);
           nx.hidden=!gs.length;if(!gs.length)return;
           var g0=gs[0];
-          nx.innerHTML='<span class="q">המבחן הבא '+g0.d.getDate()+'.'+(g0.d.getMonth()+1)+': '+g0.x.map(function(x){return '<a href="'+ROOT+x.c+'/">'+esc(COURSES[x.c].n)+'</a>'}).join(' <i>+</i> ')+'</span><b>'+inDays(g0.n)+'</b>';
+          nx.innerHTML='<span class="q">המבחן הבא '+g0.d.getDate()+'.'+(g0.d.getMonth()+1)+': '+g0.x.map(function(x){return '<a href="'+ROOT+x.c+'/">'+esc(COURSES[x.c].n)+'</a>'+(x.at?' בשעה '+x.at:'')}).join(' <i>+</i> ')+'</span><b>'+inDays(g0.n)+'</b>';
           posters()};
         /* the two courses with the nearest exams get the big posters, first */
         var posters=function(){

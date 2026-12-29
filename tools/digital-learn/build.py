@@ -53,7 +53,7 @@ assert "'sw-" not in s
 
 # home
 i = s.index('  app.innerHTML=`<div class="hero">'); j = s.index('<div class="bites">', i)
-s = s[:i] + '''  app.innerHTML=`<div class="hero"><div class="tag">תרבות דיגיטלית · מועד א׳ 12.1</div>
+s = s[:i] + '''  app.innerHTML=`<div class="hero"><div class="tag">תרבות דיגיטלית · מועד א׳ 18.1</div>
   <h1>תרבות דיגיטלית,<br>צעד אחר צעד</h1>
   <p>כל הנושאים של הקורס, מ-ARPANET ועד ויקיפדיה, בפתקים קצרים עם שאלות בדרך. אחר כך מתאמנים עד שזה יושב.</p></div>
   ''' + s[j:]
