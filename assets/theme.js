@@ -77,6 +77,8 @@
   var BOARD_PAGES=['ktiva/quiz/','ktiva/exam/','mavo/quiz/','digital/practice/'];
   if(BOARD_PAGES.indexOf(rel)>-1){var bs=document.createElement('script');bs.src=ROOT+'assets/board.js?v=3';bs.defer=true;document.head.appendChild(bs)}
   (function(){var ss=document.createElement('script');ss.src=ROOT+'assets/study.js?v=18';ss.defer=true;document.head.appendChild(ss)})();
+  /* tables and diagrams that scroll sideways can be scrolled with the keyboard */
+  addEventListener('load',function(){[].forEach.call(document.querySelectorAll('pre,table,.tw,.table-wrap'),function(el){if(el.scrollWidth>el.clientWidth+1&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))el.tabIndex=0})});
   /* GoatCounter: anonymous visit counts (no cookies). Dashboard: https://heder-limud.goatcounter.com */
   if(/(github\.io|avihaydigital\.com)$/.test(location.hostname)){
     var gc=document.createElement('script');gc.async=true;gc.src='//gc.zgo.at/count.js';gc.setAttribute('data-goatcounter','https://heder-limud.goatcounter.com/count');document.head.appendChild(gc);
